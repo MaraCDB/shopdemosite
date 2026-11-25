@@ -27,6 +27,13 @@ const demos = [
       'Negozio di cibo curato, biologico e del territorio. Stile botanico, caldo ed editoriale.',
     image: '/resources/002_green_benvenuti.png',
   },
+  {
+    to: '/demo/essential',
+    title: 'Essential — Studio fiscale',
+    description:
+      'Sito vetrina sobrio per uno studio di consulenza fiscale e contabile: servizi, metodo, lo studio e contatti.',
+    image: '/resources/essential.png',
+  },
 ]
 
 const desktopColumns = 3
