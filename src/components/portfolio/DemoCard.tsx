@@ -6,37 +6,50 @@ interface DemoCardProps {
   title: string
   description: string
   image: string
-  accent: string
 }
 
-/** Square photo tile for one demo: image on top, title and description below. */
-export function DemoCard({ to, title, description, image, accent }: DemoCardProps) {
+/** Ink-framed tile for one demo: a square photo panel above a caption panel. */
+export function DemoCard({ to, title, description, image }: DemoCardProps) {
   return (
     <li data-reveal>
-      <Link to={to} className="group grid gap-2.5">
-        <div className="aspect-square overflow-hidden bg-gray-100">
+      <Link to={to} className="comic-demo">
+        <div className="comic-demo__photo">
           <img
             src={image}
             alt={title}
             loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             onError={(e) => {
               ;(e.target as HTMLImageElement).style.visibility = 'hidden'
             }}
           />
         </div>
-        <div className="grid gap-0.5">
-          <h3 className="text-xl min-[901px]:text-[1.375rem] font-bold leading-tight text-gray-900">
+        <div className="comic-demo__caption">
+          <h3 className="comic-demo__title">
             {title}
-            <ArrowUpRight
-              size={18}
-              className="inline ml-1 align-[-1px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-              style={{ color: accent }}
-            />
+            <ArrowUpRight size={18} aria-hidden="true" />
           </h3>
-          <p className="text-[0.8125rem] leading-snug text-gray-500">{description}</p>
+          <p className="comic-demo__text">{description}</p>
         </div>
       </Link>
+    </li>
+  )
+}
+
+/** Empty ink-framed tile that reserves a grid slot for a future demo. */
+export function DemoPlaceholderCard() {
+  return (
+    <li data-reveal>
+      <div className="comic-demo comic-demo--placeholder">
+        <div className="comic-demo__photo">
+          <div className="comic-demo__soon">
+            <span className="comic-demo__badge">In arrivo</span>
+          </div>
+        </div>
+        <div className="comic-demo__caption">
+          <h3 className="comic-demo__title">Prossima demo</h3>
+          <p className="comic-demo__text">Un nuovo progetto è in preparazione.</p>
+        </div>
+      </div>
     </li>
   )
 }
