@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemoNatureRouteImport } from './routes/demo/nature'
+import { Route as DemoEssentialRouteImport } from './routes/demo/essential'
 import { Route as DemoClassicRouteImport } from './routes/demo/classic'
 import { Route as DemoNatureIndexRouteImport } from './routes/demo/nature/index'
+import { Route as DemoEssentialIndexRouteImport } from './routes/demo/essential/index'
 import { Route as DemoClassicIndexRouteImport } from './routes/demo/classic/index'
 import { Route as DemoNatureStoriaRouteImport } from './routes/demo/nature/storia'
 import { Route as DemoNatureProdottiRouteImport } from './routes/demo/nature/prodotti'
@@ -36,6 +38,11 @@ const DemoNatureRoute = DemoNatureRouteImport.update({
   path: '/demo/nature',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoEssentialRoute = DemoEssentialRouteImport.update({
+  id: '/demo/essential',
+  path: '/demo/essential',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DemoClassicRoute = DemoClassicRouteImport.update({
   id: '/demo/classic',
   path: '/demo/classic',
@@ -45,6 +52,11 @@ const DemoNatureIndexRoute = DemoNatureIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => DemoNatureRoute,
+} as any)
+const DemoEssentialIndexRoute = DemoEssentialIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DemoEssentialRoute,
 } as any)
 const DemoClassicIndexRoute = DemoClassicIndexRouteImport.update({
   id: '/',
@@ -113,6 +125,7 @@ const DemoClassicProductsCategoryCategoryRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/demo/classic': typeof DemoClassicRouteWithChildren
+  '/demo/essential': typeof DemoEssentialRouteWithChildren
   '/demo/nature': typeof DemoNatureRouteWithChildren
   '/demo/classic/contact': typeof DemoClassicContactRoute
   '/demo/classic/download': typeof DemoClassicDownloadRoute
@@ -122,6 +135,7 @@ export interface FileRoutesByFullPath {
   '/demo/nature/prodotti': typeof DemoNatureProdottiRouteWithChildren
   '/demo/nature/storia': typeof DemoNatureStoriaRoute
   '/demo/classic/': typeof DemoClassicIndexRoute
+  '/demo/essential/': typeof DemoEssentialIndexRoute
   '/demo/nature/': typeof DemoNatureIndexRoute
   '/demo/classic/products/$productId': typeof DemoClassicProductsProductIdRoute
   '/demo/nature/prodotti/$id': typeof DemoNatureProdottiIdRoute
@@ -138,6 +152,7 @@ export interface FileRoutesByTo {
   '/demo/nature/prodotti': typeof DemoNatureProdottiRouteWithChildren
   '/demo/nature/storia': typeof DemoNatureStoriaRoute
   '/demo/classic': typeof DemoClassicIndexRoute
+  '/demo/essential': typeof DemoEssentialIndexRoute
   '/demo/nature': typeof DemoNatureIndexRoute
   '/demo/classic/products/$productId': typeof DemoClassicProductsProductIdRoute
   '/demo/nature/prodotti/$id': typeof DemoNatureProdottiIdRoute
@@ -148,6 +163,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/demo/classic': typeof DemoClassicRouteWithChildren
+  '/demo/essential': typeof DemoEssentialRouteWithChildren
   '/demo/nature': typeof DemoNatureRouteWithChildren
   '/demo/classic/contact': typeof DemoClassicContactRoute
   '/demo/classic/download': typeof DemoClassicDownloadRoute
@@ -157,6 +173,7 @@ export interface FileRoutesById {
   '/demo/nature/prodotti': typeof DemoNatureProdottiRouteWithChildren
   '/demo/nature/storia': typeof DemoNatureStoriaRoute
   '/demo/classic/': typeof DemoClassicIndexRoute
+  '/demo/essential/': typeof DemoEssentialIndexRoute
   '/demo/nature/': typeof DemoNatureIndexRoute
   '/demo/classic/products/$productId': typeof DemoClassicProductsProductIdRoute
   '/demo/nature/prodotti/$id': typeof DemoNatureProdottiIdRoute
@@ -168,6 +185,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/demo/classic'
+    | '/demo/essential'
     | '/demo/nature'
     | '/demo/classic/contact'
     | '/demo/classic/download'
@@ -177,6 +195,7 @@ export interface FileRouteTypes {
     | '/demo/nature/prodotti'
     | '/demo/nature/storia'
     | '/demo/classic/'
+    | '/demo/essential/'
     | '/demo/nature/'
     | '/demo/classic/products/$productId'
     | '/demo/nature/prodotti/$id'
@@ -193,6 +212,7 @@ export interface FileRouteTypes {
     | '/demo/nature/prodotti'
     | '/demo/nature/storia'
     | '/demo/classic'
+    | '/demo/essential'
     | '/demo/nature'
     | '/demo/classic/products/$productId'
     | '/demo/nature/prodotti/$id'
@@ -202,6 +222,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/demo/classic'
+    | '/demo/essential'
     | '/demo/nature'
     | '/demo/classic/contact'
     | '/demo/classic/download'
@@ -211,6 +232,7 @@ export interface FileRouteTypes {
     | '/demo/nature/prodotti'
     | '/demo/nature/storia'
     | '/demo/classic/'
+    | '/demo/essential/'
     | '/demo/nature/'
     | '/demo/classic/products/$productId'
     | '/demo/nature/prodotti/$id'
@@ -221,6 +243,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DemoClassicRoute: typeof DemoClassicRouteWithChildren
+  DemoEssentialRoute: typeof DemoEssentialRouteWithChildren
   DemoNatureRoute: typeof DemoNatureRouteWithChildren
 }
 
@@ -240,6 +263,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoNatureRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo/essential': {
+      id: '/demo/essential'
+      path: '/demo/essential'
+      fullPath: '/demo/essential'
+      preLoaderRoute: typeof DemoEssentialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/demo/classic': {
       id: '/demo/classic'
       path: '/demo/classic'
@@ -253,6 +283,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/demo/nature/'
       preLoaderRoute: typeof DemoNatureIndexRouteImport
       parentRoute: typeof DemoNatureRoute
+    }
+    '/demo/essential/': {
+      id: '/demo/essential/'
+      path: '/'
+      fullPath: '/demo/essential/'
+      preLoaderRoute: typeof DemoEssentialIndexRouteImport
+      parentRoute: typeof DemoEssentialRoute
     }
     '/demo/classic/': {
       id: '/demo/classic/'
@@ -366,6 +403,18 @@ const DemoClassicRouteWithChildren = DemoClassicRoute._addFileChildren(
   DemoClassicRouteChildren,
 )
 
+interface DemoEssentialRouteChildren {
+  DemoEssentialIndexRoute: typeof DemoEssentialIndexRoute
+}
+
+const DemoEssentialRouteChildren: DemoEssentialRouteChildren = {
+  DemoEssentialIndexRoute: DemoEssentialIndexRoute,
+}
+
+const DemoEssentialRouteWithChildren = DemoEssentialRoute._addFileChildren(
+  DemoEssentialRouteChildren,
+)
+
 interface DemoNatureProdottiRouteChildren {
   DemoNatureProdottiIdRoute: typeof DemoNatureProdottiIdRoute
 }
@@ -400,6 +449,7 @@ const DemoNatureRouteWithChildren = DemoNatureRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DemoClassicRoute: DemoClassicRouteWithChildren,
+  DemoEssentialRoute: DemoEssentialRouteWithChildren,
   DemoNatureRoute: DemoNatureRouteWithChildren,
 }
 export const routeTree = rootRouteImport
