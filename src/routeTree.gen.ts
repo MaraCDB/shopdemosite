@@ -10,9 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DemoOsteriaRouteImport } from './routes/demo/osteria'
 import { Route as DemoNatureRouteImport } from './routes/demo/nature'
 import { Route as DemoEssentialRouteImport } from './routes/demo/essential'
 import { Route as DemoClassicRouteImport } from './routes/demo/classic'
+import { Route as DemoOsteriaIndexRouteImport } from './routes/demo/osteria/index'
 import { Route as DemoNatureIndexRouteImport } from './routes/demo/nature/index'
 import { Route as DemoEssentialIndexRouteImport } from './routes/demo/essential/index'
 import { Route as DemoClassicIndexRouteImport } from './routes/demo/classic/index'
@@ -33,6 +35,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoOsteriaRoute = DemoOsteriaRouteImport.update({
+  id: '/demo/osteria',
+  path: '/demo/osteria',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DemoNatureRoute = DemoNatureRouteImport.update({
   id: '/demo/nature',
   path: '/demo/nature',
@@ -47,6 +54,11 @@ const DemoClassicRoute = DemoClassicRouteImport.update({
   id: '/demo/classic',
   path: '/demo/classic',
   getParentRoute: () => rootRouteImport,
+} as any)
+const DemoOsteriaIndexRoute = DemoOsteriaIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DemoOsteriaRoute,
 } as any)
 const DemoNatureIndexRoute = DemoNatureIndexRouteImport.update({
   id: '/',
@@ -127,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/demo/classic': typeof DemoClassicRouteWithChildren
   '/demo/essential': typeof DemoEssentialRouteWithChildren
   '/demo/nature': typeof DemoNatureRouteWithChildren
+  '/demo/osteria': typeof DemoOsteriaRouteWithChildren
   '/demo/classic/contact': typeof DemoClassicContactRoute
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
@@ -137,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/demo/classic/': typeof DemoClassicIndexRoute
   '/demo/essential/': typeof DemoEssentialIndexRoute
   '/demo/nature/': typeof DemoNatureIndexRoute
+  '/demo/osteria/': typeof DemoOsteriaIndexRoute
   '/demo/classic/products/$productId': typeof DemoClassicProductsProductIdRoute
   '/demo/nature/prodotti/$id': typeof DemoNatureProdottiIdRoute
   '/demo/classic/products/': typeof DemoClassicProductsIndexRoute
@@ -154,6 +168,7 @@ export interface FileRoutesByTo {
   '/demo/classic': typeof DemoClassicIndexRoute
   '/demo/essential': typeof DemoEssentialIndexRoute
   '/demo/nature': typeof DemoNatureIndexRoute
+  '/demo/osteria': typeof DemoOsteriaIndexRoute
   '/demo/classic/products/$productId': typeof DemoClassicProductsProductIdRoute
   '/demo/nature/prodotti/$id': typeof DemoNatureProdottiIdRoute
   '/demo/classic/products': typeof DemoClassicProductsIndexRoute
@@ -165,6 +180,7 @@ export interface FileRoutesById {
   '/demo/classic': typeof DemoClassicRouteWithChildren
   '/demo/essential': typeof DemoEssentialRouteWithChildren
   '/demo/nature': typeof DemoNatureRouteWithChildren
+  '/demo/osteria': typeof DemoOsteriaRouteWithChildren
   '/demo/classic/contact': typeof DemoClassicContactRoute
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
@@ -175,6 +191,7 @@ export interface FileRoutesById {
   '/demo/classic/': typeof DemoClassicIndexRoute
   '/demo/essential/': typeof DemoEssentialIndexRoute
   '/demo/nature/': typeof DemoNatureIndexRoute
+  '/demo/osteria/': typeof DemoOsteriaIndexRoute
   '/demo/classic/products/$productId': typeof DemoClassicProductsProductIdRoute
   '/demo/nature/prodotti/$id': typeof DemoNatureProdottiIdRoute
   '/demo/classic/products/': typeof DemoClassicProductsIndexRoute
@@ -187,6 +204,7 @@ export interface FileRouteTypes {
     | '/demo/classic'
     | '/demo/essential'
     | '/demo/nature'
+    | '/demo/osteria'
     | '/demo/classic/contact'
     | '/demo/classic/download'
     | '/demo/classic/offers'
@@ -197,6 +215,7 @@ export interface FileRouteTypes {
     | '/demo/classic/'
     | '/demo/essential/'
     | '/demo/nature/'
+    | '/demo/osteria/'
     | '/demo/classic/products/$productId'
     | '/demo/nature/prodotti/$id'
     | '/demo/classic/products/'
@@ -214,6 +233,7 @@ export interface FileRouteTypes {
     | '/demo/classic'
     | '/demo/essential'
     | '/demo/nature'
+    | '/demo/osteria'
     | '/demo/classic/products/$productId'
     | '/demo/nature/prodotti/$id'
     | '/demo/classic/products'
@@ -224,6 +244,7 @@ export interface FileRouteTypes {
     | '/demo/classic'
     | '/demo/essential'
     | '/demo/nature'
+    | '/demo/osteria'
     | '/demo/classic/contact'
     | '/demo/classic/download'
     | '/demo/classic/offers'
@@ -234,6 +255,7 @@ export interface FileRouteTypes {
     | '/demo/classic/'
     | '/demo/essential/'
     | '/demo/nature/'
+    | '/demo/osteria/'
     | '/demo/classic/products/$productId'
     | '/demo/nature/prodotti/$id'
     | '/demo/classic/products/'
@@ -245,6 +267,7 @@ export interface RootRouteChildren {
   DemoClassicRoute: typeof DemoClassicRouteWithChildren
   DemoEssentialRoute: typeof DemoEssentialRouteWithChildren
   DemoNatureRoute: typeof DemoNatureRouteWithChildren
+  DemoOsteriaRoute: typeof DemoOsteriaRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -254,6 +277,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/osteria': {
+      id: '/demo/osteria'
+      path: '/demo/osteria'
+      fullPath: '/demo/osteria'
+      preLoaderRoute: typeof DemoOsteriaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/nature': {
@@ -276,6 +306,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/demo/classic'
       preLoaderRoute: typeof DemoClassicRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/demo/osteria/': {
+      id: '/demo/osteria/'
+      path: '/'
+      fullPath: '/demo/osteria/'
+      preLoaderRoute: typeof DemoOsteriaIndexRouteImport
+      parentRoute: typeof DemoOsteriaRoute
     }
     '/demo/nature/': {
       id: '/demo/nature/'
@@ -446,11 +483,24 @@ const DemoNatureRouteWithChildren = DemoNatureRoute._addFileChildren(
   DemoNatureRouteChildren,
 )
 
+interface DemoOsteriaRouteChildren {
+  DemoOsteriaIndexRoute: typeof DemoOsteriaIndexRoute
+}
+
+const DemoOsteriaRouteChildren: DemoOsteriaRouteChildren = {
+  DemoOsteriaIndexRoute: DemoOsteriaIndexRoute,
+}
+
+const DemoOsteriaRouteWithChildren = DemoOsteriaRoute._addFileChildren(
+  DemoOsteriaRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DemoClassicRoute: DemoClassicRouteWithChildren,
   DemoEssentialRoute: DemoEssentialRouteWithChildren,
   DemoNatureRoute: DemoNatureRouteWithChildren,
+  DemoOsteriaRoute: DemoOsteriaRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

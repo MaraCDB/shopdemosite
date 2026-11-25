@@ -34,6 +34,13 @@ const demos = [
       'Sito vetrina sobrio per uno studio di consulenza fiscale e contabile: servizi, metodo, lo studio e contatti.',
     image: '/resources/essential.png',
   },
+  {
+    to: '/demo/osteria',
+    title: 'Hosteria — Ristorante',
+    description:
+      'Sito per un ristorante di cucina casalinga: menu, prenotazione del tavolo, eventi, orari e contatti WhatsApp.',
+    image: '/resources/osteria.png',
+  },
 ]
 
 const desktopColumns = 3
