@@ -25,7 +25,8 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/20 text-center py-4 text-xs opacity-80">
-        © {new Date().getFullYear()} Bottega Nature — demo
+        © {new Date().getFullYear()} Bottega Nature — demo con dati fittizi. Le foto sono generate con
+        l'intelligenza artificiale.
       </div>
     </footer>
   )

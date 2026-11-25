@@ -7,7 +7,9 @@ export function Footer() {
           Studio Aurora &mdash; Consulenza fiscale e contabile per privati, professionisti e
           piccole imprese
         </p>
-        <p className="footer__copy">&copy; Studio Aurora &mdash; sito dimostrativo</p>
+        <p className="footer__copy">&copy; Studio Aurora &mdash; sito dimostrativo con dati fittizi. Le foto sono
+          generate con l&apos;intelligenza artificiale.
+        </p>
       </div>
     </footer>
   )

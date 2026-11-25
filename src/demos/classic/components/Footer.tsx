@@ -55,7 +55,8 @@ export function Footer() {
       </div>
 
       <div className="border-t border-gray-800 text-center py-4 text-xs text-gray-500">
-        © {new Date().getFullYear()} Small Business. Tutti i diritti riservati.
+        © {new Date().getFullYear()} Small Business. Tutti i diritti riservati. Demo con dati fittizi. Le foto sono
+        generate con l'intelligenza artificiale.
       </div>
     </footer>
   )
