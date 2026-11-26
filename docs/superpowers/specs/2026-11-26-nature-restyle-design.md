@@ -90,3 +90,7 @@ Scelta di Mara tra le direzioni mostrate: parte dal mockup F (hero a tutta foto,
 ## Lasciato al builder
 
 Struttura esatta dei componenti e dei nomi di classe; script o strumento per la conversione webp; parametri precisi di arrotondamento, ombre e animazioni (partendo dal mockup); numero e ordine delle sezioni sotto la griglia; come ritagliare le foto dei partner; testo delle didascalie.
+
+## Decisioni successive
+
+Il riquadro video della home e la dicitura "e video" nel footer sono rimandati a un task futuro, da fare quando Mara genera la clip. Fino ad allora il footer dichiara solo "foto" generate con AI.
