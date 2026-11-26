@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router'
-import { Header } from '@/demos/nature/components/Header'
+import { Rail } from '@/demos/nature/components/Rail'
 import { Footer } from '@/demos/nature/components/Footer'
 import { DemoBar } from '@/components/portfolio/DemoBar'
 
@@ -9,13 +9,17 @@ export const Route = createFileRoute('/demo/nature')({
 
 function NatureLayout() {
   return (
-    <div data-demo="nature" className="flex flex-col min-h-screen">
-      <DemoBar />
-      <Header />
-      <main className="flex-1">
-        <Outlet />
-      </main>
-      <Footer />
+    <div data-demo="nature" className="nature-shell">
+      <div className="nature-demobar">
+        <DemoBar />
+      </div>
+      <Rail />
+      <div className="nature-main">
+        <main>
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
     </div>
   )
 }

@@ -2,6 +2,7 @@ export interface NatureProduct {
   id: string
   name: string
   image: string
+  imageHeight: number
   shortDescription: string
   description: string
   price: number
@@ -12,7 +13,8 @@ export const natureProducts: Array<NatureProduct> = [
   {
     id: 'miele-montagna',
     name: 'Miele di Montagna',
-    image: '/placeholder.png',
+    image: '/resources/nature/miele',
+    imageHeight: 655,
     shortDescription: 'Millefiori d\'alta quota, raccolto a mano.',
     description:
       'Miele millefiori di alta montagna, dal gusto delicato e floreale. Raccolto in apiari di quota e lavorato a freddo per preservarne aromi e proprietà.',
@@ -22,7 +24,8 @@ export const natureProducts: Array<NatureProduct> = [
   {
     id: 'formaggio-malga',
     name: 'Formaggio di Malga',
-    image: '/placeholder.png',
+    image: '/resources/nature/formaggio',
+    imageHeight: 655,
     shortDescription: 'A latte crudo, stagionato in grotta.',
     description:
       'Formaggio di malga a latte crudo, stagionato lentamente in grotta. Pasta compatta e sapore intenso che racconta i pascoli d\'alta quota.',
@@ -32,7 +35,8 @@ export const natureProducts: Array<NatureProduct> = [
   {
     id: 'olio-evo',
     name: 'Olio Extravergine del Garda',
-    image: '/placeholder.png',
+    image: '/resources/nature/olio',
+    imageHeight: 670,
     shortDescription: 'Spremitura a freddo, fruttato leggero.',
     description:
       'Olio extravergine d\'oliva da olive dell\'Alto Garda, spremuto a freddo entro poche ore dalla raccolta. Fruttato leggero, con note di mandorla.',
@@ -42,7 +46,8 @@ export const natureProducts: Array<NatureProduct> = [
   {
     id: 'sottolio-ortaggi',
     name: 'Verdure Sott\'Olio',
-    image: '/placeholder.png',
+    image: '/resources/nature/verdure',
+    imageHeight: 675,
     shortDescription: 'Ortaggi di stagione, ricetta tradizionale.',
     description:
       'Verdure di stagione conservate sott\'olio extravergine secondo ricetta tradizionale. Perfette per antipasti e taglieri.',
@@ -52,7 +57,8 @@ export const natureProducts: Array<NatureProduct> = [
   {
     id: 'confettura',
     name: 'Confettura Extra di Frutti di Bosco',
-    image: '/placeholder.png',
+    image: '/resources/nature/marmellata',
+    imageHeight: 675,
     shortDescription: 'Frutta di bosco, poco zucchero.',
     description:
       'Confettura extra di frutti di bosco con alta percentuale di frutta e poco zucchero. Ideale a colazione o con i formaggi.',
@@ -62,7 +68,8 @@ export const natureProducts: Array<NatureProduct> = [
   {
     id: 'pasta-grani',
     name: 'Pasta di Grani Antichi',
-    image: '/placeholder.png',
+    image: '/resources/nature/pasta',
+    imageHeight: 675,
     shortDescription: 'Trafilata al bronzo, essiccazione lenta.',
     description:
       'Pasta artigianale di grani antichi, trafilata al bronzo ed essiccata lentamente a bassa temperatura. Ruvida al punto giusto per trattenere il sugo.',

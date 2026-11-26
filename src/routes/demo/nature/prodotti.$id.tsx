@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { natureProducts } from '@/demos/nature/data/products'
 import { partners } from '@/demos/nature/data/partners'
+import { NaturePhoto } from '@/demos/nature/components/NaturePhoto'
 
 export const Route = createFileRoute('/demo/nature/prodotti/$id')({
   component: NatureProductDetail,
@@ -21,7 +22,7 @@ function NatureProductDetail() {
       </Link>
       <div className="flex flex-col md:flex-row gap-10">
         <div className="w-full md:w-1/2">
-          <img src={product.image} alt={product.name} className="w-full rounded-[var(--radius)] object-cover" />
+          <NaturePhoto src={product.image} alt={product.name} height={product.imageHeight} sizes="(min-width: 768px) 50vw, 100vw" className="w-full rounded-[var(--radius)] object-cover" />
         </div>
         <div className="w-full md:w-1/2">
           <h1 className="text-3xl font-bold" style={{ color: 'var(--primary)' }}>{product.name}</h1>

@@ -3,7 +3,8 @@ export interface Partner {
   name: string
   area: string
   description: string
-  logo: string
+  photo: string
+  photoHeight: number
 }
 
 export const partners: Array<Partner> = [
@@ -12,27 +13,31 @@ export const partners: Array<Partner> = [
     name: 'Apicoltura dei Monti',
     area: 'Vallarsa (TN)',
     description: 'Miele di montagna e prodotti dell\'alveare da apiari di alta quota.',
-    logo: '/placeholder.png',
+    photo: '/resources/nature/miele',
+    photoHeight: 655,
   },
   {
     id: 'caseificio-valle',
     name: 'Caseificio della Valle',
     area: 'Lessinia (VR)',
     description: 'Formaggi di malga a latte crudo, stagionati secondo tradizione.',
-    logo: '/placeholder.png',
+    photo: '/resources/nature/formaggio',
+    photoHeight: 655,
   },
   {
     id: 'frantoio-garda',
     name: 'Frantoio del Garda',
     area: 'Alto Garda (TN)',
     description: 'Olio extravergine d\'oliva da olive del lago, spremitura a freddo.',
-    logo: '/placeholder.png',
+    photo: '/resources/nature/olio',
+    photoHeight: 670,
   },
   {
     id: 'orto-brenta',
     name: 'Orto sul Brenta',
     area: 'Valsugana (TN)',
     description: 'Conserve e sott\'oli da ortaggi di stagione, filiera corta.',
-    logo: '/placeholder.png',
+    photo: '/resources/nature/verdure',
+    photoHeight: 675,
   },
 ]

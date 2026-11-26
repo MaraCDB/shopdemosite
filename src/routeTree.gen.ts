@@ -20,6 +20,7 @@ import { Route as DemoEssentialIndexRouteImport } from './routes/demo/essential/
 import { Route as DemoClassicIndexRouteImport } from './routes/demo/classic/index'
 import { Route as DemoNatureStoriaRouteImport } from './routes/demo/nature/storia'
 import { Route as DemoNatureProdottiRouteImport } from './routes/demo/nature/prodotti'
+import { Route as DemoNatureOrdinaRouteImport } from './routes/demo/nature/ordina'
 import { Route as DemoNatureMarchiRouteImport } from './routes/demo/nature/marchi'
 import { Route as DemoNatureContattiRouteImport } from './routes/demo/nature/contatti'
 import { Route as DemoClassicOffersRouteImport } from './routes/demo/classic/offers'
@@ -85,6 +86,11 @@ const DemoNatureProdottiRoute = DemoNatureProdottiRouteImport.update({
   path: '/prodotti',
   getParentRoute: () => DemoNatureRoute,
 } as any)
+const DemoNatureOrdinaRoute = DemoNatureOrdinaRouteImport.update({
+  id: '/ordina',
+  path: '/ordina',
+  getParentRoute: () => DemoNatureRoute,
+} as any)
 const DemoNatureMarchiRoute = DemoNatureMarchiRouteImport.update({
   id: '/marchi',
   path: '/marchi',
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/demo/classic/offers': typeof DemoClassicOffersRoute
   '/demo/nature/contatti': typeof DemoNatureContattiRoute
   '/demo/nature/marchi': typeof DemoNatureMarchiRoute
+  '/demo/nature/ordina': typeof DemoNatureOrdinaRoute
   '/demo/nature/prodotti': typeof DemoNatureProdottiRouteWithChildren
   '/demo/nature/storia': typeof DemoNatureStoriaRoute
   '/demo/classic/': typeof DemoClassicIndexRoute
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/demo/classic/offers': typeof DemoClassicOffersRoute
   '/demo/nature/contatti': typeof DemoNatureContattiRoute
   '/demo/nature/marchi': typeof DemoNatureMarchiRoute
+  '/demo/nature/ordina': typeof DemoNatureOrdinaRoute
   '/demo/nature/prodotti': typeof DemoNatureProdottiRouteWithChildren
   '/demo/nature/storia': typeof DemoNatureStoriaRoute
   '/demo/classic': typeof DemoClassicIndexRoute
@@ -186,6 +194,7 @@ export interface FileRoutesById {
   '/demo/classic/offers': typeof DemoClassicOffersRoute
   '/demo/nature/contatti': typeof DemoNatureContattiRoute
   '/demo/nature/marchi': typeof DemoNatureMarchiRoute
+  '/demo/nature/ordina': typeof DemoNatureOrdinaRoute
   '/demo/nature/prodotti': typeof DemoNatureProdottiRouteWithChildren
   '/demo/nature/storia': typeof DemoNatureStoriaRoute
   '/demo/classic/': typeof DemoClassicIndexRoute
@@ -210,6 +219,7 @@ export interface FileRouteTypes {
     | '/demo/classic/offers'
     | '/demo/nature/contatti'
     | '/demo/nature/marchi'
+    | '/demo/nature/ordina'
     | '/demo/nature/prodotti'
     | '/demo/nature/storia'
     | '/demo/classic/'
@@ -228,6 +238,7 @@ export interface FileRouteTypes {
     | '/demo/classic/offers'
     | '/demo/nature/contatti'
     | '/demo/nature/marchi'
+    | '/demo/nature/ordina'
     | '/demo/nature/prodotti'
     | '/demo/nature/storia'
     | '/demo/classic'
@@ -250,6 +261,7 @@ export interface FileRouteTypes {
     | '/demo/classic/offers'
     | '/demo/nature/contatti'
     | '/demo/nature/marchi'
+    | '/demo/nature/ordina'
     | '/demo/nature/prodotti'
     | '/demo/nature/storia'
     | '/demo/classic/'
@@ -347,6 +359,13 @@ declare module '@tanstack/react-router' {
       path: '/prodotti'
       fullPath: '/demo/nature/prodotti'
       preLoaderRoute: typeof DemoNatureProdottiRouteImport
+      parentRoute: typeof DemoNatureRoute
+    }
+    '/demo/nature/ordina': {
+      id: '/demo/nature/ordina'
+      path: '/ordina'
+      fullPath: '/demo/nature/ordina'
+      preLoaderRoute: typeof DemoNatureOrdinaRouteImport
       parentRoute: typeof DemoNatureRoute
     }
     '/demo/nature/marchi': {
@@ -466,6 +485,7 @@ const DemoNatureProdottiRouteWithChildren =
 interface DemoNatureRouteChildren {
   DemoNatureContattiRoute: typeof DemoNatureContattiRoute
   DemoNatureMarchiRoute: typeof DemoNatureMarchiRoute
+  DemoNatureOrdinaRoute: typeof DemoNatureOrdinaRoute
   DemoNatureProdottiRoute: typeof DemoNatureProdottiRouteWithChildren
   DemoNatureStoriaRoute: typeof DemoNatureStoriaRoute
   DemoNatureIndexRoute: typeof DemoNatureIndexRoute
@@ -474,6 +494,7 @@ interface DemoNatureRouteChildren {
 const DemoNatureRouteChildren: DemoNatureRouteChildren = {
   DemoNatureContattiRoute: DemoNatureContattiRoute,
   DemoNatureMarchiRoute: DemoNatureMarchiRoute,
+  DemoNatureOrdinaRoute: DemoNatureOrdinaRoute,
   DemoNatureProdottiRoute: DemoNatureProdottiRouteWithChildren,
   DemoNatureStoriaRoute: DemoNatureStoriaRoute,
   DemoNatureIndexRoute: DemoNatureIndexRoute,

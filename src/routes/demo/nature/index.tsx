@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { Carousel } from '@/components/ui/Carousel'
 import type { CarouselSlide } from '@/components/ui/Carousel'
 import { natureProducts } from '@/demos/nature/data/products'
+import { NaturePhoto } from '@/demos/nature/components/NaturePhoto'
 
 export const Route = createFileRoute('/demo/nature/')({
   component: NatureHome,
@@ -77,7 +78,7 @@ function NatureHome() {
               style={{ background: 'var(--surface)' }}
             >
               <div className={`overflow-hidden bg-black/5 ${i === 0 ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
-                <img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                <NaturePhoto src={p.image} alt={p.name} height={p.imageHeight} sizes="(min-width: 640px) 33vw, 100vw" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
               </div>
               <div className="p-5">
                 <h3 className="font-semibold" style={{ color: 'var(--text)' }}>{p.name}</h3>

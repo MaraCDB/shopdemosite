@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { partners } from '@/demos/nature/data/partners'
+import { NaturePhoto } from '@/demos/nature/components/NaturePhoto'
 
 export const Route = createFileRoute('/demo/nature/marchi')({
   component: NaturePartners,
@@ -16,7 +17,7 @@ function NaturePartners() {
         {partners.map((p) => (
           <div key={p.id} className="flex items-center gap-4 rounded-[var(--radius)] border border-[var(--border)] p-5" style={{ background: 'var(--surface)' }}>
             <div className="w-16 h-16 shrink-0 rounded-full overflow-hidden bg-black/5 flex items-center justify-center">
-              <img src={p.logo} alt={p.name} className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
+              <NaturePhoto src={p.photo} alt={p.name} height={p.photoHeight} sizes="96px" className="w-full h-full object-cover" />
             </div>
             <div>
               <h3 className="font-semibold" style={{ color: 'var(--text)' }}>{p.name}</h3>

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { natureProducts } from '@/demos/nature/data/products'
+import { NaturePhoto } from '@/demos/nature/components/NaturePhoto'
 
 export const Route = createFileRoute('/demo/nature/prodotti')({
   component: NatureProducts,
@@ -22,7 +23,7 @@ function NatureProducts() {
             style={{ background: 'var(--surface)' }}
           >
             <div className="aspect-[4/3] overflow-hidden bg-black/5">
-              <img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <NaturePhoto src={p.image} alt={p.name} height={p.imageHeight} sizes="(min-width: 640px) 33vw, 100vw" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
             </div>
             <div className="p-4">
               <h3 className="font-semibold" style={{ color: 'var(--text)' }}>{p.name}</h3>
