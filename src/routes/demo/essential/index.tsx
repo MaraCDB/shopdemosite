@@ -56,7 +56,7 @@ function EssentialHome() {
           <img
             className="hero__photo"
             src="/resources/essential/hero-photo.webp"
-            alt="Due consulenti dello studio esaminano documenti con un cliente"
+            alt="Due consulenti dello studio esaminano documenti alla scrivania"
             width={420}
             height={380}
           />
