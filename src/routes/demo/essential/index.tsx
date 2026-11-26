@@ -45,12 +45,21 @@ function EssentialHome() {
     <>
       <section className="hero" id="hero">
         <div className="container hero__inner">
-          <h1 className="hero__title">Tasse e scadenze, finalmente sotto controllo.</h1>
-          <p className="hero__subtitle">
-            Seguiamo dichiarazioni, contabilità e adempimenti di privati, professionisti e piccole
-            imprese, così tu puoi dedicarti al tuo lavoro.
-          </p>
-          <a href="#contatti" className="btn btn--primary">Prenota un incontro</a>
+          <div className="hero__content">
+            <h1 className="hero__title">Tasse e scadenze, finalmente sotto controllo.</h1>
+            <p className="hero__subtitle">
+              Seguiamo dichiarazioni, contabilità e adempimenti di privati, professionisti e piccole
+              imprese, così tu puoi dedicarti al tuo lavoro.
+            </p>
+            <a href="#contatti" className="btn btn--primary">Prenota un incontro</a>
+          </div>
+          <img
+            className="hero__photo"
+            src="/resources/essential/hero-photo.webp"
+            alt="Due consulenti dello studio esaminano documenti con un cliente"
+            width={420}
+            height={380}
+          />
         </div>
       </section>
 

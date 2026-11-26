@@ -138,23 +138,19 @@ body:has([data-demo="essential"] .header__nav--open) {
 
 [data-demo="essential"] .header__brand {
   display: flex;
-  flex-direction: column;
-  gap: 0;
+  align-items: center;
 }
 
-[data-demo="essential"] .header__name {
-  font-size: var(--font-size-lg);
-  font-weight: 700;
-  color: var(--color-primary);
-  letter-spacing: -0.01em;
+[data-demo="essential"] .header__logo {
+  display: block;
+  height: 48px;
+  width: auto;
+  max-width: 100%;
+  transition: height var(--transition);
 }
 
-[data-demo="essential"] .header__tagline {
-  font-size: 0.7rem;
-  color: var(--color-secondary);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-weight: 500;
+[data-demo="essential"] .header--scrolled .header__logo {
+  height: 40px;
 }
 
 [data-demo="essential"] .header__menu {
@@ -278,8 +274,21 @@ body:has([data-demo="essential"] .header__nav--open) {
 }
 
 [data-demo="essential"] .hero__inner {
-  max-width: 720px;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: var(--container-max);
   margin: 0 auto;
+}
+
+[data-demo="essential"] .hero__photo {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+  border: 3px solid var(--color-primary);
+  border-radius: var(--radius);
 }
 
 [data-demo="essential"] .hero__title {
@@ -468,7 +477,7 @@ body:has([data-demo="essential"] .header__nav--open) {
   color: var(--color-primary);
   font-size: var(--font-size-lg);
   padding-left: 1.25rem;
-  border-left: 3px solid var(--color-secondary);
+  border-left: 3px solid var(--color-accent);
   margin: 1.5rem 0;
 }
 
@@ -563,6 +572,10 @@ body:has([data-demo="essential"] .header__nav--open) {
   color: var(--color-white);
 }
 
+[data-demo="essential"] .cta-finale .btn--primary:hover {
+  background-color: var(--color-accent);
+}
+
 [data-demo="essential"] .cta-finale__text {
   font-size: var(--font-size-base);
   color: var(--color-border);
@@ -651,6 +664,15 @@ body:has([data-demo="essential"] .header__nav--open) {
 
   [data-demo="essential"] .hero {
     padding: 7rem 0 7rem;
+    text-align: left;
+  }
+
+  [data-demo="essential"] .hero__inner {
+    grid-template-columns: 1.1fr 1fr;
+  }
+
+  [data-demo="essential"] .hero__photo {
+    margin: 0 0 0 auto;
   }
 
   [data-demo="essential"] .hero__subtitle {
@@ -679,6 +701,11 @@ body:has([data-demo="essential"] .header__nav--open) {
 }
 
 @media (max-width: 599px) {
+
+  [data-demo="essential"] .header__logo,
+  [data-demo="essential"] .header--scrolled .header__logo {
+    height: 36px;
+  }
 
   [data-demo="essential"] .header__toggle {
     display: flex;

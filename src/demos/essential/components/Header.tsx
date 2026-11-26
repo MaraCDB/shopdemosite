@@ -17,8 +17,13 @@ export function Header() {
     <header className={isScrolled ? 'header header--scrolled' : 'header'} id="header">
       <div className="container header__inner">
         <a href="#" className="header__brand">
-          <span className="header__name">Studio Aurora</span>
-          <span className="header__tagline">Consulenza fiscale e contabile</span>
+          <img
+            className="header__logo"
+            src="/resources/essential/logo.webp"
+            alt="Studio Aurora – Consulenza fiscale e contabile"
+            width={802}
+            height={169}
+          />
         </a>
         <nav
           className={isMenuOpen ? 'header__nav header__nav--open' : 'header__nav'}
