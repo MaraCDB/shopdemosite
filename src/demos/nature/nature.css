@@ -1121,3 +1121,191 @@
     display: none;
   }
 }
+
+[data-demo="nature"] .nature-order {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 16px 56px;
+  color: var(--ink);
+}
+
+[data-demo="nature"] .nature-order-title {
+  margin: 0 0 8px;
+  color: var(--forest);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.05;
+}
+
+[data-demo="nature"] .nature-order-intro {
+  max-width: 36rem;
+  margin: 0 0 28px;
+  font-family: var(--font-body);
+  color: var(--panel-ink);
+}
+
+[data-demo="nature"] .nature-order-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin: 0 0 40px;
+  padding: 0;
+  list-style: none;
+}
+
+[data-demo="nature"] .nature-order-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--forest);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+[data-demo="nature"] .nature-order-step-number {
+  font-family: var(--font-label);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--sticker);
+}
+
+[data-demo="nature"] .nature-order-step-title {
+  margin: 0;
+  color: var(--forest);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+[data-demo="nature"] .nature-order-step-text {
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  color: var(--panel-ink);
+}
+
+[data-demo="nature"] .nature-order-step .nature-wa-button {
+  margin-top: auto;
+}
+
+[data-demo="nature"] .nature-order-card {
+  max-width: 640px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--forest);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+[data-demo="nature"] .nature-order-card-label {
+  margin: 0;
+  padding: 10px 20px;
+  background: var(--honey);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 0.95rem;
+}
+
+[data-demo="nature"] .nature-order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+[data-demo="nature"] .nature-order-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-demo="nature"] .nature-order-field label {
+  font-weight: 600;
+}
+
+[data-demo="nature"] .nature-order-field input,
+[data-demo="nature"] .nature-order-field select,
+[data-demo="nature"] .nature-order-field textarea,
+[data-demo="nature"] .nature-order-qty {
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--forest);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+[data-demo="nature"] .nature-order-field textarea {
+  resize: vertical;
+}
+
+[data-demo="nature"] .nature-order-field input:focus-visible,
+[data-demo="nature"] .nature-order-field select:focus-visible,
+[data-demo="nature"] .nature-order-field textarea:focus-visible,
+[data-demo="nature"] .nature-order-qty:focus-visible,
+[data-demo="nature"] .nature-order-submit:focus-visible {
+  outline: 3px solid var(--forest);
+  outline-offset: 2px;
+}
+
+[data-demo="nature"] .nature-order-products {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-demo="nature"] .nature-order-product {
+  display: grid;
+  grid-template-columns: 56px 1fr 80px;
+  align-items: center;
+  gap: 12px;
+}
+
+[data-demo="nature"] .nature-order-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+[data-demo="nature"] .nature-order-product-name {
+  font-weight: 600;
+}
+
+[data-demo="nature"] .nature-order-qty {
+  width: 100%;
+}
+
+[data-demo="nature"] .nature-order-submit {
+  align-self: flex-start;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--honey);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-demo="nature"] .nature-order-status {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  [data-demo="nature"] .nature-order-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
