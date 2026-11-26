@@ -159,6 +159,7 @@ html:has([data-demo="essential"]) {
 [data-demo="essential"] .header__link {
   font-size: var(--font-size-sm);
   font-weight: 500;
+  white-space: nowrap;
   color: var(--color-text);
   position: relative;
   transition: color var(--transition);
@@ -695,7 +696,7 @@ html:has([data-demo="essential"]) {
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
 
   body:has([data-demo="essential"] .header__nav--open) {
     overflow: hidden;
