@@ -32,7 +32,7 @@ const demos = [
     title: 'Essential — Studio fiscale',
     description:
       'Sito vetrina sobrio per uno studio di consulenza fiscale e contabile: servizi, metodo, lo studio e contatti.',
-    image: '/resources/essential.png',
+    image: '/resources/essential.webp',
   },
   {
     to: '/demo/osteria',

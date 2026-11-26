@@ -78,18 +78,13 @@ function EssentialHome() {
           <h2 className="section-title">I nostri servizi</h2>
           <div className="servizi__grid">
             <article className="card">
-              <div className="card__head">
-                <div className="card__icon" aria-hidden="true">
-                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
-                    <rect x="6" y="8" width="36" height="26" rx="3" stroke="currentColor" strokeWidth="2.5" fill="none" />
-                    <line x1="6" y1="14" x2="42" y2="14" stroke="currentColor" strokeWidth="2.5" />
-                    <line x1="18" y1="40" x2="30" y2="40" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                    <line x1="24" y1="34" x2="24" y2="40" stroke="currentColor" strokeWidth="2.5" />
-                  </svg>
-                </div>
-                <a href="#contatti" className="btn btn--primary">
-                  Chiedi info
-                </a>
+              <div className="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+                  <rect x="6" y="8" width="36" height="26" rx="3" stroke="currentColor" strokeWidth="2.5" fill="none" />
+                  <line x1="6" y1="14" x2="42" y2="14" stroke="currentColor" strokeWidth="2.5" />
+                  <line x1="18" y1="40" x2="30" y2="40" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                  <line x1="24" y1="34" x2="24" y2="40" stroke="currentColor" strokeWidth="2.5" />
+                </svg>
               </div>
               <h3 className="card__title">Dichiarazione dei redditi</h3>
               <p className="card__text">

@@ -25,7 +25,7 @@
 
   --transition: 0.3s ease;
   --container-max: 1080px;
-  --section-padding: 5rem 0;
+  --section-padding: 3.5rem 0;
 
   --bg: var(--color-bg);
   --text: var(--color-text);
@@ -117,18 +117,18 @@ html:has([data-demo="essential"]) {
   box-shadow: 0 1px 12px rgba(17, 24, 39, 0.08);
 }
 
-[data-demo="essential"] .header__inner {
+[data-demo="essential"] .container.header__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
   transition: padding var(--transition);
 }
 
 [data-demo="essential"] .header--scrolled .header__inner {
-  padding-top: 0.65rem;
-  padding-bottom: 0.65rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
 }
 
 [data-demo="essential"] .header__brand {
@@ -266,7 +266,7 @@ html:has([data-demo="essential"]) {
 }
 
 [data-demo="essential"] .hero {
-  padding: 5rem 0 6rem;
+  padding: 3.5rem 0 4rem;
   background-color: var(--color-light);
   text-align: center;
 }
@@ -304,7 +304,7 @@ html:has([data-demo="essential"]) {
 }
 
 [data-demo="essential"] .problema {
-  padding: 4.5rem 0;
+  padding: 3.5rem 0;
   background-color: var(--color-primary);
 }
 
@@ -370,19 +370,6 @@ html:has([data-demo="essential"]) {
   height: 48px;
   margin-bottom: 1.25rem;
   color: var(--color-primary);
-}
-
-[data-demo="essential"] .card__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
-
-[data-demo="essential"] .card__head .card__icon {
-  margin-bottom: 0;
-  flex-shrink: 0;
 }
 
 [data-demo="essential"] .card__title {
@@ -552,7 +539,7 @@ html:has([data-demo="essential"]) {
 }
 
 [data-demo="essential"] .cta-finale {
-  padding: 5rem 0;
+  padding: 3.5rem 0;
   background-color: var(--color-primary);
   text-align: center;
 }
@@ -659,7 +646,7 @@ html:has([data-demo="essential"]) {
   }
 
   [data-demo="essential"] .hero {
-    padding: 7rem 0 7rem;
+    padding: 5rem 0;
     text-align: left;
   }
 
@@ -676,7 +663,7 @@ html:has([data-demo="essential"]) {
   }
 
   [data-demo="essential"] .problema {
-    padding: 5.5rem 0;
+    padding: 4rem 0;
   }
 
   [data-demo="essential"] .servizi__grid {
