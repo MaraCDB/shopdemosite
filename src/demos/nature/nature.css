@@ -98,6 +98,7 @@
 }
 
 [data-demo="nature"] .nature-demobar {
+  --focus-ring: var(--honey);
   grid-column: 1 / -1;
 }
 
