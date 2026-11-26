@@ -28,6 +28,8 @@ export function Rail() {
     const panel = panelRef.current
     if (!panel) return
     panel.querySelector<HTMLElement>('a')?.focus()
+    const previousBodyOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -49,20 +51,37 @@ export function Rail() {
     }
 
     document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = previousBodyOverflow
+    }
   }, [isOpen, closePanel])
 
   return (
     <header className="nature-rail">
       <Link to="/demo/nature" className="nature-rail-home" aria-label="Nature, Bottega biologica: home">
-        <img className="nature-rail-mark" src="/resources/nature/logo-mark.webp" width="160" height="160" alt="" />
-        <img className="nature-rail-logo" src="/resources/nature/logo.webp" width="320" height="251" alt="" />
+        <img
+          className="nature-rail-mark"
+          src="/resources/nature/logo-mark.webp"
+          width="160"
+          height="160"
+          alt=""
+          loading="lazy"
+        />
+        <img
+          className="nature-rail-logo"
+          src="/resources/nature/logo.webp"
+          width="320"
+          height="251"
+          alt=""
+          loading="lazy"
+        />
       </Link>
       <button
         ref={burgerRef}
         type="button"
         className="nature-burger"
-        aria-label="Apri il menù"
+        aria-label={isOpen ? 'Chiudi il menù' : 'Apri il menù'}
         aria-expanded={isOpen}
         aria-controls="nature-panel"
         onClick={() => setIsOpen(true)}
@@ -75,7 +94,14 @@ export function Rail() {
         Bottega biologica
       </span>
       {isOpen && <div className="nature-scrim" aria-hidden="true" onClick={closePanel} />}
-      <nav id="nature-panel" ref={panelRef} className="nature-panel" aria-label="Menù principale" hidden={!isOpen}>
+      <nav
+        id="nature-panel"
+        ref={panelRef}
+        className="nature-panel"
+        aria-label="Menù principale"
+        aria-modal={isOpen ? 'true' : undefined}
+        hidden={!isOpen}
+      >
         <button type="button" className="nature-panel-close" aria-label="Chiudi il menù" onClick={closePanel}>
           ×
         </button>

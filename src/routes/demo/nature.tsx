@@ -1,25 +1,9 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router'
-import { Rail } from '@/demos/nature/components/Rail'
-import { Footer } from '@/demos/nature/components/Footer'
-import { DemoBar } from '@/components/portfolio/DemoBar'
+import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/demo/nature')({
-  component: NatureLayout,
+  component: RouteComponent,
 })
 
-function NatureLayout() {
-  return (
-    <div data-demo="nature" className="nature-shell">
-      <div className="nature-demobar">
-        <DemoBar />
-      </div>
-      <Rail />
-      <div className="nature-main">
-        <main>
-          <Outlet />
-        </main>
-        <Footer />
-      </div>
-    </div>
-  )
+function RouteComponent() {
+  return <div>Hello "/demo/nature"!</div>
 }

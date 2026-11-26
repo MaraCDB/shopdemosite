@@ -63,14 +63,8 @@
   --font-body: "Jost", system-ui, -apple-system, sans-serif;
   --bg: var(--paper);
   --text: var(--ink);
-  --surface: #ffffff;
-  --muted: #5E5547;
-  --primary: var(--forest);
-  --primary-contrast: var(--paper);
-  --accent: var(--honey);
-  --border: #d9d3bf;
-  --radius: 14px;
-  --font-head: var(--font-display);
+  --hairline: #D9D3BF;
+  --rail-ink: #C9D6BE;
 }
 
 [data-demo="nature"] h1,
@@ -96,6 +90,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 [data-demo="nature"] .nature-demobar {
@@ -123,7 +118,7 @@
   height: 60px;
   padding: 0 16px;
   background: var(--paper);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--hairline);
 }
 
 [data-demo="nature"] .nature-rail-home {
@@ -250,7 +245,7 @@
   font-family: var(--font-label);
   font-size: 12px;
   line-height: 1.6;
-  color: #7A6D56;
+  color: var(--panel-ink);
 }
 
 [data-demo="nature"] .nature-panel-info p {
@@ -343,15 +338,19 @@
     display: grid;
     grid-template-columns: 52px 1fr;
     grid-template-rows: auto 1fr;
+    overflow: clip;
   }
 
   [data-demo="nature"] .nature-rail {
     align-self: start;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 1fr auto 1fr;
     justify-items: center;
     height: 100vh;
     height: 100dvh;
+    margin-bottom: -100vh;
+    margin-bottom: -100dvh;
     padding: 12px 0;
     background: var(--forest);
     border-bottom: 0;
@@ -363,6 +362,7 @@
 
   [data-demo="nature"] .nature-rail-home {
     align-self: start;
+    justify-self: center;
   }
 
   [data-demo="nature"] .nature-rail-mark {
@@ -372,7 +372,7 @@
     height: 40px;
     padding: 4px;
     border-radius: 50%;
-    background: #F4F3EA;
+    background: var(--paper);
     object-fit: contain;
   }
 
@@ -393,7 +393,7 @@
     font-size: 11px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #C9D6BE;
+    color: var(--rail-ink);
   }
 
   [data-demo="nature"] .nature-panel {
@@ -1310,6 +1310,19 @@
   }
 }
 
+[data-demo="nature"] .nature-order-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+[data-demo="nature"] .nature-order-legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 600;
+}
+
 [data-demo="nature"] .nature-partners {
   display: grid;
   grid-template-columns: 1fr;
@@ -1521,6 +1534,22 @@
   height: 100%;
   min-height: 360px;
   border: 0;
+}
+
+[data-demo="nature"] .nature-notfound {
+  min-height: 50vh;
+}
+
+[data-demo="nature"] .nature-notfound-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: var(--honey);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-decoration: none;
 }
 
 @media (min-width: 768px) {

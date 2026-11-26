@@ -27,7 +27,7 @@ function NatureOrder() {
         Niente carrello e niente pagamenti online: scrivi, scegli e passi a ritirare.
       </p>
 
-      <ol className="nature-order-steps">
+      <ol className="nature-order-steps" role="list">
         <li className="nature-order-step">
           <span className="nature-order-step-number" aria-hidden="true">01</span>
           <h2 className="nature-order-step-title">Scrivici su WhatsApp</h2>
@@ -72,32 +72,35 @@ function NatureOrder() {
             <input id="order-phone" name="phone" type="tel" autoComplete="tel" />
           </div>
 
-          <ul className="nature-order-products">
-            {natureProducts.map((product) => (
-              <li key={product.id} className="nature-order-product">
-                <NaturePhoto
-                  src={product.image}
-                  alt=""
-                  height={product.imageHeight}
-                  sizes="56px"
-                  className="nature-order-thumb"
-                />
-                <label htmlFor={`order-qty-${product.id}`} className="nature-order-product-name">
-                  {product.name}
-                </label>
-                <input
-                  id={`order-qty-${product.id}`}
-                  className="nature-order-qty"
-                  name={`qty-${product.id}`}
-                  type="number"
-                  min="0"
-                  max="20"
-                  defaultValue={0}
-                  aria-label={`Quantità di ${product.name}`}
-                />
-              </li>
-            ))}
-          </ul>
+          <fieldset className="nature-order-fieldset">
+            <legend className="nature-order-legend">Prodotti e quantità</legend>
+            <ul className="nature-order-products">
+              {natureProducts.map((product) => (
+                <li key={product.id} className="nature-order-product">
+                  <NaturePhoto
+                    src={product.image}
+                    alt=""
+                    height={product.imageHeight}
+                    sizes="56px"
+                    className="nature-order-thumb"
+                  />
+                  <label htmlFor={`order-qty-${product.id}`} className="nature-order-product-name">
+                    {product.name}
+                  </label>
+                  <input
+                    id={`order-qty-${product.id}`}
+                    className="nature-order-qty"
+                    name={`qty-${product.id}`}
+                    type="number"
+                    min="0"
+                    max="20"
+                    defaultValue={0}
+                    aria-label={`Quantità di ${product.name}`}
+                  />
+                </li>
+              ))}
+            </ul>
+          </fieldset>
 
           <div className="nature-order-field">
             <label htmlFor="order-date">Giorno di ritiro</label>
