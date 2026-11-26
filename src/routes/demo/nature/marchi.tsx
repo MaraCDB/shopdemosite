@@ -8,25 +8,30 @@ export const Route = createFileRoute('/demo/nature/marchi')({
 
 function NaturePartners() {
   return (
-    <div className="max-w-6xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--primary)' }}>I nostri marchi</h1>
-      <p className="text-[var(--muted)] mb-10 max-w-xl">
+    <div className="nature-products">
+      <h1 className="nature-products-title">I nostri marchi</h1>
+      <p className="nature-products-intro">
         I produttori del territorio con cui collaboriamo. Persone vere, di cui ci fidiamo.
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {partners.map((p) => (
-          <div key={p.id} className="flex items-center gap-4 rounded-[var(--radius)] border border-[var(--border)] p-5" style={{ background: 'var(--surface)' }}>
-            <div className="w-16 h-16 shrink-0 rounded-full overflow-hidden bg-black/5 flex items-center justify-center">
-              <NaturePhoto src={p.photo} alt={p.name} height={p.photoHeight} sizes="96px" className="w-full h-full object-cover" />
+      <ul className="nature-partners" role="list">
+        {partners.map((partner) => (
+          <li key={partner.id} className="nature-partner">
+            <div className="nature-partner-photo">
+              <NaturePhoto
+                src={partner.photo}
+                alt={partner.name}
+                height={partner.photoHeight}
+                sizes="96px"
+              />
             </div>
-            <div>
-              <h3 className="font-semibold" style={{ color: 'var(--text)' }}>{p.name}</h3>
-              <p className="text-xs uppercase tracking-wide text-[var(--accent)]">{p.area}</p>
-              <p className="text-sm text-[var(--muted)] mt-1">{p.description}</p>
+            <div className="nature-partner-body">
+              <h2 className="nature-partner-name">{partner.name}</h2>
+              <p className="nature-partner-area">{partner.area}</p>
+              <p className="nature-partner-text">{partner.description}</p>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   )
 }

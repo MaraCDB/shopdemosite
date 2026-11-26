@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { storyIntro, storySections } from '@/demos/nature/data/story'
+import { NaturePhoto } from '@/demos/nature/components/NaturePhoto'
 
 export const Route = createFileRoute('/demo/nature/storia')({
   component: NatureStory,
@@ -7,16 +8,26 @@ export const Route = createFileRoute('/demo/nature/storia')({
 
 function NatureStory() {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-14">
-      <h1 className="text-4xl font-bold mb-6" style={{ color: 'var(--primary)' }}>La nostra storia</h1>
-      <p className="text-lg leading-relaxed text-[var(--text)] mb-10">{storyIntro}</p>
-      <div className="space-y-10">
-        {storySections.map((s) => (
-          <section key={s.heading}>
-            <h2 className="text-2xl font-semibold mb-2" style={{ color: 'var(--primary)' }}>{s.heading}</h2>
-            <p className="leading-relaxed text-[var(--muted)]">{s.body}</p>
-          </section>
-        ))}
+    <div className="nature-products nature-story">
+      <h1 className="nature-products-title">La nostra storia</h1>
+      <p className="nature-story-intro">{storyIntro}</p>
+      <div className="nature-story-layout">
+        <NaturePhoto
+          className="nature-story-arch"
+          src="/resources/nature/cassa"
+          alt="La cassa della bottega"
+          height={466}
+          sizes="(min-width: 900px) 40vw, 100vw"
+        />
+        <div className="nature-story-sections">
+          {storySections.map((section, index) => (
+            <section key={section.heading} className="nature-story-section">
+              <span className="nature-story-number">{`0${index + 1}`}</span>
+              <h2 className="nature-story-heading">{section.heading}</h2>
+              <p className="nature-story-text">{section.body}</p>
+            </section>
+          ))}
+        </div>
       </div>
     </div>
   )
