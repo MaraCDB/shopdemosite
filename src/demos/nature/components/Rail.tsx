@@ -86,9 +86,14 @@ export function Rail() {
         aria-controls="nature-panel"
         onClick={() => (isOpen ? closePanel() : setIsOpen(true))}
       >
-        <i />
-        <i />
-        <i />
+        <span className="nature-burger-lines" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="nature-burger-text" aria-hidden="true">
+          Menù
+        </span>
       </button>
       <span className="nature-rail-label" aria-hidden="true">
         Bottega biologica

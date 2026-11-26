@@ -160,16 +160,28 @@
 
 [data-demo="nature"] .nature-burger {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 5px;
-  width: 44px;
+  gap: 8px;
+  min-width: 44px;
   height: 44px;
   padding: 0 10px;
   border: 0;
   border-radius: 8px;
   background: transparent;
+  color: var(--forest);
+  font-family: var(--font-label);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   cursor: pointer;
+}
+
+[data-demo="nature"] .nature-burger-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 24px;
 }
 
 [data-demo="nature"] .nature-burger i {
@@ -406,6 +418,12 @@
 
   [data-demo="nature"] .nature-burger {
     align-self: center;
+    flex-direction: column;
+    gap: 6px;
+    height: auto;
+    padding: 8px 4px;
+    color: var(--paper);
+    font-size: 10px;
   }
 
   [data-demo="nature"] .nature-burger i {
@@ -415,6 +433,7 @@
   [data-demo="nature"] .nature-rail-label {
     display: block;
     align-self: end;
+    margin-bottom: 40px;
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     font-family: var(--font-label);
@@ -425,8 +444,9 @@
   }
 
   [data-demo="nature"] .nature-panel {
-    width: 62vw;
-    padding: 72px 32px 24px 96px;
+    width: max-content;
+    max-width: 100vw;
+    padding: 72px 64px 24px 96px;
   }
 
   [data-demo="nature"] .nature-panel-link {
@@ -623,10 +643,11 @@
 
 [data-demo="nature"] .nature-tile-caption {
   position: absolute;
-  left: 28px;
+  left: 120px;
   right: 28px;
   bottom: 22px;
   z-index: 1;
+  text-align: right;
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 500;
