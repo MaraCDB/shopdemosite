@@ -18,7 +18,7 @@ const demos = [
     title: 'Classic — Negozio locale',
     description:
       'Storefront pulito e versatile per una piccola impresa: catalogo, categorie, offerte, contatti.',
-    image: '/resources/shop1.png',
+    image: '/resources/classic.webp',
   },
   {
     to: '/demo/nature',
