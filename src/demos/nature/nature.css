@@ -411,3 +411,516 @@
     animation: none;
   }
 }
+
+@keyframes nature-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes nature-cheese-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.18) translate(-3%, -2%);
+  }
+}
+
+[data-demo="nature"] .nature-home {
+  overflow-x: clip;
+}
+
+[data-demo="nature"] .nature-hero {
+  position: relative;
+  height: min(78vh, 720px);
+  overflow: hidden;
+  background: var(--forest);
+}
+
+[data-demo="nature"] .nature-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 30, 22, 0.5), rgba(20, 30, 22, 0.1) 45%, rgba(20, 30, 22, 0.78));
+}
+
+[data-demo="nature"] .nature-hero-slides {
+  position: absolute;
+  inset: 0;
+}
+
+[data-demo="nature"] .nature-hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+[data-demo="nature"] .nature-hero-slide.is-active {
+  opacity: 1;
+}
+
+[data-demo="nature"] .nature-hero-dots {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+}
+
+[data-demo="nature"] .nature-hero-dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+[data-demo="nature"] .nature-hero-dot::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+[data-demo="nature"] .nature-hero-dot[aria-current="true"]::before {
+  background: var(--honey);
+  border-color: var(--honey);
+}
+
+[data-demo="nature"] .nature-hero-copy {
+  position: absolute;
+  left: clamp(20px, 4vw, 56px);
+  right: 20px;
+  bottom: clamp(28px, 6vw, 64px);
+  z-index: 2;
+  color: var(--paper);
+}
+
+[data-demo="nature"] .nature-hero-eyebrow {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--honey);
+}
+
+[data-demo="nature"] .nature-hero-title {
+  margin: 0.2em 0 0.5em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 1;
+}
+
+[data-demo="nature"] .nature-button {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: var(--honey);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+[data-demo="nature"] .nature-blocks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 14px;
+}
+
+[data-demo="nature"] .nature-tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--forest);
+  transition: transform 0.25s ease;
+}
+
+[data-demo="nature"] .nature-tile:hover {
+  transform: translateY(-3px) rotate(-0.6deg);
+}
+
+[data-demo="nature"] .nature-tile-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-demo="nature"] .nature-tile-cheese {
+  aspect-ratio: 4 / 3;
+  border-radius: 28px 28px 28px 120px;
+}
+
+[data-demo="nature"] .nature-tile-cheese .nature-tile-photo {
+  animation: nature-cheese-zoom 7s ease-in-out infinite alternate;
+}
+
+[data-demo="nature"] .nature-tile-cheese::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 30, 22, 0) 50%, rgba(20, 30, 22, 0.78));
+}
+
+[data-demo="nature"] .nature-tile-caption {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 22px;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.2vw, 1.9rem);
+  line-height: 1.1;
+  color: var(--paper);
+}
+
+[data-demo="nature"] .nature-tile-oil {
+  aspect-ratio: 4 / 5;
+  border-radius: 50% 50% 16px 16px / 38% 38% 16px 16px;
+}
+
+[data-demo="nature"] .nature-tile-jam {
+  aspect-ratio: 4 / 5;
+  border-radius: 16px 16px 50% 50% / 16px 16px 38% 38%;
+}
+
+[data-demo="nature"] .nature-tile-pasta,
+[data-demo="nature"] .nature-tile-veg {
+  aspect-ratio: 16 / 9;
+}
+
+[data-demo="nature"] .nature-tile-label {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 1;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+}
+
+[data-demo="nature"] .nature-sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+  border-radius: 999px;
+  background: var(--sticker);
+  color: var(--sticker-ink);
+  text-align: center;
+  text-decoration: none;
+  transform: rotate(-2deg);
+  transition: transform 0.25s ease;
+}
+
+[data-demo="nature"] .nature-sticker:hover {
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+[data-demo="nature"] .nature-sticker b {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+[data-demo="nature"] .nature-sticker span {
+  margin-top: 4px;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-demo="nature"] .nature-marquee {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--paper);
+}
+
+[data-demo="nature"] .nature-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: nature-marquee 14s linear infinite;
+}
+
+[data-demo="nature"] .nature-marquee-copy {
+  flex-shrink: 0;
+  white-space: pre;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+}
+
+[data-demo="nature"] .nature-values {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 40px 14px 14px;
+}
+
+[data-demo="nature"] .nature-value-card {
+  padding: 32px 28px 36px;
+  border-radius: 28px 28px 28px 80px;
+  background: var(--panel);
+  color: var(--panel-ink);
+}
+
+[data-demo="nature"] .nature-value-card:nth-child(2) {
+  padding-top: 56px;
+  border-radius: 120px 120px 28px 28px / 60px 60px 28px 28px;
+}
+
+[data-demo="nature"] .nature-value-card:nth-child(3) {
+  border-radius: 80px 28px 28px 28px;
+}
+
+[data-demo="nature"] .nature-value-number {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 1.1rem;
+  color: var(--sticker);
+}
+
+[data-demo="nature"] .nature-value-card h2 {
+  margin: 8px 0 10px;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--forest);
+}
+
+[data-demo="nature"] .nature-value-card p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+[data-demo="nature"] .nature-visit {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 14px 14px 56px;
+}
+
+[data-demo="nature"] .nature-visit-link {
+  position: relative;
+  display: block;
+  min-height: 240px;
+  overflow: hidden;
+  border-radius: 120px 28px 28px 28px;
+  background: var(--forest);
+}
+
+[data-demo="nature"] .nature-visit-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+[data-demo="nature"] .nature-visit-link:hover .nature-visit-photo {
+  transform: scale(1.04);
+}
+
+[data-demo="nature"] .nature-visit-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 28px 24px 64px;
+  background: linear-gradient(90deg, rgba(20, 30, 22, 0.78), rgba(20, 30, 22, 0.15) 85%);
+  color: var(--paper);
+}
+
+[data-demo="nature"] .nature-visit-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.05;
+}
+
+[data-demo="nature"] .nature-visit-text {
+  max-width: 28rem;
+  margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+  [data-demo="nature"] .nature-blocks {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 170px 170px 130px auto 190px;
+  }
+
+  [data-demo="nature"] .nature-tile-cheese {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+    aspect-ratio: auto;
+  }
+
+  [data-demo="nature"] .nature-sticker {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  [data-demo="nature"] .nature-marquee {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  [data-demo="nature"] .nature-tile-oil {
+    grid-column: 1;
+    grid-row: 4;
+    aspect-ratio: 3 / 4;
+  }
+
+  [data-demo="nature"] .nature-tile-jam {
+    grid-column: 2;
+    grid-row: 4;
+    aspect-ratio: 3 / 4;
+  }
+
+  [data-demo="nature"] .nature-tile-pasta {
+    grid-column: 1;
+    grid-row: 5;
+    aspect-ratio: auto;
+  }
+
+  [data-demo="nature"] .nature-tile-veg {
+    grid-column: 2;
+    grid-row: 5;
+    aspect-ratio: auto;
+  }
+
+  [data-demo="nature"] .nature-values {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  [data-demo="nature"] .nature-blocks {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: clamp(110px, 9vw, 150px);
+  }
+
+  [data-demo="nature"] .nature-tile-cheese {
+    grid-column: 1 / 4;
+    grid-row: 1 / 4;
+  }
+
+  [data-demo="nature"] .nature-sticker {
+    grid-column: 4 / 6;
+    grid-row: 1;
+  }
+
+  [data-demo="nature"] .nature-tile-oil {
+    grid-column: 6;
+    grid-row: 1 / 3;
+    aspect-ratio: auto;
+  }
+
+  [data-demo="nature"] .nature-tile-pasta {
+    grid-column: 4 / 6;
+    grid-row: 2 / 4;
+  }
+
+  [data-demo="nature"] .nature-tile-jam {
+    grid-column: 6;
+    grid-row: 3 / 5;
+    aspect-ratio: auto;
+  }
+
+  [data-demo="nature"] .nature-marquee {
+    grid-column: 1 / 4;
+    grid-row: 4;
+  }
+
+  [data-demo="nature"] .nature-tile-veg {
+    grid-column: 4 / 6;
+    grid-row: 4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-demo="nature"] .nature-hero-slide,
+  [data-demo="nature"] .nature-tile,
+  [data-demo="nature"] .nature-sticker,
+  [data-demo="nature"] .nature-visit-photo {
+    transition: none;
+  }
+
+  [data-demo="nature"] .nature-tile-cheese .nature-tile-photo {
+    animation: none;
+  }
+
+  [data-demo="nature"] .nature-tile:hover {
+    transform: none;
+  }
+
+  [data-demo="nature"] .nature-sticker:hover {
+    transform: rotate(-2deg);
+  }
+
+  [data-demo="nature"] .nature-visit-link:hover .nature-visit-photo {
+    transform: none;
+  }
+
+  [data-demo="nature"] .nature-marquee-track {
+    width: 100%;
+    justify-content: center;
+    animation: none;
+  }
+
+  [data-demo="nature"] .nature-marquee-copy {
+    flex-shrink: 1;
+    white-space: normal;
+    text-align: center;
+  }
+
+  [data-demo="nature"] .nature-marquee-dup {
+    display: none;
+  }
+}

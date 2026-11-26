@@ -1,92 +1,153 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { Carousel } from '@/components/ui/Carousel'
-import type { CarouselSlide } from '@/components/ui/Carousel'
 import { natureProducts } from '@/demos/nature/data/products'
 import { NaturePhoto } from '@/demos/nature/components/NaturePhoto'
+import { HeroSlides } from '@/demos/nature/components/HeroSlides'
 
 export const Route = createFileRoute('/demo/nature/')({
   component: NatureHome,
 })
 
-const heroSlides: CarouselSlide[] = [
-  {
-    image: '/resources/002_green_benvenuti.png',
-    alt: 'Benvenuti nella nostra bottega',
-    caption: 'Buono, pulito e del territorio',
-    subcaption: 'Cibo biologico selezionato dai piccoli produttori locali',
-  },
-  {
-    image: '/resources/002_green_prodotti.png',
-    alt: 'I nostri prodotti',
-    caption: 'I nostri prodotti',
-    subcaption: 'Una selezione curata, stagionale e a filiera corta',
-    href: '/demo/nature/prodotti',
-  },
-  {
-    image: '/resources/002_green_contattaci.png',
-    alt: 'Contattaci',
-    caption: 'Vieni a trovarci',
-    subcaption: 'Ti aspettiamo in bottega a Rovereto',
-    href: '/demo/nature/contatti',
-  },
+const heroSlides = [
+  { name: 'benvenuti', alt: 'Benvenuti nella nostra bottega' },
+  { name: 'prodotti', alt: 'I nostri prodotti' },
+  { name: 'contattaci', alt: 'Vieni a trovarci' },
 ]
 
-function NatureHome() {
-  const featured = natureProducts.slice(0, 3)
+const values = [
+  { title: 'Filiera corta', text: 'Conosciamo di persona ogni produttore con cui lavoriamo.' },
+  { title: 'Biologico vero', text: 'Prodotti certificati, stagionali, selezionati per qualità.' },
+  { title: 'Il territorio', text: 'Sapori che raccontano le valli e i pascoli intorno a noi.' },
+]
+
+const MARQUEE_TEXT = 'filiera corta · prodotti del territorio · biologico vero · '
+const CHEESE_SIZES = '(min-width: 1024px) 50vw, 100vw'
+const ARCH_SIZES = '(min-width: 1024px) 16vw, (min-width: 768px) 50vw, 100vw'
+const WIDE_SIZES = '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'
+
+function findProduct(id: string) {
+  const product = natureProducts.find((candidate) => candidate.id === id)
+  if (!product) throw new Error(`Unknown Nature product: ${id}`)
+  return product
+}
+
+interface ProductTileProps {
+  productId: string
+  tileClass: string
+  sizes: string
+  label?: string
+  caption?: string
+}
+
+function ProductTile({ productId, tileClass, sizes, label, caption }: ProductTileProps) {
+  const product = findProduct(productId)
   return (
-    <div>
-      {/* Carousel hero a tema */}
-      <section className="max-w-6xl mx-auto px-4 pt-8">
-        <Carousel slides={heroSlides} />
+    <Link
+      to="/demo/nature/prodotti/$id"
+      params={{ id: product.id }}
+      className={`nature-tile ${tileClass}`}
+    >
+      <NaturePhoto
+        className="nature-tile-photo"
+        src={product.image}
+        alt={product.name}
+        height={product.imageHeight}
+        sizes={sizes}
+      />
+      {label && <span className="nature-tile-label">{label}</span>}
+      {caption && <span className="nature-tile-caption">{caption}</span>}
+    </Link>
+  )
+}
+
+function NatureHome() {
+  return (
+    <div className="nature-home">
+      <section className="nature-hero">
+        <HeroSlides slides={heroSlides} />
+        <div className="nature-hero-copy">
+          <p className="nature-hero-eyebrow">Bottega biologica · Rovereto</p>
+          <h1 className="nature-hero-title">
+            Il sapore
+            <br />
+            del territorio
+          </h1>
+          <Link to="/demo/nature/prodotti" className="nature-button">
+            Scopri i prodotti
+          </Link>
+        </div>
       </section>
 
-      {/* Valori — tre blocchi */}
-      <section className="max-w-6xl mx-auto px-4 py-14 grid grid-cols-1 md:grid-cols-3 gap-6">
-        {[
-          { t: 'Filiera corta', d: 'Conosciamo di persona ogni produttore con cui lavoriamo.' },
-          { t: 'Biologico vero', d: 'Prodotti certificati, stagionali, selezionati per qualità.' },
-          { t: 'Il territorio', d: 'Sapori che raccontano le valli e i pascoli intorno a noi.' },
-        ].map((b) => (
-          <div key={b.t} className="rounded-[var(--radius)] border border-[var(--border)] p-6" style={{ background: 'var(--surface)' }}>
-            <h3 className="font-semibold text-lg" style={{ color: 'var(--primary)' }}>{b.t}</h3>
-            <p className="text-sm text-[var(--muted)] mt-2 leading-relaxed">{b.d}</p>
+      <section className="nature-blocks" aria-label="I nostri prodotti">
+        <ProductTile
+          productId="formaggio-malga"
+          tileClass="nature-tile-cheese"
+          sizes={CHEESE_SIZES}
+          caption="Il formaggio di malga, dal latte alla stagionatura"
+        />
+        <Link to="/demo/nature/ordina" className="nature-sticker">
+          <b>Ordina</b>
+          <span>
+            e ritira
+            <br />
+            in bottega
+          </span>
+        </Link>
+        <ProductTile productId="olio-evo" tileClass="nature-tile-oil" sizes={ARCH_SIZES} />
+        <ProductTile
+          productId="pasta-grani"
+          tileClass="nature-tile-pasta"
+          sizes={WIDE_SIZES}
+          label="Pasta di grani antichi"
+        />
+        <ProductTile productId="confettura" tileClass="nature-tile-jam" sizes={ARCH_SIZES} />
+        <div className="nature-marquee">
+          <div className="nature-marquee-track">
+            <span className="nature-marquee-copy">
+              {MARQUEE_TEXT}
+              <span className="nature-marquee-dup" aria-hidden="true">
+                {MARQUEE_TEXT}
+              </span>
+            </span>
+            <span className="nature-marquee-copy nature-marquee-dup" aria-hidden="true">
+              {MARQUEE_TEXT}
+              {MARQUEE_TEXT}
+            </span>
           </div>
+        </div>
+        <ProductTile
+          productId="sottolio-ortaggi"
+          tileClass="nature-tile-veg"
+          sizes={WIDE_SIZES}
+          label="Verdure sott'olio"
+        />
+      </section>
+
+      <section className="nature-values">
+        {values.map((value, index) => (
+          <article key={value.title} className="nature-value-card">
+            <span className="nature-value-number">{`0${index + 1}`}</span>
+            <h2>{value.title}</h2>
+            <p>{value.text}</p>
+          </article>
         ))}
       </section>
 
-      {/* Banner "vieni a trovarci" con immagine cassa */}
-      <section className="max-w-6xl mx-auto px-4 pb-14">
-        <Link to="/demo/nature/contatti" className="group block relative rounded-[var(--radius)] overflow-hidden" style={{ aspectRatio: '21/8' }}>
-          <img src="/resources/002_green_cassa.png" alt="Vieni a trovarci in bottega" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/55 to-transparent flex flex-col justify-center p-6 md:p-10">
-            <h2 className="text-white text-2xl md:text-3xl font-bold drop-shadow">Vieni a trovarci in bottega</h2>
-            <p className="text-white/90 text-sm md:text-base mt-1 drop-shadow max-w-sm">Ti accogliamo con i sapori del territorio. Scopri dove siamo.</p>
-          </div>
+      <section className="nature-visit">
+        <Link to="/demo/nature/contatti" className="nature-visit-link">
+          <NaturePhoto
+            className="nature-visit-photo"
+            src="/resources/nature/cassa"
+            alt="Vieni a trovarci in bottega"
+            height={466}
+            sizes="(min-width: 1024px) 80vw, 100vw"
+          />
+          <span className="nature-visit-copy">
+            <span className="nature-visit-title">Vieni a trovarci in bottega</span>
+            <span className="nature-visit-text">
+              Ti accogliamo con i sapori del territorio. Scopri dove siamo.
+            </span>
+          </span>
         </Link>
-      </section>
-
-      {/* Prodotti in evidenza — layout asimmetrico */}
-      <section className="max-w-6xl mx-auto px-4 pb-16">
-        <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--primary)' }}>In evidenza</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {featured.map((p, i) => (
-            <Link
-              key={p.id}
-              to="/demo/nature/prodotti/$id"
-              params={{ id: p.id }}
-              className={`group rounded-[var(--radius)] border border-[var(--border)] overflow-hidden ${i === 0 ? 'md:col-span-2' : ''}`}
-              style={{ background: 'var(--surface)' }}
-            >
-              <div className={`overflow-hidden bg-black/5 ${i === 0 ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
-                <NaturePhoto src={p.image} alt={p.name} height={p.imageHeight} sizes="(min-width: 640px) 33vw, 100vw" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              </div>
-              <div className="p-5">
-                <h3 className="font-semibold" style={{ color: 'var(--text)' }}>{p.name}</h3>
-                <p className="text-sm text-[var(--muted)] mt-1">{p.shortDescription}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
       </section>
     </div>
   )
