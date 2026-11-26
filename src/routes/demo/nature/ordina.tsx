@@ -19,14 +19,12 @@ const quantityOptions = [
   { value: 4, label: '4+' },
 ]
 
-const sheetColumnLetters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K']
-
 interface SheetOrder {
   rowNumber: number
   receivedAt: string
   name: string
   phone: string
-  quantities: Array<number>
+  quantities: Record<string, number>
   pickupDay: string
   slotIndex: number
   isNew: boolean
@@ -38,7 +36,7 @@ const sheetOrders: Array<SheetOrder> = [
     receivedAt: '25/11/2026 18:42',
     name: 'Giulia Fittizi',
     phone: '000 000 0001',
-    quantities: [1, 0, 2, 0, 0, 1],
+    quantities: { 'miele-montagna': 1, 'olio-evo': 2, 'pasta-grani': 1 },
     pickupDay: '27/11/2026',
     slotIndex: 0,
     isNew: false,
@@ -48,7 +46,7 @@ const sheetOrders: Array<SheetOrder> = [
     receivedAt: '26/11/2026 09:15',
     name: 'Marco Esempio',
     phone: '000 000 0002',
-    quantities: [0, 1, 0, 3, 0, 0],
+    quantities: { 'formaggio-malga': 1, 'sottolio-ortaggi': 3 },
     pickupDay: '27/11/2026',
     slotIndex: 3,
     isNew: false,
@@ -58,7 +56,7 @@ const sheetOrders: Array<SheetOrder> = [
     receivedAt: '26/11/2026 11:03',
     name: 'Anna Demo',
     phone: '000 000 0003',
-    quantities: [2, 0, 1, 0, 1, 0],
+    quantities: { 'miele-montagna': 2, 'olio-evo': 1, confettura: 1 },
     pickupDay: '28/11/2026',
     slotIndex: 1,
     isNew: true,
@@ -70,6 +68,7 @@ const emptySheetRowNumber = sheetOrders[sheetOrders.length - 1].rowNumber + 1
 const sheetFixedHeaders = ['Informazioni cronologiche', 'Nome e cognome', 'Telefono']
 const sheetProductHeaders = natureProducts.map((product) => product.name.split(' ')[0])
 const sheetHeaders = [...sheetFixedHeaders, ...sheetProductHeaders, 'Ritiro', 'Fascia']
+const sheetColumnLetters = sheetHeaders.map((_, index) => String.fromCharCode(65 + index))
 const emptySheetCells = Array.from({ length: sheetHeaders.length }, (_, index) => index)
 
 function NatureOrder() {
@@ -121,7 +120,7 @@ function NatureOrder() {
       </ol>
 
       <div className="nature-duo">
-        <section className="nature-duo-form" aria-labelledby="nature-duo-form-title">
+        <section aria-labelledby="nature-duo-form-title">
           <div className="nature-duo-head">
             <span className="nature-duo-label">Lato cliente</span>
             <h2 id="nature-duo-form-title" className="nature-duo-title">Il cliente compila il modulo</h2>
@@ -205,7 +204,7 @@ function NatureOrder() {
                   </tr>
                 </thead>
                 <tbody>
-                  {natureProducts.map((product, productIndex) => (
+                  {natureProducts.map((product) => (
                     <tr key={product.id}>
                       <th scope="row">{product.name}</th>
                       {quantityOptions.map((option) => (
@@ -215,7 +214,8 @@ function NatureOrder() {
                             type="radio"
                             name={`qty-${product.id}`}
                             value={option.value}
-                            defaultChecked={newestOrder.quantities[productIndex] === option.value}
+                            defaultChecked={(newestOrder.quantities[product.id] ?? 0) === option.value}
+                            required
                             aria-label={`${product.name}: ${option.label}`}
                           />
                         </td>
@@ -232,7 +232,7 @@ function NatureOrder() {
               </label>
               <input
                 id="order-day"
-                className="nature-gform-input nature-gform-date"
+                className="nature-gform-input"
                 name="pickupDay"
                 type="date"
                 aria-required="true"
@@ -251,6 +251,7 @@ function NatureOrder() {
                     name="pickupSlot"
                     value={slot}
                     defaultChecked={slotIndex === newestOrder.slotIndex}
+                    required
                   />
                   {slot}
                 </label>
@@ -306,7 +307,12 @@ function NatureOrder() {
               <span>fx</span>
               <span>{sheetHeaders[0]}</span>
             </div>
-            <div className="nature-sheet-scroll">
+            <div
+              className="nature-sheet-scroll"
+              role="region"
+              tabIndex={0}
+              aria-label="Foglio delle risposte, scorri in orizzontale"
+            >
               <table className="nature-sheet-cells">
                 <caption className="nature-sheet-caption">Ordini Bottega Nature (risposte)</caption>
                 <thead>
@@ -330,8 +336,8 @@ function NatureOrder() {
                       <td>{order.receivedAt}</td>
                       <td>{order.name}</td>
                       <td>{order.phone}</td>
-                      {order.quantities.map((quantity, quantityIndex) => (
-                        <td key={natureProducts[quantityIndex].id} className="nature-sheet-number">{quantity}</td>
+                      {natureProducts.map((product) => (
+                        <td key={product.id} className="nature-sheet-number">{order.quantities[product.id] ?? 0}</td>
                       ))}
                       <td>{order.pickupDay}</td>
                       <td>{pickupSlots[order.slotIndex]}</td>

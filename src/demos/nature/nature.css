@@ -1463,6 +1463,12 @@
   background: radial-gradient(var(--forest) 0 4px, var(--white) 5px);
 }
 
+@media (forced-colors: active) {
+  [data-demo="nature"] .nature-gform-radio {
+    appearance: auto;
+  }
+}
+
 [data-demo="nature"] .nature-gform-choice {
   display: flex;
   align-items: center;
@@ -1600,6 +1606,11 @@
 
 [data-demo="nature"] .nature-sheet-scroll {
   overflow-x: auto;
+}
+
+[data-demo="nature"] .nature-sheet-scroll:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 [data-demo="nature"] .nature-sheet-cells {
