@@ -25,7 +25,7 @@ const demos = [
     title: 'Nature — Bottega bio',
     description:
       'Negozio di cibo curato, biologico e del territorio. Stile botanico, caldo ed editoriale.',
-    image: '/resources/002_green_benvenuti.png',
+    image: '/resources/nature.webp',
   },
   {
     to: '/demo/essential',
