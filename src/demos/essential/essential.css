@@ -56,10 +56,6 @@ html:has([data-demo="essential"]) {
   overflow-x: clip;
 }
 
-body:has([data-demo="essential"] .header__nav--open) {
-  overflow: hidden;
-}
-
 [data-demo="essential"] img {
   max-width: 100%;
   height: auto;
@@ -700,6 +696,10 @@ body:has([data-demo="essential"] .header__nav--open) {
 }
 
 @media (max-width: 899px) {
+
+  body:has([data-demo="essential"] .header__nav--open) {
+    overflow: hidden;
+  }
 
   [data-demo="essential"] .header__toggle {
     display: flex;
