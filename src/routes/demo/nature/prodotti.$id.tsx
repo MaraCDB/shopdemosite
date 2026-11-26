@@ -1,7 +1,9 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
+import { MessageCircle } from 'lucide-react'
 import { natureProducts } from '@/demos/nature/data/products'
 import { partners } from '@/demos/nature/data/partners'
 import { NaturePhoto } from '@/demos/nature/components/NaturePhoto'
+import { AVAILABILITY_MESSAGE, whatsappLink } from '@/demos/nature/contact'
 
 export const Route = createFileRoute('/demo/nature/prodotti/$id')({
   component: NatureProductDetail,
@@ -16,23 +18,46 @@ export const Route = createFileRoute('/demo/nature/prodotti/$id')({
 function NatureProductDetail() {
   const { product, producer } = Route.useLoaderData()
   return (
-    <div className="max-w-6xl mx-auto px-4 py-12">
-      <Link to="/demo/nature/prodotti" className="inline-block mb-6 text-[var(--muted)] hover:text-[var(--primary)] transition-colors">
+    <div className="nature-products">
+      <Link to="/demo/nature/prodotti" className="nature-product-back">
         &larr; Torna ai prodotti
       </Link>
-      <div className="flex flex-col md:flex-row gap-10">
-        <div className="w-full md:w-1/2">
-          <NaturePhoto src={product.image} alt={product.name} height={product.imageHeight} sizes="(min-width: 768px) 50vw, 100vw" className="w-full rounded-[var(--radius)] object-cover" />
-        </div>
-        <div className="w-full md:w-1/2">
-          <h1 className="text-3xl font-bold" style={{ color: 'var(--primary)' }}>{product.name}</h1>
-          <p className="mt-4 text-[var(--text)] leading-relaxed">{product.description}</p>
+      <div className="nature-detail">
+        <NaturePhoto
+          src={product.image}
+          alt={product.name}
+          height={product.imageHeight}
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="nature-detail-photo"
+          eager
+        />
+        <div className="nature-detail-info">
+          <h1 className="nature-products-title">{product.name}</h1>
+          <p className="nature-detail-text">{product.description}</p>
           {producer && (
-            <p className="mt-4 text-sm text-[var(--muted)]">
-              Produttore: <strong style={{ color: 'var(--text)' }}>{producer.name}</strong> — {producer.area}
+            <p className="nature-detail-producer">
+              Produttore:{' '}
+              <Link to="/demo/nature/marchi" className="nature-detail-producer-link">
+                {producer.name}
+              </Link>{' '}
+              — {producer.area}
             </p>
           )}
-          <p className="text-2xl font-bold mt-6" style={{ color: 'var(--primary)' }}>{product.price.toLocaleString('it-IT')} €</p>
+          <p className="nature-detail-price">{product.price.toLocaleString('it-IT')} €</p>
+          <div className="nature-detail-actions">
+            <a
+              className="nature-wa-button"
+              href={whatsappLink(AVAILABILITY_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle aria-hidden="true" size={20} />
+              Chiedi la disponibilità di oggi
+            </a>
+            <Link to="/demo/nature/ordina" className="nature-detail-order">
+              Ordina e ritira in bottega
+            </Link>
+          </div>
         </div>
       </div>
     </div>
