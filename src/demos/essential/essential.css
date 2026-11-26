@@ -1,10 +1,12 @@
 [data-demo="essential"] {
-  --color-primary:    #1F3D2B;
-  --color-secondary:  #7C9A87;
-  --color-light:      #DCE8E2;
-  --color-text:       #4A4A4A;
-  --color-bg:         #F7F8F6;
+  --color-primary:    #111827;
+  --color-secondary:  #111827;
+  --color-light:      #F3F4F6;
+  --color-text:       #111827;
+  --color-bg:         #FFFFFF;
   --color-white:      #ffffff;
+  --color-accent:     #EF4444;
+  --color-border:     #D1D5DB;
 
   --font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-size-base:  1rem;
@@ -18,9 +20,9 @@
   --radius:    12px;
   --radius-sm: 8px;
 
-  --shadow-soft:  0 2px 16px rgba(31, 61, 43, 0.06);
-  --shadow-card:  0 4px 24px rgba(31, 61, 43, 0.08);
-  --shadow-hover: 0 8px 32px rgba(31, 61, 43, 0.12);
+  --shadow-soft:  0 2px 16px rgba(17, 24, 39, 0.06);
+  --shadow-card:  0 4px 24px rgba(17, 24, 39, 0.08);
+  --shadow-hover: 0 8px 32px rgba(17, 24, 39, 0.12);
 
   --transition: 0.3s ease;
   --container-max: 1080px;
@@ -111,13 +113,13 @@ body:has([data-demo="essential"] .header__nav--open) {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: rgba(247, 248, 246, 0.92);
+  background-color: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 [data-demo="essential"] .header--scrolled {
-  box-shadow: 0 1px 12px rgba(31, 61, 43, 0.08);
+  box-shadow: 0 1px 12px rgba(17, 24, 39, 0.08);
 }
 
 [data-demo="essential"] .header__inner {
@@ -176,7 +178,7 @@ body:has([data-demo="essential"] .header__nav--open) {
   bottom: -4px;
   width: 0;
   height: 2px;
-  background-color: var(--color-secondary);
+  background-color: var(--color-accent);
   border-radius: 1px;
   transition: width var(--transition);
 }
@@ -190,7 +192,7 @@ body:has([data-demo="essential"] .header__nav--open) {
 }
 
 [data-demo="essential"] .header__link--cta {
-  background-color: var(--color-primary);
+  background-color: var(--color-accent);
   color: var(--color-white) !important;
   padding: 0.5rem 1.25rem;
   border-radius: 50px;
@@ -202,7 +204,7 @@ body:has([data-demo="essential"] .header__nav--open) {
 }
 
 [data-demo="essential"] .header__link--cta:hover {
-  background-color: var(--color-secondary);
+  background-color: var(--color-primary);
   transform: translateY(-1px);
 }
 
@@ -253,15 +255,15 @@ body:has([data-demo="essential"] .header__nav--open) {
 }
 
 [data-demo="essential"] .btn--primary {
-  background-color: var(--color-primary);
+  background-color: var(--color-accent);
   color: var(--color-white);
-  box-shadow: 0 4px 16px rgba(31, 61, 43, 0.18);
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.18);
 }
 
 [data-demo="essential"] .btn--primary:hover {
-  background-color: #2a5239;
+  background-color: var(--color-primary);
   transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(31, 61, 43, 0.22);
+  box-shadow: 0 6px 24px rgba(239, 68, 68, 0.22);
 }
 
 [data-demo="essential"] .btn--large {
@@ -298,7 +300,7 @@ body:has([data-demo="essential"] .header__nav--open) {
 
 [data-demo="essential"] .problema {
   padding: 4.5rem 0;
-  background-color: var(--color-bg);
+  background-color: var(--color-primary);
 }
 
 [data-demo="essential"] .problema__inner {
@@ -309,13 +311,13 @@ body:has([data-demo="essential"] .header__nav--open) {
 
 [data-demo="essential"] .problema__text {
   font-size: var(--font-size-xl);
-  color: var(--color-text);
+  color: var(--color-border);
   line-height: 1.6;
   margin-bottom: 0.35rem;
 }
 
 [data-demo="essential"] .problema__text--evidenza {
-  color: var(--color-primary);
+  color: var(--color-accent);
   font-weight: 700;
   margin-top: 0.75rem;
   font-size: 1.6rem;
@@ -344,7 +346,9 @@ body:has([data-demo="essential"] .header__nav--open) {
 }
 
 [data-demo="essential"] .card {
-  background-color: var(--color-bg);
+  background-color: var(--color-light);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-accent);
   border-radius: var(--radius);
   padding: 2rem 1.75rem;
   box-shadow: var(--shadow-soft);
@@ -544,7 +548,7 @@ body:has([data-demo="essential"] .header__nav--open) {
 
 [data-demo="essential"] .cta-finale {
   padding: 5rem 0;
-  background: linear-gradient(170deg, var(--color-light) 0%, var(--color-bg) 100%);
+  background-color: var(--color-primary);
   text-align: center;
 }
 
@@ -556,12 +560,12 @@ body:has([data-demo="essential"] .header__nav--open) {
 [data-demo="essential"] .cta-finale__title {
   font-size: var(--font-size-2xl);
   margin-bottom: 1rem;
-  color: var(--color-primary);
+  color: var(--color-white);
 }
 
 [data-demo="essential"] .cta-finale__text {
   font-size: var(--font-size-base);
-  color: var(--color-text);
+  color: var(--color-border);
   margin-bottom: 2rem;
   line-height: 1.7;
 }
