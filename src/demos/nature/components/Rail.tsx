@@ -16,7 +16,7 @@ const FOCUSABLE_SELECTOR = 'a[href], button'
 export function Rail() {
   const [isOpen, setIsOpen] = useState(false)
   const burgerRef = useRef<HTMLButtonElement>(null)
-  const panelRef = useRef<HTMLElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
 
   const closePanel = useCallback(() => {
     setIsOpen(false)
@@ -81,10 +81,10 @@ export function Rail() {
         ref={burgerRef}
         type="button"
         className="nature-burger"
-        aria-label={isOpen ? 'Chiudi il menù' : 'Apri il menù'}
+        aria-label="Menù"
         aria-expanded={isOpen}
         aria-controls="nature-panel"
-        onClick={() => setIsOpen(true)}
+        onClick={() => (isOpen ? closePanel() : setIsOpen(true))}
       >
         <i />
         <i />
@@ -94,49 +94,52 @@ export function Rail() {
         Bottega biologica
       </span>
       {isOpen && <div className="nature-scrim" aria-hidden="true" onClick={closePanel} />}
-      <nav
+      <div
         id="nature-panel"
         ref={panelRef}
         className="nature-panel"
-        aria-label="Menù principale"
-        aria-modal={isOpen ? 'true' : undefined}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menù"
         hidden={!isOpen}
       >
         <button type="button" className="nature-panel-close" aria-label="Chiudi il menù" onClick={closePanel}>
           ×
         </button>
-        <div className="nature-panel-links">
-          {panelLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className="nature-panel-link"
-              activeProps={{ className: 'is-active' }}
-              activeOptions={{ exact: link.exact }}
-              onClick={closePanel}
-            >
-              {link.label}
+        <nav className="nature-panel-nav" aria-label="Menù principale">
+          <div className="nature-panel-links">
+            {panelLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="nature-panel-link"
+                activeProps={{ className: 'is-active' }}
+                activeOptions={{ exact: link.exact }}
+                onClick={closePanel}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+          <div className="nature-panel-info">
+            <p>
+              Stazione FS di Rovereto
+              <br />
+              Piazzale Orsi, 38068 Rovereto (TN)
+            </p>
+            <p>
+              Mar – Sab: 8:30 – 19:00
+              <br />
+              Domenica: 9:00 – 13:00
+              <br />
+              Lunedì: Chiuso
+            </p>
+            <Link to="/" className="nature-panel-demos" onClick={closePanel}>
+              Tutte le demo
             </Link>
-          ))}
-        </div>
-        <div className="nature-panel-info">
-          <p>
-            Stazione FS di Rovereto
-            <br />
-            Piazzale Orsi, 38068 Rovereto (TN)
-          </p>
-          <p>
-            Mar – Sab: 8:30 – 19:00
-            <br />
-            Domenica: 9:00 – 13:00
-            <br />
-            Lunedì: Chiuso
-          </p>
-          <Link to="/" className="nature-panel-demos" onClick={closePanel}>
-            Tutte le demo
-          </Link>
-        </div>
-      </nav>
+          </div>
+        </nav>
+      </div>
     </header>
   )
 }

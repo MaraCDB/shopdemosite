@@ -54,6 +54,10 @@
   --sticker: #A9522B;
   --sticker-ink: #FBF3E4;
   --honey: #E2A64B;
+  --honey-light: #EBBB6C;
+  --white: #FFFFFF;
+  --shade: 20 30 22;
+  --focus-ring: var(--forest);
   --ink: #1F2E22;
   --panel: #FBF1EA;
   --panel-ink: #5E5547;
@@ -82,7 +86,7 @@
 }
 
 [data-demo="nature"] :focus-visible {
-  outline: 2px solid var(--honey);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -183,8 +187,8 @@
   animation: nature-panel-in 0.25s ease-out;
 }
 
-[data-demo="nature"] .nature-panel :focus-visible {
-  outline-color: var(--forest);
+[data-demo="nature"] .nature-panel {
+  --focus-ring: var(--forest);
 }
 
 [data-demo="nature"] .nature-panel-close {
@@ -201,6 +205,12 @@
   font-weight: 200;
   line-height: 1;
   cursor: pointer;
+}
+
+[data-demo="nature"] .nature-panel-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
 [data-demo="nature"] .nature-panel-links {
@@ -261,6 +271,7 @@
 }
 
 [data-demo="nature"] .nature-footer {
+  --focus-ring: var(--honey);
   margin-top: 64px;
   background: var(--forest);
   color: var(--paper);
@@ -305,7 +316,7 @@
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--honey);
+  color: var(--honey-light);
 }
 
 [data-demo="nature"] .nature-footer ul {
@@ -352,6 +363,7 @@
     margin-bottom: -100vh;
     margin-bottom: -100dvh;
     padding: 12px 0;
+    --focus-ring: var(--honey);
     background: var(--forest);
     border-bottom: 0;
   }
@@ -435,6 +447,7 @@
 }
 
 [data-demo="nature"] .nature-hero {
+  --focus-ring: var(--honey);
   position: relative;
   height: min(78vh, 720px);
   overflow: hidden;
@@ -447,7 +460,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(20, 30, 22, 0.5), rgba(20, 30, 22, 0.1) 45%, rgba(20, 30, 22, 0.78));
+  background: linear-gradient(180deg, rgb(var(--shade) / 0.5), rgb(var(--shade) / 0.1) 45%, rgb(var(--shade) / 0.78));
 }
 
 [data-demo="nature"] .nature-hero-slides {
@@ -516,7 +529,7 @@
   margin: 0 0 18px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(20, 30, 22, 0.85);
+  background: rgb(var(--shade) / 0.85);
   font-family: var(--font-label);
   font-size: 0.85rem;
   letter-spacing: 0.2em;
@@ -589,7 +602,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(20, 30, 22, 0) 50%, rgba(20, 30, 22, 0.78));
+  background: linear-gradient(180deg, rgb(var(--shade) / 0) 50%, rgb(var(--shade) / 0.78));
 }
 
 [data-demo="nature"] .nature-tile-caption {
@@ -775,7 +788,7 @@
   flex-direction: column;
   justify-content: center;
   padding: 24px 28px 24px 64px;
-  background: linear-gradient(90deg, rgba(20, 30, 22, 0.78), rgba(20, 30, 22, 0.15) 85%);
+  background: linear-gradient(90deg, rgb(var(--shade) / 0.78), rgb(var(--shade) / 0.15) 85%);
   color: var(--paper);
 }
 
@@ -917,7 +930,7 @@
   padding: 12px 24px;
   border-radius: 999px;
   background: var(--wa);
-  color: #ffffff;
+  color: var(--white);
   font-family: var(--font-body);
   font-weight: 600;
   text-decoration: none;
@@ -1234,7 +1247,7 @@
   padding: 10px 12px;
   border: 1px solid var(--forest);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--white);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1rem;

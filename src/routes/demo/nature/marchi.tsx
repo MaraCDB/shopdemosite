@@ -24,7 +24,7 @@ function NaturePartners() {
                 sizes="96px"
               />
             </div>
-            <div className="nature-partner-body">
+            <div>
               <h2 className="nature-partner-name">{partner.name}</h2>
               <p className="nature-partner-area">{partner.area}</p>
               <p className="nature-partner-text">{partner.description}</p>

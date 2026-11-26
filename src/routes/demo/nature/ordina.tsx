@@ -55,7 +55,7 @@ function NatureOrder() {
           <span className="nature-order-step-number" aria-hidden="true">03</span>
           <h2 className="nature-order-step-title">Ritira in bottega</h2>
           <p className="nature-order-step-text">
-            L'ordine arriva già in ordine nel nostro foglio: lo prepariamo e ti aspetta alla cassa.
+            L'ordine arriva già pronto nel nostro foglio: lo prepariamo e ti aspetta alla cassa.
           </p>
         </li>
       </ol>

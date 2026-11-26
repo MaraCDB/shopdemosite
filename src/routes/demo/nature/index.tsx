@@ -49,7 +49,7 @@ function ProductTile({ productId, tileClass, sizes, label, caption }: ProductTil
       <NaturePhoto
         className="nature-tile-photo"
         src={product.image}
-        alt={product.name}
+        alt={label || caption ? '' : product.name}
         height={product.imageHeight}
         sizes={sizes}
       />

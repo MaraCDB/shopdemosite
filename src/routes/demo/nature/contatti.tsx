@@ -27,7 +27,7 @@ function NatureContact() {
         <section className="nature-contact-card">
           <Clock aria-hidden="true" size={22} />
           <h2 className="nature-contact-label">Orari</h2>
-          <ul className="nature-contact-text nature-contact-hours" role="list">
+          <ul className="nature-contact-text" role="list">
             <li>Mar – Sab: 8:30 – 19:00</li>
             <li>Domenica: 9:00 – 13:00</li>
             <li>Lunedì: Chiuso</li>
@@ -44,7 +44,7 @@ function NatureContact() {
 
       <div className="nature-contact-layout">
         <form
-          name="contatti-nature"
+          name="nature-contact"
           className="nature-contact-form"
           onSubmit={(event) => {
             event.preventDefault()
@@ -53,18 +53,18 @@ function NatureContact() {
         >
           <h2 className="nature-contact-form-title">Scrivici</h2>
           <div className="nature-order-field">
-            <label htmlFor="nome">Nome</label>
-            <input id="nome" name="nome" type="text" required placeholder="Il tuo nome" />
+            <label htmlFor="contact-name">Nome</label>
+            <input id="contact-name" name="name" type="text" required placeholder="Il tuo nome" />
           </div>
           <div className="nature-order-field">
-            <label htmlFor="email">Email</label>
-            <input id="email" name="email" type="email" required placeholder="tua@email.it" />
+            <label htmlFor="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" required placeholder="tua@email.it" />
           </div>
           <div className="nature-order-field">
-            <label htmlFor="messaggio">Messaggio</label>
+            <label htmlFor="contact-message">Messaggio</label>
             <textarea
-              id="messaggio"
-              name="messaggio"
+              id="contact-message"
+              name="message"
               required
               rows={4}
               placeholder="Come possiamo aiutarti?"

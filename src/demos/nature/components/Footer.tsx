@@ -15,11 +15,11 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <h3 className="nature-footer-label"><MapPin size={16} /> Dove siamo</h3>
+          <h2 className="nature-footer-label"><MapPin size={16} /> Dove siamo</h2>
           <p>Stazione FS di Rovereto<br />Piazzale Orsi, 38068 Rovereto (TN)</p>
         </div>
         <div>
-          <h3 className="nature-footer-label"><Clock size={16} /> Orari</h3>
+          <h2 className="nature-footer-label"><Clock size={16} /> Orari</h2>
           <ul>
             <li>Mar – Sab: 8:30 – 19:00</li>
             <li>Domenica: 9:00 – 13:00</li>

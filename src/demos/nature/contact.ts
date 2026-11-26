@@ -1,4 +1,4 @@
-export const NATURE_WHATSAPP_NUMBER = '390000000000'
+const NATURE_WHATSAPP_NUMBER = '390000000000'
 
 export const AVAILABILITY_MESSAGE = 'Buongiorno, che prodotti sono disponibili oggi?'
 

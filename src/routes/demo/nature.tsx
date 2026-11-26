@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
-import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Outlet } from '@tanstack/react-router'
 import { Rail } from '@/demos/nature/components/Rail'
 import { Footer } from '@/demos/nature/components/Footer'
 import { DemoBar } from '@/components/portfolio/DemoBar'
+import { NatureNotFound } from '@/demos/nature/components/NotFound'
 
 export const Route = createFileRoute('/demo/nature')({
   component: NatureLayout,
@@ -32,18 +33,3 @@ function NatureLayout() {
   )
 }
 
-function NatureNotFound() {
-  return (
-    <NatureShell>
-      <div className="nature-products nature-notfound">
-        <h1 className="nature-products-title">Pagina non trovata</h1>
-        <p className="nature-products-intro">
-          La pagina che cerchi non esiste o è stata spostata. Torna alla bottega e scegli da lì.
-        </p>
-        <Link to="/demo/nature" className="nature-notfound-link">
-          Torna alla home di Nature
-        </Link>
-      </div>
-    </NatureShell>
-  )
-}

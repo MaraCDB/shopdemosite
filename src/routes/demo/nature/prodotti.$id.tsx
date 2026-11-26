@@ -4,9 +4,11 @@ import { natureProducts } from '@/demos/nature/data/products'
 import { partners } from '@/demos/nature/data/partners'
 import { NaturePhoto } from '@/demos/nature/components/NaturePhoto'
 import { AVAILABILITY_MESSAGE, whatsappLink } from '@/demos/nature/contact'
+import { NatureNotFound } from '@/demos/nature/components/NotFound'
 
 export const Route = createFileRoute('/demo/nature/prodotti/$id')({
   component: NatureProductDetail,
+  notFoundComponent: NatureNotFound,
   loader: ({ params }) => {
     const product = natureProducts.find((p) => p.id === params.id)
     if (!product) throw notFound()
@@ -31,7 +33,7 @@ function NatureProductDetail() {
           className="nature-detail-photo"
           eager
         />
-        <div className="nature-detail-info">
+        <div>
           <h1 className="nature-products-title">{product.name}</h1>
           <p className="nature-detail-text">{product.description}</p>
           {producer && (
