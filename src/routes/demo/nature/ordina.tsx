@@ -123,7 +123,7 @@ function NatureOrder() {
       <div className="nature-duo">
         <section className="nature-duo-form" aria-labelledby="nature-duo-form-title">
           <div className="nature-duo-head">
-            <span className="nature-duo-number" aria-hidden="true">02</span>
+            <span className="nature-duo-label">Lato cliente</span>
             <h2 id="nature-duo-form-title" className="nature-duo-title">Il cliente compila il modulo</h2>
           </div>
           <p className="nature-duo-note">
@@ -281,7 +281,7 @@ function NatureOrder() {
 
         <section className="nature-duo-sheet" aria-labelledby="nature-duo-sheet-title">
           <div className="nature-duo-head">
-            <span className="nature-duo-number" aria-hidden="true">03</span>
+            <span className="nature-duo-label">Lato negozio</span>
             <h2 id="nature-duo-sheet-title" className="nature-duo-title">Tu ricevi l'ordine nel foglio</h2>
           </div>
           <p className="nature-duo-note">

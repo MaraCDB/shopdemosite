@@ -1282,14 +1282,15 @@
 
 [data-demo="nature"] .nature-duo-head {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   margin: 0 0 14px;
 }
 
-[data-demo="nature"] .nature-duo-number {
+[data-demo="nature"] .nature-duo-label {
   font-family: var(--font-label);
-  font-size: 22px;
+  font-size: 18px;
   color: var(--sticker);
 }
 
