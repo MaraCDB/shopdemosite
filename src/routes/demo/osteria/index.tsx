@@ -122,7 +122,7 @@ function OsteriaHome() {
       <section id="menu">
         <div className="wrap">
           <div className="section-head">
-            <p className="eyebrow">Il menu</p>
+            <p className="eyebrow">Menù</p>
             <h2>Un menu che segue le stagioni</h2>
             <p>
               Una carta curata, costruita sui prodotti del territorio. Qui tre piatti simbolo della

@@ -87,7 +87,7 @@ html:has([data-demo="osteria"]) { scroll-behavior: smooth; scroll-padding-top: 7
 [data-demo="osteria"] .btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
 [data-demo="osteria"] .btn.ghost:hover { border-color: var(--fg); }
 [data-demo="osteria"] .btn.hero-cta {background: var(--hero-btn-bg); color: var(--hero-btn-fg); }
-[data-demo="osteria"] .btn.hero-ghost { background: transparent; color: var(--hero-fg); border-color: rgba(242,245,241,.35); }
+[data-demo="osteria"] .btn.hero-ghost { background: transparent; color: var(--hero-fg); border-color: rgba(242,245,241,.85); }
 [data-demo="osteria"] .btn svg { width: 18px; height: 18px; flex: none; }
 [data-demo="osteria"] .site-header {
   position: sticky; top: 0; z-index: 50;
