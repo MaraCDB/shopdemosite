@@ -689,6 +689,10 @@ html:has([data-demo="essential"]) {
 
 @media (max-width: 1023px) {
 
+  html:has([data-demo="essential"]) {
+    scrollbar-gutter: stable;
+  }
+
   body:has([data-demo="essential"] .header__nav--open) {
     overflow: hidden;
   }
