@@ -9,6 +9,7 @@ import {
 import type { ReactNode } from 'react'
 import products from '@/demos/classic/data/products'
 import { normalizeQuantity } from '@/demos/classic/cart/quantity'
+import { parseStoredLines } from '@/demos/classic/cart/parseStoredLines'
 
 export interface CartLine {
   productId: number
@@ -29,24 +30,6 @@ interface CartContextValue {
 const STORAGE_KEY = 'classic-demo-cart'
 
 const productById = new Map(products.map((product) => [product.id, product]))
-
-function parseStoredLines(raw: string | null): Array<CartLine> {
-  if (!raw) return []
-  try {
-    const parsed: unknown = JSON.parse(raw)
-    if (!Array.isArray(parsed)) return []
-    return parsed.filter(
-      (line): line is CartLine =>
-        typeof line === 'object' &&
-        line !== null &&
-        productById.has((line as CartLine).productId) &&
-        Number.isInteger((line as CartLine).quantity) &&
-        (line as CartLine).quantity > 0,
-    )
-  } catch {
-    return []
-  }
-}
 
 const CartContext = createContext<CartContextValue | null>(null)
 
