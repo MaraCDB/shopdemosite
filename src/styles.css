@@ -2,22 +2,9 @@
 @import "./demos/essential/essential.css" layer(components);
 @import "./demos/osteria/osteria.css" layer(components);
 @import "./demos/nature/nature.css" layer(components);
+@import "./demos/classic/classic.css" layer(components);
 
 :root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --text: #111827;
-  --muted: #6b7280;
-  --primary: #2563eb;
-  --primary-contrast: #ffffff;
-  --accent: #2563eb;
-  --border: #e5e7eb;
-  --radius: 0.75rem;
-  --font-head: system-ui, -apple-system, sans-serif;
-  --font-body: system-ui, -apple-system, sans-serif;
-}
-
-[data-demo="classic"] {
   --bg: #ffffff;
   --surface: #ffffff;
   --text: #111827;

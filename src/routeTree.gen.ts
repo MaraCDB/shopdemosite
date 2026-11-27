@@ -25,6 +25,8 @@ import { Route as DemoNatureContattiRouteImport } from './routes/demo/nature/con
 import { Route as DemoClassicOffersRouteImport } from './routes/demo/classic/offers'
 import { Route as DemoClassicDownloadRouteImport } from './routes/demo/classic/download'
 import { Route as DemoClassicContactRouteImport } from './routes/demo/classic/contact'
+import { Route as DemoClassicCheckoutRouteImport } from './routes/demo/classic/checkout'
+import { Route as DemoClassicCartRouteImport } from './routes/demo/classic/cart'
 import { Route as DemoNatureProdottiIndexRouteImport } from './routes/demo/nature/prodotti.index'
 import { Route as DemoClassicProductsIndexRouteImport } from './routes/demo/classic/products/index'
 import { Route as DemoNatureProdottiIdRouteImport } from './routes/demo/nature/prodotti.$id'
@@ -111,6 +113,16 @@ const DemoClassicContactRoute = DemoClassicContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => DemoClassicRoute,
 } as any)
+const DemoClassicCheckoutRoute = DemoClassicCheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => DemoClassicRoute,
+} as any)
+const DemoClassicCartRoute = DemoClassicCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => DemoClassicRoute,
+} as any)
 const DemoNatureProdottiIndexRoute = DemoNatureProdottiIndexRouteImport.update({
   id: '/prodotti/',
   path: '/prodotti/',
@@ -146,6 +158,8 @@ export interface FileRoutesByFullPath {
   '/demo/essential': typeof DemoEssentialRouteWithChildren
   '/demo/nature': typeof DemoNatureRouteWithChildren
   '/demo/osteria': typeof DemoOsteriaRouteWithChildren
+  '/demo/classic/cart': typeof DemoClassicCartRoute
+  '/demo/classic/checkout': typeof DemoClassicCheckoutRoute
   '/demo/classic/contact': typeof DemoClassicContactRoute
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
@@ -165,6 +179,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/demo/classic/cart': typeof DemoClassicCartRoute
+  '/demo/classic/checkout': typeof DemoClassicCheckoutRoute
   '/demo/classic/contact': typeof DemoClassicContactRoute
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
@@ -189,6 +205,8 @@ export interface FileRoutesById {
   '/demo/essential': typeof DemoEssentialRouteWithChildren
   '/demo/nature': typeof DemoNatureRouteWithChildren
   '/demo/osteria': typeof DemoOsteriaRouteWithChildren
+  '/demo/classic/cart': typeof DemoClassicCartRoute
+  '/demo/classic/checkout': typeof DemoClassicCheckoutRoute
   '/demo/classic/contact': typeof DemoClassicContactRoute
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
@@ -214,6 +232,8 @@ export interface FileRouteTypes {
     | '/demo/essential'
     | '/demo/nature'
     | '/demo/osteria'
+    | '/demo/classic/cart'
+    | '/demo/classic/checkout'
     | '/demo/classic/contact'
     | '/demo/classic/download'
     | '/demo/classic/offers'
@@ -233,6 +253,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/demo/classic/cart'
+    | '/demo/classic/checkout'
     | '/demo/classic/contact'
     | '/demo/classic/download'
     | '/demo/classic/offers'
@@ -256,6 +278,8 @@ export interface FileRouteTypes {
     | '/demo/essential'
     | '/demo/nature'
     | '/demo/osteria'
+    | '/demo/classic/cart'
+    | '/demo/classic/checkout'
     | '/demo/classic/contact'
     | '/demo/classic/download'
     | '/demo/classic/offers'
@@ -396,6 +420,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoClassicContactRouteImport
       parentRoute: typeof DemoClassicRoute
     }
+    '/demo/classic/checkout': {
+      id: '/demo/classic/checkout'
+      path: '/checkout'
+      fullPath: '/demo/classic/checkout'
+      preLoaderRoute: typeof DemoClassicCheckoutRouteImport
+      parentRoute: typeof DemoClassicRoute
+    }
+    '/demo/classic/cart': {
+      id: '/demo/classic/cart'
+      path: '/cart'
+      fullPath: '/demo/classic/cart'
+      preLoaderRoute: typeof DemoClassicCartRouteImport
+      parentRoute: typeof DemoClassicRoute
+    }
     '/demo/nature/prodotti/': {
       id: '/demo/nature/prodotti/'
       path: '/prodotti'
@@ -435,6 +473,8 @@ declare module '@tanstack/react-router' {
 }
 
 interface DemoClassicRouteChildren {
+  DemoClassicCartRoute: typeof DemoClassicCartRoute
+  DemoClassicCheckoutRoute: typeof DemoClassicCheckoutRoute
   DemoClassicContactRoute: typeof DemoClassicContactRoute
   DemoClassicDownloadRoute: typeof DemoClassicDownloadRoute
   DemoClassicOffersRoute: typeof DemoClassicOffersRoute
@@ -445,6 +485,8 @@ interface DemoClassicRouteChildren {
 }
 
 const DemoClassicRouteChildren: DemoClassicRouteChildren = {
+  DemoClassicCartRoute: DemoClassicCartRoute,
+  DemoClassicCheckoutRoute: DemoClassicCheckoutRoute,
   DemoClassicContactRoute: DemoClassicContactRoute,
   DemoClassicDownloadRoute: DemoClassicDownloadRoute,
   DemoClassicOffersRoute: DemoClassicOffersRoute,

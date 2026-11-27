@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import products, { categories } from '@/demos/classic/data/products'
 import { ArrowLeft } from 'lucide-react'
+import { formatPrice } from '@/demos/classic/lib/formatPrice'
+import { AddToCartButton } from '@/demos/classic/cart/AddToCartButton'
+import { SalePriceNote } from '@/demos/classic/components/SalePriceNote'
 
 export const Route = createFileRoute('/demo/classic/products/category/$category')({
   component: CategoryPage,
@@ -23,45 +26,57 @@ function CategoryPage() {
     <div className="max-w-6xl mx-auto px-4 py-10">
       <Link
         to="/demo/classic/products"
-        className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 transition-colors mb-6"
+        className="inline-flex items-center gap-1.5 text-sm text-[var(--mute)] hover:text-[var(--ink)] transition-colors mb-6"
       >
         <ArrowLeft size={16} />
         Tutte le Categorie
       </Link>
 
-      <h1 className="text-3xl font-bold text-gray-900 mb-2">{category.name}</h1>
-      <p className="text-gray-500 mb-10 max-w-xl">{category.description}</p>
+      <h1 className="font-[family-name:var(--script)] text-3xl font-semibold text-[var(--ink)] mb-2">{category.name}</h1>
+      <p className="text-[var(--mute)] mb-10 max-w-xl">{category.description}</p>
 
       {products.length === 0 ? (
-        <div className="text-center py-20 text-gray-400">
+        <div className="text-center py-20 text-[var(--mute)]">
           <p className="text-lg">Nessun prodotto in questa categoria al momento.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {products.map((product) => (
-            <Link
+            <div
               key={product.id}
-              to="/demo/classic/products/$productId"
-              params={{ productId: product.id.toString() }}
-              className="group rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition-shadow bg-white"
+              className="flex flex-col rounded-xl border border-[var(--line)] overflow-hidden hover:shadow-md transition-shadow bg-[var(--paper)]"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-gray-100">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
+              <Link
+                to="/demo/classic/products/$productId"
+                params={{ productId: product.id.toString() }}
+                className="group block flex-1 product-card__link"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-[var(--line)]">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="p-4 pb-2">
+                  <h3 className="font-semibold text-[var(--ink)]">{product.name}</h3>
+                  <p className="text-sm text-[var(--mute)] mt-1 line-clamp-2">
+                    {product.shortDescription}
+                  </p>
+                  <p
+                    className={`text-lg font-bold mt-2 ${
+                      product.salePrice !== undefined ? 'text-[var(--sale)]' : 'text-[var(--ink)]'
+                    }`}
+                  >
+                    {formatPrice(product.salePrice ?? product.price)}
+                  </p>
+                  <SalePriceNote product={product} />
+                </div>
+              </Link>
+              <div className="px-4 pb-4">
+                <AddToCartButton productId={product.id} productName={product.name} />
               </div>
-              <div className="p-4">
-                <h3 className="font-semibold text-gray-900">{product.name}</h3>
-                <p className="text-sm text-gray-500 mt-1 line-clamp-2">
-                  {product.shortDescription}
-                </p>
-                <p className="text-lg font-bold text-gray-900 mt-2">
-                  {product.price.toLocaleString('it-IT')} €
-                </p>
-              </div>
-            </Link>
+            </div>
           ))}
         </div>
       )}
