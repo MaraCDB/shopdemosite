@@ -1,6 +1,7 @@
 import { Calendar, Share2, Download, MessageCircle } from 'lucide-react'
 import type { MouseEvent } from 'react'
 import type { Offer } from '@/demos/classic/data/offers'
+import { loadCanvasFonts } from '@/demos/classic/components/canvasFonts'
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString('it-IT', {
@@ -43,7 +44,7 @@ export function OfferCard({ offer }: { offer: Offer }) {
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 
-  function handleDownloadVoucher(event: MouseEvent<HTMLButtonElement>) {
+  async function handleDownloadVoucher(event: MouseEvent<HTMLButtonElement>) {
     const canvas = document.createElement('canvas')
     canvas.width = 800
     canvas.height = 400
@@ -60,6 +61,8 @@ export function OfferCard({ offer }: { offer: Offer }) {
     const mutedColor = token('--ink-text-soft')
     const scriptFont = token('--script')
     const bodyFont = token('--font-body')
+
+    await loadCanvasFonts([`italic 600 48px ${scriptFont}`, `16px ${bodyFont}`])
 
     ctx.fillStyle = inkColor
     ctx.fillRect(0, 0, 800, 400)
