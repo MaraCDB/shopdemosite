@@ -641,6 +641,10 @@ html:has([data-demo="essential"]) {
     --font-size-hero: 3rem;
   }
 
+  [data-demo="essential"] .card__text {
+    text-align: left;
+  }
+
   [data-demo="essential"] .container {
     padding: 0 2rem;
   }
@@ -691,6 +695,15 @@ html:has([data-demo="essential"]) {
 
   [data-demo="essential"] .header__toggle {
     display: flex;
+  }
+
+  [data-demo="essential"] .header::before {
+    z-index: 1000;
+  }
+
+  [data-demo="essential"] .header__brand {
+    position: relative;
+    z-index: 1001;
   }
 
   [data-demo="essential"] .header__nav {
