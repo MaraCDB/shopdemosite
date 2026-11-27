@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useCart } from '@/demos/classic/cart/CartContext'
 import { useCartLines } from '@/demos/classic/cart/useCartLines'
@@ -27,12 +27,17 @@ function CheckoutPage() {
   const lines = useCartLines()
   const [delivery, setDelivery] = useState<DeliveryMethod>('shipping')
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
+  const confirmationHeadingRef = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    if (confirmation) confirmationHeadingRef.current?.focus()
+  }, [confirmation])
 
   if (confirmation) {
     return (
       <div className="wrap cart-page">
         <div className="cart-empty" role="status">
-          <h1 className="cart-title">
+          <h1 ref={confirmationHeadingRef} tabIndex={-1} className="cart-title">
             Grazie, {confirmation.customerName}! Ordine n. {confirmation.orderNumber} ricevuto.
           </h1>
           <p>Questa è una demo: nessun pagamento è stato effettuato e nessun dato è stato inviato.</p>

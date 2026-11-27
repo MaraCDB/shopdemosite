@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { MapPin, Phone, Mail, Clock } from 'lucide-react'
 
@@ -7,7 +7,12 @@ export const Route = createFileRoute('/demo/classic/contact')({
 })
 
 function ContactPage() {
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  const [submitCount, setSubmitCount] = useState(0)
+  const statusRef = useRef<HTMLParagraphElement>(null)
+
+  useEffect(() => {
+    if (submitCount > 0) statusRef.current?.focus()
+  }, [submitCount])
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
@@ -74,7 +79,7 @@ function ContactPage() {
               name="contact"
               onSubmit={(event) => {
                 event.preventDefault()
-                setIsSubmitted(true)
+                setSubmitCount((count) => count + 1)
               }}
               className="space-y-4"
             >
@@ -117,8 +122,8 @@ function ContactPage() {
               >
                 Invia Messaggio
               </button>
-              {isSubmitted && (
-                <p role="status" className="text-sm text-[var(--mute)]">Questa è una demo, il messaggio non viene inviato.</p>
+              {submitCount > 0 && (
+                <p ref={statusRef} tabIndex={-1} role="status" className="text-sm text-[var(--mute)]">Questa è una demo, il messaggio non viene inviato.</p>
               )}
             </form>
           </div>
