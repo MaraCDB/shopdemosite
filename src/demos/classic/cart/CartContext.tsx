@@ -8,6 +8,7 @@ import {
 } from 'react'
 import type { ReactNode } from 'react'
 import products from '@/demos/classic/data/products'
+import { normalizeQuantity } from '@/demos/classic/cart/quantity'
 
 export interface CartLine {
   productId: number
@@ -76,7 +77,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       current.some((line) => line.productId === productId)
         ? current.map((line) =>
             line.productId === productId
-              ? { ...line, quantity: line.quantity + 1 }
+              ? { ...line, quantity: normalizeQuantity(line.quantity + 1) }
               : line,
           )
         : [...current, { productId, quantity: 1 }],
@@ -84,11 +85,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const setQuantity = useCallback((productId: number, quantity: number) => {
+    const normalizedQuantity = normalizeQuantity(quantity)
     setLines((current) =>
-      quantity <= 0
+      normalizedQuantity === 0
         ? current.filter((line) => line.productId !== productId)
         : current.map((line) =>
-            line.productId === productId ? { ...line, quantity } : line,
+            line.productId === productId
+              ? { ...line, quantity: normalizedQuantity }
+              : line,
           ),
     )
   }, [])

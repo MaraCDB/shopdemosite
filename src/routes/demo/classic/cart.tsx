@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useCart } from '@/demos/classic/cart/CartContext'
 import { useCartLines } from '@/demos/classic/cart/useCartLines'
+import { MAX_CART_QUANTITY } from '@/demos/classic/cart/quantity'
 import { CartLoading, EmptyCart } from '@/demos/classic/cart/EmptyCart'
 import { FREE_SHIPPING_THRESHOLD, getShippingCost } from '@/demos/classic/cart/shipping'
 import { formatPrice } from '@/demos/classic/lib/formatPrice'
@@ -78,6 +79,7 @@ function CartPage() {
                       type="button"
                       className="qty__btn"
                       aria-label={`Aumenta quantità: ${product.name}`}
+                      disabled={quantity >= MAX_CART_QUANTITY}
                       onClick={() => setQuantity(product.id, quantity + 1)}
                     >
                       +
