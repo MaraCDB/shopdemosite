@@ -485,7 +485,8 @@
 }
 
 [data-demo="lido"] .lido-bookbar__field input,
-[data-demo="lido"] .lido-bookbar__field select {
+[data-demo="lido"] .lido-bookbar__field select,
+[data-demo="lido"] .lido-bookbar__field textarea {
   display: block;
   width: 100%;
   min-height: 2.75rem;
@@ -907,6 +908,177 @@
   color: var(--petrol);
 }
 
+[data-demo="lido"] .lido-bookbar__field textarea {
+  resize: vertical;
+}
+
+[data-demo="lido"] .lido-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  align-items: start;
+}
+
+[data-demo="lido"] .lido-contact-info__heading {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+[data-demo="lido"] .lido-contact-hours {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+[data-demo="lido"] .lido-contact-hours__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed #d8c7a5;
+}
+
+[data-demo="lido"] .lido-contact-hours__row dt {
+  min-width: 11rem;
+  font-weight: 600;
+}
+
+[data-demo="lido"] .lido-contact-address {
+  display: grid;
+  gap: 0.5rem;
+  font-style: normal;
+}
+
+[data-demo="lido"] .lido-contact-address a {
+  color: var(--petrol);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-demo="lido"] .lido-contact-address a:hover {
+  color: var(--gold-dark);
+}
+
+[data-demo="lido"] .lido-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sand);
+  border-radius: 1.125rem;
+  box-shadow: 0 6px 24px rgb(22 52 63 / 0.12);
+}
+
+[data-demo="lido"] .lido-map__land {
+  fill: var(--sand-light);
+}
+
+[data-demo="lido"] .lido-map__sea {
+  fill: var(--free-bg);
+}
+
+[data-demo="lido"] .lido-map__sand {
+  fill: var(--sand);
+}
+
+[data-demo="lido"] .lido-map__shore {
+  fill: none;
+  stroke: var(--turquoise);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+[data-demo="lido"] .lido-map__road {
+  fill: none;
+  stroke: #d8c7a5;
+  stroke-width: 22;
+}
+
+[data-demo="lido"] .lido-map__road-line {
+  fill: none;
+  stroke: var(--sand-light);
+  stroke-width: 2;
+  stroke-dasharray: 10 8;
+}
+
+[data-demo="lido"] .lido-map__street {
+  fill: none;
+  stroke: #d8c7a5;
+  stroke-width: 10;
+}
+
+[data-demo="lido"] .lido-map__block {
+  fill: var(--sand);
+  stroke: #d8c7a5;
+  stroke-width: 2;
+}
+
+[data-demo="lido"] .lido-map__pin {
+  fill: var(--gold-dark);
+  stroke: var(--petrol);
+  stroke-width: 2;
+}
+
+[data-demo="lido"] .lido-map__pin-dot {
+  fill: var(--sand-light);
+}
+
+[data-demo="lido"] .lido-map__label {
+  fill: var(--petrol);
+  font-family: var(--font-script);
+  font-size: 30px;
+  font-weight: 700;
+  font-style: italic;
+}
+
+[data-demo="lido"] .lido-map__caption {
+  fill: var(--petrol);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+[data-demo="lido"] .lido-contact-form {
+  max-width: 40rem;
+}
+
+[data-demo="lido"] .lido-contact-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+[data-demo="lido"] .lido-contact-form__wide {
+  grid-column: span 2 / span 2;
+}
+
+[data-demo="lido"] .lido-contact-form__grid [aria-invalid="true"] {
+  border-color: #a3261a;
+  box-shadow: 0 0 0 1px #a3261a;
+}
+
+[data-demo="lido"] .lido-contact-form__error {
+  margin-top: 1rem;
+  color: #a3261a;
+  font-weight: 600;
+}
+
+[data-demo="lido"] .lido-contact-form__confirmation {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: var(--free-bg);
+  color: var(--petrol);
+  font-weight: 600;
+}
+
 @media (max-width: 1000px) {
   [data-demo="lido"] .lido-services {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -925,6 +1097,15 @@
 
   [data-demo="lido"] .lido-section.lido-table-section {
     padding-bottom: 6rem;
+  }
+
+  [data-demo="lido"] .lido-section.lido-contact-section {
+    padding-bottom: 6rem;
+  }
+
+  [data-demo="lido"] .lido-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
   }
 
   [data-demo="lido"] .lido-table-form__grid {

@@ -14,3 +14,9 @@ export function isValidPhone(value: string): boolean {
   const digitCount = trimmed.replace(/\D/g, '').length
   return digitCount >= MIN_PHONE_DIGITS && digitCount <= MAX_PHONE_DIGITS
 }
+
+/** True for an address with exactly one at sign, a non-empty local part and a non-empty domain, ignoring surrounding spaces. */
+export function isValidEmail(value: string): boolean {
+  const parts = value.trim().split('@')
+  return parts.length === 2 && parts[0].length > 0 && parts[1].length > 0
+}

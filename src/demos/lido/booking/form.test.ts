@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isFilled, isValidPhone } from './form'
+import { isFilled, isValidEmail, isValidPhone } from './form'
 
 describe('form', () => {
   it('accepts valid phone numbers', () => {
@@ -21,5 +21,18 @@ describe('form', () => {
     expect(isFilled('   ')).toBe(false)
     expect(isFilled('')).toBe(false)
     expect(isFilled(' Anna ')).toBe(true)
+  })
+
+  it('accepts valid email addresses', () => {
+    expect(isValidEmail('anna@example.it')).toBe(true)
+    expect(isValidEmail(' anna@example.it ')).toBe(true)
+  })
+
+  it('rejects invalid email addresses', () => {
+    expect(isValidEmail('anna')).toBe(false)
+    expect(isValidEmail('@example.it')).toBe(false)
+    expect(isValidEmail('anna@')).toBe(false)
+    expect(isValidEmail('a@b@c.it')).toBe(false)
+    expect(isValidEmail(' ')).toBe(false)
   })
 })
