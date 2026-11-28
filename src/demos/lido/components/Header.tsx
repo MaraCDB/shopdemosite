@@ -27,11 +27,13 @@ export function Header() {
     <header className="lido-header" onKeyDown={handleKeyDown}>
       <div className="lido-header__inner">
         <Link to="/demo/lido" className="lido-header__logo" aria-label="Lido Maredolce, home">
-          <img src="/resources/lido/logo-600.webp" width="600" height="257" alt="" />
+          <img src="/resources/lido/logo-600.webp" width="600" height="184" alt="" />
         </Link>
         {isBarRestaurantPage ? (
           <a href="#tavolo" className="lido-btn lido-header__cta">
-            Prenota un tavolo
+            <span>
+              Prenota<span className="lido-header__cta-extra"> un tavolo</span>
+            </span>
           </a>
         ) : (
           <Link to="/demo/lido/prenota" search={{}} className="lido-btn lido-header__cta">

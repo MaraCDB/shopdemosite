@@ -1616,6 +1616,25 @@
   }
 }
 
+@media (max-width: 440px) {
+  [data-demo="lido"] .lido-header__logo img {
+    height: 34px;
+  }
+
+  [data-demo="lido"] .lido-header__cta {
+    white-space: nowrap;
+  }
+
+  [data-demo="lido"] .lido-header__cta-extra {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 380px) {
   [data-demo="lido"] .lido-header__toggle {
     padding: 0.5rem 0.7rem;
