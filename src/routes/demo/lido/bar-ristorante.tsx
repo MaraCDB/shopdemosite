@@ -127,7 +127,7 @@ function LidoBarRestaurantPage() {
           />
           <div>
             <span className="lido-kicker">Il menu</span>
-            <h2 className="lido-title">Dal bancone alla veranda</h2>
+            <h2 className="lido-title">Dall’alba al tramonto</h2>
             <MenuList />
           </div>
         </div>
