@@ -41,6 +41,13 @@ const demos = [
       'Sito per un ristorante di cucina casalinga: menu, prenotazione del tavolo, eventi, orari e contatti WhatsApp.',
     image: '/resources/osteria.png',
   },
+  {
+    to: '/demo/lido',
+    title: 'Lido Maredolce — Spiaggia, bar e ristorante',
+    description:
+      'Sito per uno stabilimento balneare con bar e ristorante: prenotazione dell’ombrellone per zona, menu, tavolo e aperitivo al tramonto.',
+    image: '/resources/lido/hero-1376.webp',
+  },
 ]
 
 const desktopColumns = 3
