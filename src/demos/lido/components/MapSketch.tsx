@@ -24,7 +24,7 @@ export function MapSketch() {
       <path className="lido-map__road-line" d="M0 214C80 204 150 226 240 214C330 202 400 224 480 212" />
       <path className="lido-map__street" d="M96 218V360M368 214V360" />
       <rect className="lido-map__block" x="116" y="250" width="50" height="56" rx="6" />
-      <rect className="lido-map__block" x="394" y="246" width="60" height="70" rx="6" />
+      <rect className="lido-map__block lido-map__block--edge" x="394" y="246" width="60" height="70" rx="6" />
       <rect className="lido-map__block" x="20" y="256" width="52" height="48" rx="6" />
       <g transform="translate(270 118)">
         <path

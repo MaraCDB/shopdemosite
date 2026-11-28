@@ -1578,6 +1578,10 @@
     justify-content: center;
   }
 
+  [data-demo="lido"] .lido-map__block--edge {
+    display: none;
+  }
+
   [data-demo="lido"] .lido-whatsapp__label {
     position: absolute;
     width: 1px;
