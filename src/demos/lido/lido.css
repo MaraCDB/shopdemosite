@@ -157,6 +157,7 @@
 [data-demo="lido"] .lido-btn--dark:hover {
   background: var(--gold-dark);
   border-color: var(--gold-dark);
+  color: #ffffff;
 }
 
 [data-demo="lido"] .lido-btn--ghost {
@@ -207,6 +208,11 @@
   align-items: center;
   gap: 1.75rem;
   margin-left: auto;
+  order: 1;
+}
+
+[data-demo="lido"] .lido-header__cta {
+  order: 2;
 }
 
 [data-demo="lido"] .lido-header__link {
@@ -402,6 +408,7 @@
   }
 
   [data-demo="lido"] .lido-header__cta {
+    order: 0;
     margin-left: auto;
     min-height: 2.5rem;
     padding: 0.5rem 1rem;

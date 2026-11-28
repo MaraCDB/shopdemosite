@@ -29,17 +29,6 @@ export function Header() {
         <Link to="/demo/lido" className="lido-header__logo" aria-label="Lido Maredolce, home">
           <img src="/resources/lido/logo-600.webp" width="600" height="257" alt="" />
         </Link>
-        <nav id={NAV_PANEL_ID} className="lido-header__nav" data-open={isPanelOpen} aria-label="Principale">
-          <Link to="/demo/lido/spiaggia" className="lido-header__link">
-            Spiaggia
-          </Link>
-          <Link to="/demo/lido/bar-ristorante" className="lido-header__link">
-            Bar &amp; Ristorante
-          </Link>
-          <Link to="/demo/lido/contatti" className="lido-header__link">
-            Contatti
-          </Link>
-        </nav>
         {isBarRestaurantPage ? (
           <a href="#tavolo" className="lido-btn lido-header__cta">
             Prenota un tavolo
@@ -60,6 +49,17 @@ export function Header() {
           <span>{isPanelOpen ? 'Chiudi' : 'Menu'}</span>
           <span className="lido-header__toggle-bars" aria-hidden="true" />
         </button>
+        <nav id={NAV_PANEL_ID} className="lido-header__nav" data-open={isPanelOpen} aria-label="Principale">
+          <Link to="/demo/lido/spiaggia" className="lido-header__link">
+            Spiaggia
+          </Link>
+          <Link to="/demo/lido/bar-ristorante" className="lido-header__link">
+            Bar &amp; Ristorante
+          </Link>
+          <Link to="/demo/lido/contatti" className="lido-header__link">
+            Contatti
+          </Link>
+        </nav>
       </div>
     </header>
   )
