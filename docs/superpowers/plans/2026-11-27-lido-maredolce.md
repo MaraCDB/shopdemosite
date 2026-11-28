@@ -8,7 +8,7 @@
 
 **Tech Stack:** React 19 + TanStack Router/Start (file routes, `routeTree.gen.ts` rigenerato dal router plugin), zod 4, lucide-react, CSS puro, Vitest (ambiente node, solo `*.test.ts`), pnpm. Solo nello script temporaneo: `sharp`, `ffmpeg-static`, `@fontsource/dancing-script`, `@fontsource-variable/montserrat`.
 
-**Spec:** `docs/superpowers/specs/2026-11-27-lido-maredolce-design.md`. Mockup di riferimento (non tracciati): `.superpowers/brainstorm/135772-1795799880/content/home-preview.html` (home approvata da Mara), `beach-map.html` (scheda "B. Scegli la zona"), `palette.html`.
+**Spec:** `docs/superpowers/specs/2026-11-27-lido-maredolce-design.md`. Mockup di riferimento (non tracciati, assenti nel worktree: si leggono in sola lettura dal checkout principale `C:\Users\Mara\Workspace\shopdemosite\.superpowers\brainstorm\135772-1795799880\content\`): `home-preview.html` (home approvata da Mara), `beach-map.html` (scheda "B. Scegli la zona"), `palette.html`.
 
 **Board:** epica PORT-10. Task 1 = PORT-13; Task 2 e Task 8 = PORT-15; Task 3–7 e Task 9 = PORT-14. Spec e piano = PORT-11.
 
@@ -27,7 +27,7 @@
 - Codice, nomi e commenti in inglese; testi a schermo in italiano. Commenti solo come JSDoc delle funzioni esportate.
 - Dati di contatto finti, in `src/demos/lido/contact.ts`: indirizzo "Lungomare dei Gabbiani 12, Marina di Fantasia", telefono "000 000 0000", email "ciao@lidomaredolce.example", WhatsApp `https://wa.me/390000000000`.
 - Orari: spiaggia 8:30–19:30; bar 8:00–20:00, venerdì e sabato fino alle 24 con aperitivo e DJ set dalle 18:30; ristorante 12:30–15:00. Stagione dal 1° giugno al 15 settembre, tutti i giorni.
-- Gate per ogni task, lanciati dall'agente `gate-runner`: `pnpm exec tsc --noEmit`, `pnpm build` e i soli test collegati (`pnpm exec vitest related --run <file sorgente toccati>` più i nuovi `*.test.ts`). La suite completa (`pnpm test`) solo nel Task 9. I controlli visivi li fa l'agente `browser` su `pnpm dev` (`http://localhost:3000`).
+- Gate per ogni task, lanciati dall'agente `gate-runner`: `pnpm build` (rigenera `src/routeTree.gen.ts`), poi `pnpm exec tsc --noEmit`, e i soli test collegati (`pnpm exec vitest related --run --passWithNoTests <file sorgente toccati>` più i nuovi `*.test.ts`). La suite completa (`pnpm test`) solo nel Task 9. I controlli visivi li fa l'agente `browser` su `pnpm dev` (`http://localhost:3000`).
 
 ## Review Focus
 
@@ -41,11 +41,15 @@
 
 ### Task 0: Worktree e documenti
 
+Stato: fatto (commit 2e41129)
+
 - [ ] **Step 1:** dal checkout principale `C:\Users\Mara\Workspace\shopdemosite`: `git worktree add ..\shopdemosite-lido -b feature/lido-maredolce redesign/comic-continuity`.
 - [ ] **Step 2:** copiare nel worktree `docs/superpowers/specs/2026-11-27-lido-maredolce-design.md` e `docs/superpowers/plans/2026-11-27-lido-maredolce.md` (oggi non tracciati nel checkout principale), poi `pnpm install` nel worktree.
 - [ ] **Step 3: Commit** `docs: add Lido Maredolce spec and plan`. Dopo il commit nel worktree, cancellare dal checkout principale le copie non tracciate di spec e piano. Da qui in poi tutto si fa nel worktree.
 
 ### Task 1: Foto, video, logo e font (PORT-13)
+
+Stato: fatto (commit b9334ff)
 
 **Files:**
 - Create: `public/resources/lido/<name>-600.webp` e `<name>-1200.webp` per `spiaggia-prima-fila`, `spiaggia-lettini`, `spiaggia-servizi`, `bar-bancone`, `bar-colazione`, `bar-cocktail`, `ristorante-veranda`, `piatto-vongole`, `piatto-frittura`, `piatto-insalata`, `aperitivo-tramonto`, `menu` (sorgente `menù.jpg`)
@@ -76,17 +80,17 @@
 - Create: `src/demos/lido/booking/form.ts`, `form.test.ts`
 
 **Interfaces (Produces):**
-- `season.ts`: `type IsoDate = string` (AAAA-MM-GG); `type Period = 'bassa' | 'media' | 'alta'`; `todayIsoDate(): IsoDate` (ora locale, come `src/demos/osteria/components/BookingForm.tsx:10`, non testata); `isValidIsoDate(value: string): boolean` (formato e data di calendario reale); `isInSeason(date: IsoDate): boolean`; `seasonStart(year: number): IsoDate`; `seasonEnd(year: number): IsoDate`; `firstBookableDate(today: IsoDate): IsoDate`; `isBookable(date: IsoDate, today: IsoDate): boolean` (in stagione e non prima di oggi); `bookableRange(today: IsoDate): { min: IsoDate; max: IsoDate }` (dalla prima data prenotabile alla fine di quella stagione); `nextBookableDates(today: IsoDate, count: number): IsoDate[]` (giorni consecutivi da `firstBookableDate`, mai oltre la fine stagione); `periodOf(date: IsoDate): Period`; `isWeekend(date: IsoDate): boolean`; `formatDateIt(date: IsoDate): string`.
-- `pricing.ts`: `type ZoneId = 'prima-fila' | 'centrali' | 'ultime'`; `type SpotType = 'ombrellone-2' | 'ombrellone-1' | 'lettino'`; `ZONES: readonly { id: ZoneId; label: string; rows: string; capacity: number }[]`; `SPOT_TYPES: readonly { id: SpotType; label: string }[]`; `priceFor(zone: ZoneId, spot: SpotType, period: Period): number` (euro interi).
+- `season.ts`: `type IsoDate = string` (AAAA-MM-GG); `type Period = 'low' | 'mid' | 'high'`; `todayIsoDate(): IsoDate` (ora locale, come `src/demos/osteria/components/BookingForm.tsx:10`, non testata); `isValidIsoDate(value: string): boolean` (formato e data di calendario reale); `isInSeason(date: IsoDate): boolean`; `seasonStart(year: number): IsoDate`; `seasonEnd(year: number): IsoDate`; `firstBookableDate(today: IsoDate): IsoDate`; `isBookable(date: IsoDate, today: IsoDate): boolean` (in stagione e non prima di oggi, anche in un anno futuro); `bookableRange(today: IsoDate): { min: IsoDate; max: IsoDate }` (dalla prima data prenotabile alla fine di quella stagione); `nextBookableDates(today: IsoDate, count: number): IsoDate[]` (giorni consecutivi da `firstBookableDate`, mai oltre la fine stagione); `periodOf(date: IsoDate): Period`; `isWeekend(date: IsoDate): boolean`; `formatDateIt(date: IsoDate): string`.
+- `pricing.ts`: `type ZoneId = 'prima-fila' | 'centrali' | 'ultime'`; `type SpotType = 'umbrella-2' | 'umbrella-1' | 'sunbed'`; `ZONES: readonly { id: ZoneId; label: string; rows: string; capacity: number }[]`; `SPOT_TYPES: readonly { id: SpotType; label: string }[]`; `priceFor(zone: ZoneId, spot: SpotType, period: Period): number` (euro interi).
 - `availability.ts`: `hashString(value: string): number`; `freeSpots(date: IsoDate, zone: ZoneId): number`; `totalFreeSpots(date: IsoDate): number`; `bookingCode(parts: string[]): string`.
 - `search.ts`: `bookingSearchSchema` (zod) e `type BookingSearch = { data?: IsoDate; zona?: ZoneId }`; `parseBookingSearch(raw: Record<string, unknown>): BookingSearch`; `resolveBookingStart(search: BookingSearch, today: IsoDate): { date: IsoDate; zone?: ZoneId; adjusted: boolean }`.
 - `form.ts`: `isFilled(value: string): boolean`; `isValidPhone(value: string): boolean`.
 
 Valori fissati dalla spec:
 - Zone: `prima-fila` "Prima fila", file "1", 8 postazioni; `centrali` "File centrali", file "2–3", 16; `ultime` "Ultime file", file "4–6", 24.
-- Tipi: `ombrellone-2` "Ombrellone + 2 lettini"; `ombrellone-1` "Ombrellone + 1 lettino"; `lettino` "Solo lettino".
-- Periodi: `bassa` = giugno e 1–15 settembre; `media` = luglio; `alta` = agosto.
-- Prezzi `ombrellone-2`: prima fila 25/32/40, centrali 20/26/32, ultime 16/20/25 (bassa/media/alta). `ombrellone-1` = stesso meno 5. `lettino` = 8/10/12 in qualunque zona.
+- Tipi: `umbrella-2` "Ombrellone + 2 lettini"; `umbrella-1` "Ombrellone + 1 lettino"; `sunbed` "Solo lettino".
+- Periodi: `low` = giugno e 1–15 settembre; `mid` = luglio; `high` = agosto.
+- Prezzi `umbrella-2`: prima fila 25/32/40, centrali 20/26/32, ultime 16/20/25 (low/mid/high). `umbrella-1` = stesso meno 5. `sunbed` = 8/10/12 in qualunque zona.
 
 - [ ] **Step 1: Test.** Scrivere i cinque file di test con almeno questi casi:
 
@@ -104,18 +108,18 @@ expect(isBookable('2027-07-12', '2027-07-13')).toBe(false)
 expect(bookableRange('2026-11-27')).toEqual({ min: '2027-06-01', max: '2027-09-15' })
 expect(nextBookableDates('2027-09-13', 4)).toEqual(['2027-09-13', '2027-09-14', '2027-09-15'])
 expect(nextBookableDates('2026-11-27', 2)).toEqual(['2027-06-01', '2027-06-02'])
-expect(periodOf('2027-06-30')).toBe('bassa'); expect(periodOf('2027-07-01')).toBe('media')
-expect(periodOf('2027-08-31')).toBe('alta'); expect(periodOf('2027-09-01')).toBe('bassa')
+expect(periodOf('2027-06-30')).toBe('low'); expect(periodOf('2027-07-01')).toBe('mid')
+expect(periodOf('2027-08-31')).toBe('high'); expect(periodOf('2027-09-01')).toBe('low')
 expect(isValidIsoDate('2027-02-30')).toBe(false); expect(isValidIsoDate('2028-02-29')).toBe(true)
 expect(isValidIsoDate('13/07/2027')).toBe(false)
 expect(isWeekend('2027-07-10')).toBe(true); expect(isWeekend('2027-07-12')).toBe(false)
 expect(formatDateIt('2027-07-13')).toBe('martedì 13 luglio 2027')
 
 // pricing.test.ts
-expect(priceFor('prima-fila', 'ombrellone-2', 'alta')).toBe(40)
-expect(priceFor('centrali', 'ombrellone-2', 'media')).toBe(26)
-expect(priceFor('ultime', 'ombrellone-1', 'bassa')).toBe(11)
-expect(priceFor('prima-fila', 'lettino', 'alta')).toBe(12)
+expect(priceFor('prima-fila', 'umbrella-2', 'high')).toBe(40)
+expect(priceFor('centrali', 'umbrella-2', 'mid')).toBe(26)
+expect(priceFor('ultime', 'umbrella-1', 'low')).toBe(11)
+expect(priceFor('prima-fila', 'sunbed', 'high')).toBe(12)
 expect(ZONES.map((zone) => zone.capacity)).toEqual([8, 16, 24])
 
 // availability.test.ts
@@ -126,7 +130,7 @@ expect(ZONES.map((zone) => zone.capacity)).toEqual([8, 16, 24])
 // almeno una data di agosto 2027 con freeSpots(d, 'prima-fila') === 0
 // nessuna data di giugno 2027 con freeSpots(d, 'ultime') === 0
 // totalFreeSpots(d) === somma delle tre zone
-// bookingCode(['2027-07-13','centrali','ombrellone-2','Anna']) inizia con 'MD-', è lungo 9 ed è stabile
+// bookingCode(['2027-07-13','centrali','umbrella-2','Anna']) inizia con 'MD-', è lungo 9 ed è stabile
 
 // search.test.ts
 expect(parseBookingSearch({ data: '2027-07-13', zona: 'centrali' })).toEqual({ data: '2027-07-13', zona: 'centrali' })
@@ -135,6 +139,7 @@ expect(parseBookingSearch({ data: 42 })).toEqual({})
 expect(resolveBookingStart({}, '2026-11-27')).toEqual({ date: '2027-06-01', zone: undefined, adjusted: true })
 expect(resolveBookingStart({ data: '2027-05-20' }, '2026-11-27')).toEqual({ date: '2027-06-01', zone: undefined, adjusted: true })
 expect(resolveBookingStart({ data: '2027-07-13', zona: 'ultime' }, '2027-07-01')).toEqual({ date: '2027-07-13', zone: 'ultime', adjusted: false })
+expect(resolveBookingStart({ data: '2028-07-13' }, '2027-07-01')).toEqual({ date: '2028-07-13', adjusted: false })
 // zona piena: trovare con freeSpots una data di agosto 2027 con prima-fila a 0 e verificare zone === undefined
 // data passata in stagione ('2027-07-02' con oggi '2027-07-10') → date === '2027-07-10'
 
@@ -151,7 +156,7 @@ expect(isFilled('   ')).toBe(false); expect(isFilled(' Anna ')).toBe(true)
 // hashString: FNV-1a 32 bit, risultato senza segno
 // occupancy = base[periodOf(date)] + (isWeekend(date) ? 0.15 : 0) + (zone === 'prima-fila' ? 0.1 : 0)
 //             + ((hashString(`${date}|${zone}`) % 21) - 10) / 100
-// base = { bassa: 0.35, media: 0.6, alta: 0.8 }
+// base = { low: 0.35, mid: 0.6, high: 0.8 }
 // freeSpots = capacity - Math.round(capacity * clamp(occupancy, 0, 1))
 // bookingCode = 'MD-' + hashString(parts.join('|')).toString(36).toUpperCase().padStart(6, '0').slice(-6)
 ```
@@ -167,17 +172,19 @@ expect(isFilled('   ')).toBe(false); expect(isFilled(' Anna ')).toBe(true)
 - Create: `src/demos/lido/contact.ts`, `src/demos/lido/hours.ts`
 - Create: `src/demos/lido/components/LidoPhoto.tsx`, `Header.tsx`, `Footer.tsx`, `WhatsAppDock.tsx`, `NotFound.tsx`
 - Create: `src/routes/demo/lido.tsx`, `src/routes/demo/lido/index.tsx` (pagina provvisoria con solo un `h1`, riscritta nel Task 4)
+- Create: `src/routes/demo/lido/spiaggia.tsx`, `bar-ristorante.tsx`, `contatti.tsx`, `prenota.tsx` (pagine provvisorie con solo un `h1`, riscritte nei Task 5–8)
+- Modify: `src/routeTree.gen.ts` (generato da `pnpm build`, da committare)
 
 **Interfaces:**
-- Consumes: Task 1 (logo, font).
-- Produces: `LidoPhoto({ name, alt, height, sizes, className?, eager? })` che costruisce `/resources/lido/${name}-600.webp` e `-1200.webp` (stesso schema di `src/demos/osteria/components/Photo.tsx`, con `eager` → `loading="eager"` e `fetchPriority="high"`); `contact.ts` esporta `lidoContact = { address, phone, phoneHref, email, whatsappUrl }`; `hours.ts` esporta `lidoHours: { label: string; value: string }[]` e `seasonLabel = 'Aperti tutti i giorni dal 1° giugno al 15 settembre'`; classi base `.lido-container`, `.lido-btn`, `.lido-btn--dark`, `.lido-btn--ghost`, `.lido-kicker`, `.lido-section`, `.lido-title` (corsivo) usate dalle pagine.
+- Consumes: Task 1 (logo, font, foto); Task 2 (`parseBookingSearch`). Dimensioni reali del Task 1: le varianti 1200 sono larghe 1200 e alte 805 (`spiaggia-prima-fila`, `spiaggia-servizi`, `bar-bancone`, `ristorante-veranda`), 896 (`spiaggia-lettini`, `bar-colazione`, `bar-cocktail`, `piatto-vongole`, `piatto-frittura`, `piatto-insalata`) e 670 (`aperitivo-tramonto`); `menu-1200` è 864×1152; `logo-600` è 600×257.
+- Produces: `LidoPhoto({ name, alt, width?, height, sizes, className?, eager? })` che costruisce `/resources/lido/${name}-600.webp` e `-1200.webp` (stesso schema di `src/demos/osteria/components/Photo.tsx`, con `eager` → `loading="eager"` e `fetchPriority="high"`); `width` (predefinito 1200) va nell'attributo `width` e nel descrittore della variante grande dello `srcset` (`menu` si usa con `width={864}`); `contact.ts` esporta `lidoContact = { address, phone, phoneHref, email, whatsappUrl }`; `hours.ts` esporta `lidoHours: { label: string; value: string }[]` e `seasonLabel = 'Aperti tutti i giorni dal 1° giugno al 15 settembre'`; classi base `.lido-container`, `.lido-btn`, `.lido-btn--dark`, `.lido-btn--ghost`, `.lido-kicker`, `.lido-section`, `.lido-title` (corsivo) usate dalle pagine.
 
 - [ ] **Step 1: `lido.css` base.** `@font-face` per i due font del Task 1 (Montserrat `font-weight: 100 900`), token dei Global Constraints su `[data-demo="lido"]`, tipografia, pulsanti, focus visibile (`outline: 2px solid var(--gold-dark); outline-offset: 2px`), `scroll-margin-top` per le ancore sotto l'intestazione fissa. In `@media (prefers-reduced-motion: reduce)` nessuna animazione né transizione.
-- [ ] **Step 2: Layout route.** `src/routes/demo/lido.tsx` come `src/routes/demo/nature.tsx`: `<div data-demo="lido">` con `DemoBar`, `Header`, `<main><Outlet /></main>`, `Footer`, `WhatsAppDock`; `notFoundComponent: LidoNotFound`.
-- [ ] **Step 3: Header.** Logo `logo-600.webp` (altezza 58px desktop, 44px sotto 820px, `mix-blend-mode: multiply`, link a `/demo/lido`), link Spiaggia, Bar & Ristorante, Contatti, pulsante oro sempre visibile e intestazione `position: sticky`. Il pulsante, letto da `useLocation().pathname`: sotto `/demo/lido/bar-ristorante` è "Prenota un tavolo" e porta all'ancora `#tavolo` della stessa pagina; altrove è "Prenota" e porta a `/demo/lido/prenota` con `search={{}}`. Sotto 820px i link vanno in un pannello aperto da un pulsante con `aria-expanded` e `aria-controls`; Esc chiude e riporta il focus sul pulsante; il cambio di pagina chiude il pannello.
+- [ ] **Step 2: Layout route.** `src/routes/demo/lido.tsx` come `src/routes/demo/nature.tsx`: `<div data-demo="lido">` con `DemoBar`, `Header`, `<main><Outlet /></main>`, `Footer`, `WhatsAppDock`; `notFoundComponent: LidoNotFound`. Le quattro pagine provvisorie hanno solo un `h1`; `bar-ristorante.tsx` ha anche un elemento con `id="tavolo"`; `prenota.tsx` dichiara già `validateSearch: parseBookingSearch`. Così i `Link` tipizzati dei Task 3–5 passano `tsc`.
+- [ ] **Step 3: Header.** Logo `logo-600.webp` (altezza 58px desktop, 44px sotto 820px, `mix-blend-mode: multiply`, link a `/demo/lido`), link Spiaggia, Bar & Ristorante, Contatti, pulsante `--gold-dark` con testo bianco sempre visibile (`--gold` solo per le decorazioni) e intestazione `position: sticky`. Il pulsante, letto da `useLocation().pathname`: sotto `/demo/lido/bar-ristorante` è "Prenota un tavolo" e porta all'ancora `#tavolo` della stessa pagina; altrove è "Prenota" e porta a `/demo/lido/prenota` con `search={{}}`. Sotto 820px i link vanno in un pannello aperto da un pulsante con `aria-expanded` e `aria-controls`; Esc chiude e riporta il focus sul pulsante; il cambio di pagina chiude il pannello.
 - [ ] **Step 4: Footer.** Fondo petrolio. Al posto del logo: "Maredolce" in `--font-script` color `--sand-light` e sotto "RELAX BEACH FOOD & DRINK" in `--gold-light`. Colonne orari (`lidoHours`), contatti (`lidoContact`), link alle pagine. Ultima riga: il disclaimer esatto dei Global Constraints.
 - [ ] **Step 5: WhatsAppDock.** Pulsante fisso in basso a destra, `--wa`, link `lidoContact.whatsappUrl` con `?text=` "Ciao, vorrei informazioni sul Lido Maredolce" codificato, `target="_blank" rel="noopener"`, `aria-label`. Non copre il footer su 390px (spazio in fondo alla pagina).
-- [ ] **Step 6: Verifica.** Gate verdi. L'agente browser su `/demo/lido` a 1440 e 390: logo senza riquadro bianco, pannello mobile da tastiera (Tab, Invio, Esc), su `/demo/lido/bar-ristorante` (404 della demo per ora va bene) il pulsante dice "Prenota un tavolo". `/demo/osteria`, `/demo/nature` e `/` identici a prima (screenshot a confronto con il ramo di partenza).
+- [ ] **Step 6: Verifica.** Gate verdi. L'agente browser su `/demo/lido` a 1440 e 390: logo senza riquadro bianco, pannello mobile da tastiera (Tab, Invio, Esc), su `/demo/lido/bar-ristorante` (per ora la pagina provvisoria) il pulsante dice "Prenota un tavolo". `/demo/osteria`, `/demo/nature` e `/` identici a prima (screenshot a confronto con il ramo di partenza).
 - [ ] **Step 7: Commit** `feat(lido): add demo shell with header, footer and WhatsApp dock`.
 
 ### Task 4: Home
@@ -186,82 +193,91 @@ expect(isFilled('   ')).toBe(false); expect(isFilled(' Anna ')).toBe(true)
 - Modify: `src/routes/demo/lido/index.tsx`
 - Create: `src/demos/lido/components/HeroMedia.tsx`, `HeroBookingBar.tsx`, `SeasonStrip.tsx`
 - Create: `src/demos/lido/data/menu.ts` (serve anche al Task 6)
+- Create: `src/demos/lido/useTodayIsoDate.ts` (serve anche ai Task 6 e 8)
 - Modify: `src/demos/lido/lido.css`
 
 **Interfaces:**
-- Consumes: Task 2 (`todayIsoDate`, `bookableRange`, `firstBookableDate`, `isInSeason`, `totalFreeSpots`, `ZONES`), Task 3.
-- Produces: `data/menu.ts` esporta `type MenuItem = { name: string; description?: string; price: number }`, `type MenuCategory = { id: string; title: string; groups: { title: string; items: MenuItem[] }[] }`, `lidoMenu: MenuCategory[]` con le categorie `colazione`, `pranzo` (gruppi Primi, Secondi di mare, Insalate e friselle), `bar` (gruppi Caffetteria, Cocktail, Analcolici), `aperitivo`, e `menuHighlights: MenuItem[]` (4 voci per la home); `allergenNote: string`.
+- Consumes: Task 1 (`hero-960` 960×536, `hero-1376` 1376×768, `hero-mobile-480` 480×860, `hero-mobile-768` 768×1376, video 1280×732, foto con le dimensioni del Task 3), Task 2 (`todayIsoDate`, `bookableRange`, `firstBookableDate`, `isInSeason`, `totalFreeSpots`, `ZONES`), Task 3.
+- Produces: `useTodayIsoDate(): IsoDate | undefined` (hook con JSDoc: `undefined` prima del montaggio, poi `todayIsoDate()`). `data/menu.ts` esporta `type MenuItem = { name: string; description?: string; price: number }`, `type MenuCategory = { id: string; title: string; groups: { title: string; items: MenuItem[] }[] }`, `lidoMenu: MenuCategory[]` con le categorie `colazione`, `pranzo` (gruppi Primi, Secondi di mare, Insalate e friselle), `bar` (gruppi Caffetteria, Cocktail, Analcolici), `aperitivo`, e `menuHighlights: MenuItem[]` (4 voci per la home, riferimenti alle voci di `lidoMenu`, non copie); `allergenNote: string`.
 
-- [ ] **Step 1: HeroMedia.** Prima del montaggio e sotto 768px: `<picture>` con `hero-mobile-480/768.webp` sotto 768px e `hero-960/1376.webp` sopra, `eager`. Dopo il montaggio, solo se `matchMedia('(min-width: 768px)')` è vero e `prefers-reduced-motion: reduce` è falso: `<video autoPlay muted loop playsInline poster="/resources/lido/hero-1376.webp">` con sorgenti `hero.webm` e `hero.mp4`, `aria-hidden="true"`. Sfumatura come nel mockup: `linear-gradient(180deg, rgba(22,52,63,.05) 30%, rgba(22,52,63,.65))`. Altezza `78vh`, minimo 520px.
-- [ ] **Step 2: HeroBookingBar.** Testi sopra il video: occhiello "RELAX · BEACH · FOOD & DRINK", `h1` "Il tuo posto al mare" in corsivo. Barra bianca con campo data (`min`/`max` da `bookableRange(todayIsoDate())`, disabilitato e vuoto finché non c'è la data di oggi, poi preimpostato a `firstBookableDate`), select zona (le tre `ZONES`, predefinita `centrali`) e pulsante "Vedi posti liberi" che naviga a `/demo/lido/prenota` con `search={{ data, zona }}`. Etichette visibili sui campi.
-- [ ] **Step 3: SeasonStrip.** Fascia `--sand`: a sinistra `seasonLabel` e "spiaggia 8:30–19:30"; a destra un badge (`--free-bg`/`--free-text`), calcolato dopo il montaggio: in stagione "Oggi {totalFreeSpots(oggi)} posti liberi", fuori stagione "Apriamo il 1° giugno".
-- [ ] **Step 4: Sezioni.** Come `home-preview.html`: tre card (Spiaggia → `/demo/lido/spiaggia`, foto `spiaggia-prima-fila`; Il bar → `/demo/lido/bar-ristorante`, foto `bar-bancone`; Il ristorante → `/demo/lido/bar-ristorante` con hash `tavolo`, foto `piatto-vongole`, testo link "Prenota un tavolo →"); fascia aperitivo con sfondo `aperitivo-tramonto` (occhiello "VENERDÌ E SABATO", titolo "Aperitivo al tramonto", testo con orari dei Global Constraints, pulsante "Scrivici su WhatsApp"); blocco menu con foto `menu`, le 4 `menuHighlights` e il pulsante "Sfoglia il menu" verso `/demo/lido/bar-ristorante` con hash `menu`. Scrivere `data/menu.ts` completo (piatti e prezzi realistici a scelta del builder) e la `allergenNote`.
-- [ ] **Step 5: Verifica.** Gate verdi. L'agente browser su `/demo/lido` a 1440, 1024 e 390: il video parte muto a 1440; a 390 c'è la foto verticale e nessuna richiesta a `hero.mp4`/`hero.webm` nella rete; con `reducedMotion: 'reduce'` a 1440 nessun `<video>`; la barra porta a `/demo/lido/prenota?data=…&zona=centrali` (pagina ancora assente: va bene un 404 della demo); console senza avvisi di idratazione; confronto con `home-preview.html`.
+- [ ] **Step 1: HeroMedia.** Prima del montaggio e sotto 768px: `<picture>` con `hero-mobile-480/768.webp` sotto 768px e `hero-960/1376.webp` sopra, `eager`. Dopo il montaggio, solo se `matchMedia('(min-width: 768px)')` è vero e `prefers-reduced-motion: reduce` è falso: `<video autoPlay muted loop playsInline poster="/resources/lido/hero-1376.webp">` con sorgenti `hero.webm` e `hero.mp4`, `aria-hidden="true"`. Video e poster con `object-fit: cover` (il poster ha proporzioni un po' diverse dal video). Sfumatura come nel mockup: `linear-gradient(180deg, rgba(22,52,63,.05) 30%, rgba(22,52,63,.65))`. Altezza `78vh`, minimo 520px.
+- [ ] **Step 2: HeroBookingBar.** Testi sopra il video: occhiello "RELAX · BEACH · FOOD & DRINK", `h1` "Il tuo posto al mare" in corsivo. Barra bianca con campo data (`min`/`max` da `bookableRange` sulla data di `useTodayIsoDate()`, disabilitato e vuoto finché non c'è la data di oggi, poi preimpostato a `firstBookableDate`), select zona (le tre `ZONES`, predefinita `centrali`) e pulsante "Vedi posti liberi" che naviga a `/demo/lido/prenota` con `search={{ data, zona }}`. Etichette visibili sui campi.
+- [ ] **Step 3: SeasonStrip.** Fascia `--sand`: a sinistra `seasonLabel` e l'orario della spiaggia letto da `lidoHours`; a destra un badge (`--free-bg`/`--free-text`), calcolato dopo il montaggio con `useTodayIsoDate()`: in stagione "Oggi {totalFreeSpots(oggi)} posti liberi", fuori stagione "Apriamo il 1° giugno".
+- [ ] **Step 4: Sezioni.** Come `home-preview.html`: tre card (Spiaggia → `/demo/lido/spiaggia`, foto `spiaggia-prima-fila`; Il bar → `/demo/lido/bar-ristorante`, foto `bar-bancone`; Il ristorante → `/demo/lido/bar-ristorante` con hash `tavolo`, foto `piatto-vongole`, testo link "Prenota un tavolo →"); fascia aperitivo con sfondo `aperitivo-tramonto` (occhiello "VENERDÌ E SABATO", titolo "Aperitivo al tramonto", testo con gli orari letti da `lidoHours`, pulsante "Scrivici su WhatsApp"); blocco menu con foto `menu` (`width={864}`), le 4 `menuHighlights` e il pulsante "Sfoglia il menu" verso `/demo/lido/bar-ristorante` con hash `menu`. Scrivere `data/menu.ts` completo (piatti e prezzi realistici a scelta del builder) e la `allergenNote`.
+- [ ] **Step 5: Verifica.** Gate verdi. L'agente browser su `/demo/lido` a 1440, 1024 e 390: il video parte muto a 1440; a 390 c'è la foto verticale e nessuna richiesta a `hero.mp4`/`hero.webm` nella rete; con `reducedMotion: 'reduce'` a 1440 nessun `<video>`; la barra porta a `/demo/lido/prenota?data=…&zona=centrali` (per ora la pagina provvisoria del Task 3); console senza avvisi di idratazione; confronto con `home-preview.html`.
 - [ ] **Step 6: Commit** `feat(lido): add home with hero video, booking bar and highlights`.
 
 ### Task 5: Pagina Spiaggia
 
 **Files:**
-- Create: `src/routes/demo/lido/spiaggia.tsx`
+- Modify: `src/routes/demo/lido/spiaggia.tsx` (pagina provvisoria del Task 3)
 - Create: `src/demos/lido/components/PriceTable.tsx`
 - Create: `src/demos/lido/data/beach.ts`
 - Modify: `src/demos/lido/lido.css`
+- Modify: `src/routeTree.gen.ts` (generato da `pnpm build`, da committare se cambia)
 
 **Interfaces:**
-- Consumes: Task 2 (`ZONES`, `SPOT_TYPES`, `priceFor`), Task 3.
+- Consumes: Task 1 (`spiaggia-lettini` 1200×896, `spiaggia-servizi` 1200×805), Task 2 (`ZONES`, `SPOT_TYPES`, `priceFor`), Task 3.
 - Produces: `data/beach.ts` esporta `beachServices: { icon: LucideIcon; title: string; text: string }[]` (8 servizi della spec: ombrelloni e lettini, docce calde, cabine, bagnino, wifi, servizio bar all'ombrellone, parcheggio, accesso per carrozzine) e `beachRules: string[]`.
 
-- [ ] **Step 1:** pagina con intro (foto `spiaggia-lettini`, titolo, testo), griglia dei servizi con icone lucide, `PriceTable`, regole in breve (lista, nessun PDF), foto `spiaggia-servizi`, e il pulsante "Prenota l'ombrellone" verso `/demo/lido/prenota` con `search={{}}`.
-- [ ] **Step 2: PriceTable.** Tabella vera (`<table>`, `<caption>`, `<th scope>`) generata da `ZONES` × periodi con `priceFor` per `ombrellone-2`, i periodi scritti come "Giugno e 1–15 settembre", "Luglio", "Agosto". Sotto, una riga con "Ombrellone + 1 lettino: 5 € in meno. Solo lettino: 8 / 10 / 12 €." e "Abbonamenti settimanali e stagionali su richiesta." A 390px la tabella si legge senza zoom (scorrimento orizzontale del solo contenitore ammesso).
+- [ ] **Step 1:** pagina con intro (foto `spiaggia-lettini` con `eager`, titolo, testo), griglia dei servizi con icone lucide, `PriceTable`, regole in breve (lista, nessun PDF), foto `spiaggia-servizi`, e il pulsante "Prenota l'ombrellone" verso `/demo/lido/prenota` con `search={{}}`.
+- [ ] **Step 2: PriceTable.** Tabella vera (`<table>`, `<caption>`, `<th scope>`) generata da `ZONES` × periodi con `priceFor` per `umbrella-2`, i periodi scritti come "Giugno e 1–15 settembre", "Luglio", "Agosto". Sotto, una riga con "Ombrellone + 1 lettino: 5 € in meno. Solo lettino: 8 / 10 / 12 €.", con gli importi calcolati da `priceFor` (differenza tra `umbrella-2` e `umbrella-1`, prezzi di `sunbed` per periodo), e "Abbonamenti settimanali e stagionali su richiesta." A 390px la tabella si legge senza zoom (scorrimento orizzontale del solo contenitore ammesso).
 - [ ] **Step 3: Verifica.** Gate verdi. L'agente browser a 1440 e 390: i prezzi della tabella coincidono con la spec (prima fila agosto 40 €, ultime giugno 16 €).
 - [ ] **Step 4: Commit** `feat(lido): add beach page with services and price list`.
 
 ### Task 6: Pagina Bar & Ristorante e prenotazione del tavolo
 
 **Files:**
-- Create: `src/routes/demo/lido/bar-ristorante.tsx`
+- Modify: `src/routes/demo/lido/bar-ristorante.tsx` (pagina provvisoria del Task 3)
 - Create: `src/demos/lido/components/MenuList.tsx`, `TableBookingForm.tsx`
 - Modify: `src/demos/lido/lido.css`
+- Modify: `src/routeTree.gen.ts` (generato da `pnpm build`, da committare se cambia)
 
 **Interfaces:**
-- Consumes: Task 2 (`todayIsoDate`, `bookableRange`, `firstBookableDate`, `isBookable`, `formatDateIt`, `isFilled`, `isValidPhone`), Task 4 (`lidoMenu`, `allergenNote`).
+- Consumes: Task 1 (`bar-colazione`, `bar-cocktail`, `piatto-frittura`, `piatto-insalata` 1200×896; `bar-bancone`, `ristorante-veranda` 1200×805; `aperitivo-tramonto` 1200×670; `menu` 864×1152), Task 2 (`bookableRange`, `firstBookableDate`, `isBookable`, `formatDateIt`, `isFilled`, `isValidPhone`), Task 4 (`lidoMenu`, `allergenNote`, `useTodayIsoDate`).
 
-- [ ] **Step 1: Pagina.** Sezioni: bar e colazioni (foto `bar-colazione`, `bar-bancone`, orari del bar), pranzo in veranda (foto `ristorante-veranda`, `piatto-frittura`, `piatto-insalata`), aperitivo al tramonto (foto `bar-cocktail`), menu completo (`id="menu"`, copertina `menu`, `MenuList`), prenotazione del tavolo (`id="tavolo"`). La pagina deve funzionare da sola per chi ha solo un bar: niente testi che diano per scontata la spiaggia.
+- [ ] **Step 1: Pagina.** Sezioni: bar e colazioni (foto `bar-colazione` con `eager`, `bar-bancone`, orari del bar), pranzo in veranda (foto `ristorante-veranda`, `piatto-frittura`, `piatto-insalata`), aperitivo al tramonto (foto `aperitivo-tramonto`; `bar-cocktail` come seconda immagine), menu completo (`id="menu"`, copertina `menu` con `width={864}`, `MenuList`), prenotazione del tavolo (`id="tavolo"`). La pagina deve funzionare da sola per chi ha solo un bar: niente testi che diano per scontata la spiaggia.
 - [ ] **Step 2: MenuList.** Una scheda per categoria (pulsanti con `role="tab"`, `aria-selected`, frecce sinistra/destra tra le schede), voci con nome, descrizione e prezzo `€ 16`, `allergenNote` in fondo.
-- [ ] **Step 3: TableBookingForm.** Campi: data (stessi limiti e stessa logica "dopo il montaggio" della barra dell'hero), ora (`12:30`, `13:00`, `13:30`, `14:00`), persone (1–10), nome, telefono. All'invio: se `!isFilled` o `!isValidPhone` o `!isBookable(data, oggi)` → messaggio in `role="alert"` "Controlla data, nome e telefono."; altrimenti conferma con `formatDateIt`, ora e persone, e la riga "Demo: nessuna prenotazione reale". Nessun invio di dati.
+- [ ] **Step 3: TableBookingForm.** Campi: data (stessi limiti e stessa logica "dopo il montaggio" della barra dell'hero, con `useTodayIsoDate()`), ora (`12:30`, `13:00`, `13:30`, `14:00`), persone (1–10), nome, telefono. All'invio: se `!isFilled` o `!isValidPhone` o `!isBookable(data, oggi)` → messaggio in `role="alert"` "Controlla data, nome e telefono."; altrimenti conferma con `formatDateIt`, ora e persone, e la riga "Demo: nessuna prenotazione reale". Nessun invio di dati.
 - [ ] **Step 4: Verifica.** Gate verdi. L'agente browser a 1440, 1024 e 390: dalla home "Prenota un tavolo →" arriva a `#tavolo` non coperto dall'intestazione; il pulsante dell'intestazione qui dice "Prenota un tavolo"; il form con telefono "abc" mostra l'errore, con dati validi mostra la conferma; schede del menu da tastiera.
 - [ ] **Step 5: Commit** `feat(lido): add bar and restaurant page with menu and table booking`.
 
 ### Task 7: Pagina Contatti
 
 **Files:**
-- Create: `src/routes/demo/lido/contatti.tsx`
+- Modify: `src/routes/demo/lido/contatti.tsx` (pagina provvisoria del Task 3)
 - Create: `src/demos/lido/components/ContactForm.tsx`, `MapSketch.tsx`
+- Modify: `src/demos/lido/booking/form.ts`, `form.test.ts`
 - Modify: `src/demos/lido/lido.css`
+- Modify: `src/routeTree.gen.ts` (generato da `pnpm build`, da committare se cambia)
 
 **Interfaces:**
 - Consumes: Task 2 (`isFilled`), Task 3 (`lidoContact`, `lidoHours`, `seasonLabel`).
+- Produces: in `form.ts`, `isValidEmail(value: string): boolean` (dopo `trim`: un solo `@`, parte locale e dominio non vuoti). Casi in `form.test.ts`: `'anna@example.it'` e `' anna@example.it '` validi; `'anna'`, `'@example.it'`, `'anna@'`, `'a@b@c.it'` e `' '` non validi.
 
 - [ ] **Step 1:** pagina con orari di stagione, indirizzo, telefono (`tel:`), WhatsApp, email (`mailto:`) e `MapSketch`: SVG inline disegnato a mano (linea di costa, lungomare, segnaposto del lido, scritta "Lido Maredolce"), con `role="img"` e `aria-label`, nessun servizio esterno.
-- [ ] **Step 2: ContactForm.** Nome, email, messaggio; obbligatori con `isFilled`, email con `type="email"` e controllo `@`; errore in `role="alert"`, conferma finta "Grazie, ti rispondiamo entro un giorno. (Demo: nessun messaggio inviato)".
+- [ ] **Step 2: ContactForm.** Nome, email, messaggio; obbligatori con `isFilled`, email con `type="email"` e `isValidEmail`; errore in `role="alert"`, conferma finta "Grazie, ti rispondiamo entro un giorno. (Demo: nessun messaggio inviato)".
 - [ ] **Step 3: Verifica.** Gate verdi; agente browser a 1440 e 390.
 - [ ] **Step 4: Commit** `feat(lido): add contact page with sketch map and form`.
 
 ### Task 8: Pagina Prenota (PORT-15, interfaccia)
 
 **Files:**
-- Create: `src/routes/demo/lido/prenota.tsx`
+- Modify: `src/routes/demo/lido/prenota.tsx` (pagina provvisoria del Task 3)
 - Create: `src/demos/lido/components/BeachBooking.tsx` (ed eventuali sotto-componenti `BookingDayPicker.tsx`, `ZonePicker.tsx`, `BookingSummary.tsx` nella stessa cartella)
+- Modify: `src/demos/lido/booking/season.ts`, `season.test.ts`
 - Modify: `src/demos/lido/lido.css`
+- Modify: `src/routeTree.gen.ts` (generato da `pnpm build`, da committare se cambia)
 
 **Interfaces:**
-- Consumes: tutto il Task 2; Task 3 (`lidoContact.whatsappUrl`).
+- Consumes: tutto il Task 2; Task 3 (`lidoContact.whatsappUrl`); Task 4 (`useTodayIsoDate`).
+- Produces: in `season.ts`, `formatShortDateIt(date: IsoDate): string` (via `Date.UTC`, es. "sab 10/7"). Caso in `season.test.ts`: `expect(formatShortDateIt('2027-07-10')).toBe('sab 10/7')`.
 - Route: `createFileRoute('/demo/lido/prenota')({ validateSearch: parseBookingSearch, component })`.
 
-- [ ] **Step 1: Stato iniziale.** Dopo il montaggio: `resolveBookingStart(Route.useSearch(), todayIsoDate())`. Prima: uno scheletro con i titoli dei passi e nessuna data. Se `adjusted` e la data di oggi è fuori stagione, riga in evidenza: "La stagione apre il 1° giugno {anno}: puoi già scegliere il tuo posto." (`anno` da `firstBookableDate`).
+- [ ] **Step 1: Stato iniziale.** Dopo il montaggio, con la data di `useTodayIsoDate()`: `resolveBookingStart(Route.useSearch(), oggi)`. Prima: uno scheletro con i titoli dei passi e nessuna data. Se `adjusted` e la data di oggi è fuori stagione, riga in evidenza: "La stagione apre il 1° giugno {anno}: puoi già scegliere il tuo posto." (`anno` da `firstBookableDate`).
 - [ ] **Step 2: Passi** in un'unica pagina, ognuno con un titolo numerato:
-  1. Giorno: 4 scorciatoie da `nextBookableDates` (testo breve tipo "sab 13/7") più un campo data con `bookableRange`; date non prenotabili rifiutate.
-  2. Zona: tre schede (`ZONES`) con righe, `freeSpots` e prezzo "da {priceFor(zona,'lettino',periodo)} €"; con 0 posti la scheda è disabilitata e dice "Completo".
+  1. Giorno: 4 scorciatoie da `nextBookableDates` (testo breve da `formatShortDateIt`, es. "sab 10/7") più un campo data con `bookableRange`; se la data risolta è oltre `bookableRange(oggi).max`, il `max` del campo è `seasonEnd(anno della data risolta)`; date non prenotabili rifiutate.
+  2. Zona: tre schede (`ZONES`) con righe, `freeSpots` e prezzo `priceFor(zona, 'umbrella-2', periodo)` con l'etichetta "Ombrellone + 2 lettini", come in `beach-map.html` (es. "€ 40"); con 0 posti la scheda è disabilitata e dice "Completo".
   3. Postazione: tre opzioni (`SPOT_TYPES`) con il prezzo per data e zona scelte.
   4. Riepilogo: data (`formatDateIt`), zona, postazione, totale; campi nome e telefono (`isFilled`, `isValidPhone`, errore in `role="alert"`); riga "Siete in tanti? Scriveteci su WhatsApp" con link; pulsante "Invia richiesta".
   5. Conferma (sostituisce il form): codice `bookingCode([data, zona, postazione, nome])`, riepilogo, "Il numero dell'ombrellone lo assegna il lido all'arrivo." e "Demo: nessuna prenotazione reale". Pulsante "Nuova prenotazione" che riparte dal passo 1.
@@ -276,8 +292,8 @@ expect(isFilled('   ')).toBe(false); expect(isFilled(' Anna ')).toBe(true)
 - Modify: `src/routes/index.tsx` (array `demos`, dopo la voce `/demo/osteria`)
 - Create: `public/resources/lido.webp`
 
-- [ ] **Step 1: Anteprima.** L'agente browser fotografa `/demo/lido` a 1185×900 (solo la prima schermata, video fermo sul primo fotogramma o poster). Lo script del Task 1 la converte in `public/resources/lido.webp` 1185×900, `quality: 80`.
-- [ ] **Step 2: Card.** Voce `{ to: '/demo/lido', title: 'Lido Maredolce — Spiaggia, bar e ristorante', description: 'Sito per uno stabilimento balneare con bar e ristorante: prenotazione dell'ombrellone per zona, menu, tavolo e aperitivo al tramonto.', image: '/resources/lido.webp' }`.
-- [ ] **Step 3: Gate completo** tramite `gate-runner`: `pnpm test` (tutta la suite), `pnpm exec tsc --noEmit`, `pnpm build`.
+- [ ] **Step 1: Anteprima.** L'agente browser fotografa `/demo/lido` a 1185×900 (solo la prima schermata, video fermo sul primo fotogramma o poster). Se `%TEMP%\lido-assets\` manca, ricrearlo (`npm init -y && npm i sharp`). Lo script in `%TEMP%\lido-assets\` la converte in `public/resources/lido.webp` 1185×900, `quality: 80`.
+- [ ] **Step 2: Card.** Voce `{ to: '/demo/lido', title: 'Lido Maredolce — Spiaggia, bar e ristorante', description: 'Sito per uno stabilimento balneare con bar e ristorante: prenotazione dell’ombrellone per zona, menu, tavolo e aperitivo al tramonto.', image: '/resources/lido.webp' }`.
+- [ ] **Step 3: Gate completo** tramite `gate-runner`: `pnpm test` (tutta la suite), `pnpm build`, poi `pnpm exec tsc --noEmit`.
 - [ ] **Step 4: Verifica finale.** L'agente browser: home demo `/` con la nuova card e griglia in ordine a 1440 e 390; tutte e cinque le pagine del Lido a 1440, 1024 e 390; contrasto di pulsanti e testi piccoli (controllo con gli strumenti del browser sui colori calcolati); `/demo/classic`, `/demo/nature`, `/demo/essential`, `/demo/osteria` identiche al ramo di partenza.
 - [ ] **Step 5: Commit** `feat(lido): add Lido Maredolce card to the demo home`, poi push del ramo `feature/lido-maredolce` (nessuna PR e nessun merge senza l'OK di Mara).
