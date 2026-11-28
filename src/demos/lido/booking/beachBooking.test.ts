@@ -20,6 +20,7 @@ import {
   zoneLabelWithRows,
   zoneOptions,
 } from './beachBooking'
+import type { BookingSearch } from './search'
 
 const OFF_SEASON_TODAY = '2027-01-15'
 const IN_SEASON_TODAY = '2027-07-01'
@@ -85,6 +86,20 @@ describe('buildStartState', () => {
     const start = buildStartState({ data: FRONT_ROW_FULL_DATE, zona: 'prima-fila' }, OFF_SEASON_TODAY)
     expect(start.selection.zone).toBeUndefined()
     expect(start.zoneNotice).toBe(fullZoneNotice('prima-fila'))
+  })
+
+  it('ignores an unvalidated zone string: no zone and no notice', () => {
+    const rawSearch = { data: FRONT_ROW_FULL_DATE, zona: 'xyz' } as unknown as BookingSearch
+    const start = buildStartState(rawSearch, OFF_SEASON_TODAY)
+    expect(start.selection.zone).toBeUndefined()
+    expect(start.zoneNotice).toBeUndefined()
+  })
+
+  it('ignores an impossible raw date together with an unvalidated zone', () => {
+    const rawSearch = { data: '2027-02-30', zona: 'vip' } as unknown as BookingSearch
+    const start = buildStartState(rawSearch, OFF_SEASON_TODAY)
+    expect(start.selection).toEqual({ date: '2027-06-01', zone: undefined, spot: DEFAULT_SPOT })
+    expect(start.zoneNotice).toBeUndefined()
   })
 })
 

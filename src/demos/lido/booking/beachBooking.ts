@@ -2,7 +2,7 @@ import { freeSpots, bookingCode } from './availability'
 import { isFilled, isValidPhone } from './form'
 import { SPOT_TYPES, ZONES, priceFor } from './pricing'
 import type { SpotType, ZoneId } from './pricing'
-import { resolveBookingStart } from './search'
+import { parseBookingSearch, resolveBookingStart } from './search'
 import type { BookingSearch } from './search'
 import {
   bookableRange,
@@ -118,16 +118,17 @@ export function seasonOpeningNotice(today: IsoDate, adjusted: boolean): string |
   return `La stagione apre il 1° giugno ${year}: puoi già scegliere il tuo posto.`
 }
 
-/** Selection and notices the booking page starts from, given the URL search and today. */
+/** Selection and notices the booking page starts from, given the URL search and today. The search is re-parsed so unvalidated values never reach the notices. */
 export function buildStartState(
   search: BookingSearch,
   today: IsoDate,
 ): { selection: BeachSelection; seasonNotice?: string; zoneNotice?: string } {
-  const { date, zone, adjusted } = resolveBookingStart(search, today)
+  const validSearch = parseBookingSearch(search)
+  const { date, zone, adjusted } = resolveBookingStart(validSearch, today)
   return {
     selection: { date, zone, spot: DEFAULT_SPOT },
     seasonNotice: seasonOpeningNotice(today, adjusted),
-    zoneNotice: search.zona !== undefined && zone === undefined ? fullZoneNotice(search.zona) : undefined,
+    zoneNotice: validSearch.zona !== undefined && zone === undefined ? fullZoneNotice(validSearch.zona) : undefined,
   }
 }
 
