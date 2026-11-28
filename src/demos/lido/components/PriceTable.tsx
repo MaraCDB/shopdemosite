@@ -9,6 +9,9 @@ export function PriceTable() {
 
   return (
     <div className="lido-prices">
+      <p className="lido-prices__hint" aria-hidden="true">
+        Scorri per vedere tutti i periodi →
+      </p>
       <div className="lido-prices__scroll" tabIndex={0} role="region" aria-labelledby={CAPTION_ID}>
         <table className="lido-prices__table">
           <caption id={CAPTION_ID}>Listino giornaliero, ombrellone + 2 lettini</caption>

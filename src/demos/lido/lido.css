@@ -106,7 +106,7 @@
   color: var(--gold-text);
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -425,6 +425,31 @@
   object-fit: cover;
 }
 
+[data-demo="lido"] .lido-hero__video-toggle {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(251 246 236 / 0.6);
+  border-radius: 999px;
+  background: rgb(22 52 63 / 0.55);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+[data-demo="lido"] .lido-hero__video-toggle:hover {
+  background: rgb(22 52 63 / 0.8);
+}
+
+[data-demo="lido"] .lido-hero__video-toggle:focus-visible {
+  outline-color: #ffffff;
+}
+
 [data-demo="lido"] .lido-hero__content {
   position: relative;
   z-index: 1;
@@ -726,6 +751,15 @@
 [data-demo="lido"] .lido-prices {
   max-width: 48rem;
   margin-top: 2rem;
+}
+
+[data-demo="lido"] .lido-prices__hint {
+  display: none;
+  margin-bottom: 0.5rem;
+  color: #4f656d;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: right;
 }
 
 [data-demo="lido"] .lido-prices__scroll {
@@ -1360,11 +1394,23 @@
   [data-demo="lido"] .lido-services {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  [data-demo="lido"] .lido-services,
+  [data-demo="lido"] .lido-choice--card {
+    padding-right: 4.5rem;
+  }
 }
 
 @media (max-width: 1000px) {
   [data-demo="lido"] .lido-gallery--three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 821px) and (max-width: 1000px) {
+  [data-demo="lido"] .lido-gallery--three .lido-gallery__photo:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 5 / 2;
   }
 }
 
@@ -1547,12 +1593,22 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  [data-demo="lido"] .lido-map__caption {
+    font-size: 16px;
+  }
+
   [data-demo="lido"] .lido-contact-form__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
   [data-demo="lido"] .lido-contact-form__wide {
     grid-column: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  [data-demo="lido"] .lido-prices__hint {
+    display: block;
   }
 }
 

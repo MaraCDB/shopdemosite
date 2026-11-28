@@ -42,7 +42,7 @@ export function MapSketch() {
       <text className="lido-map__caption" x="24" y="162">
         Spiaggia
       </text>
-      <text className="lido-map__caption" x="24" y="232">
+      <text className="lido-map__caption" x="24" y="242">
         Lungomare
       </text>
     </svg>
