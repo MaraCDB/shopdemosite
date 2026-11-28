@@ -3,6 +3,7 @@ import {
   bookableRange,
   firstBookableDate,
   formatDateIt,
+  formatShortDateIt,
   isBookable,
   isInSeason,
   isValidIsoDate,
@@ -72,5 +73,10 @@ describe('season', () => {
 
   it('formats dates in Italian', () => {
     expect(formatDateIt('2027-07-13')).toBe('martedì 13 luglio 2027')
+  })
+
+  it('formats short dates in Italian', () => {
+    expect(formatShortDateIt('2027-07-10')).toBe('sab 10/7')
+    expect(formatShortDateIt('2027-06-01')).toBe('mar 1/6')
   })
 })

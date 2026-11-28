@@ -5,6 +5,7 @@ const SEASON_START_MONTH_DAY = '06-01'
 const SEASON_END_MONTH_DAY = '09-15'
 const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/
 const MILLISECONDS_PER_DAY = 86_400_000
+const SHORT_WEEKDAYS_IT = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab']
 
 function toUtcTimestamp(date: IsoDate): number {
   const [year, month, day] = date.split('-').map(Number)
@@ -106,4 +107,11 @@ export function formatDateIt(date: IsoDate): string {
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(toUtcTimestamp(date)))
+}
+
+/** Formats the date in a short Italian form, for example "sab 10/7". */
+export function formatShortDateIt(date: IsoDate): string {
+  const weekday = SHORT_WEEKDAYS_IT[new Date(toUtcTimestamp(date)).getUTCDay()]
+  const [, month, day] = date.split('-').map(Number)
+  return `${weekday} ${day}/${month}`
 }

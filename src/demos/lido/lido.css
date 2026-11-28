@@ -1079,6 +1079,287 @@
   font-weight: 600;
 }
 
+[data-demo="lido"] .lido-booking__season-notice {
+  max-width: 40rem;
+  margin: 0 0 1.75rem;
+  padding: 0.875rem 1.125rem;
+  border-left: 4px solid var(--gold-dark);
+  border-radius: 0.75rem;
+  background: var(--sand);
+  font-weight: 600;
+}
+
+[data-demo="lido"] .lido-step {
+  min-width: 0;
+  margin: 0 0 2.25rem;
+  padding: 0;
+  border: 0;
+}
+
+[data-demo="lido"] .lido-step__title {
+  display: block;
+  width: 100%;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  color: var(--petrol);
+  font-family: var(--font-script);
+  font-size: 1.875rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+[data-demo="lido"] .lido-step--locked p:not(.lido-step__title) {
+  color: #4f656d;
+}
+
+[data-demo="lido"] .lido-booking__placeholder {
+  display: block;
+  max-width: 30rem;
+  height: 3rem;
+  border-radius: 0.875rem;
+  background: var(--sand);
+  opacity: 0.6;
+}
+
+[data-demo="lido"] .lido-booking__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+}
+
+[data-demo="lido"] .lido-booking__choices--zones,
+[data-demo="lido"] .lido-booking__choices--spots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.875rem;
+  margin-bottom: 0;
+}
+
+[data-demo="lido"] .lido-choice {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+[data-demo="lido"] .lido-choice__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+[data-demo="lido"] .lido-choice__box {
+  display: flex;
+  height: 100%;
+  border: 2px solid #7d8c91;
+  background: #ffffff;
+  color: var(--petrol);
+}
+
+[data-demo="lido"] .lido-choice--chip .lido-choice__box {
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+[data-demo="lido"] .lido-choice--card .lido-choice__box {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.875rem;
+}
+
+[data-demo="lido"] .lido-choice__input:checked + .lido-choice__box {
+  border-color: var(--petrol);
+  background: var(--free-bg);
+  box-shadow: inset 0 0 0 1px var(--petrol);
+}
+
+[data-demo="lido"] .lido-choice__input:focus-visible + .lido-choice__box {
+  outline: 3px solid var(--gold-dark);
+  outline-offset: 2px;
+}
+
+[data-demo="lido"] .lido-choice__input:disabled {
+  cursor: not-allowed;
+}
+
+[data-demo="lido"] .lido-choice__input:disabled + .lido-choice__box {
+  border-style: dashed;
+  border-color: #b3a98f;
+  background: var(--sand-light);
+  color: #4f656d;
+}
+
+[data-demo="lido"] .lido-zone__main {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+}
+
+[data-demo="lido"] .lido-zone__name {
+  font-size: 1.0625rem;
+}
+
+[data-demo="lido"] .lido-zone__rows {
+  color: #4f656d;
+  font-size: 0.8125rem;
+}
+
+[data-demo="lido"] .lido-zone__badge {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--free-bg);
+  color: var(--free-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+[data-demo="lido"] .lido-choice__input:checked + .lido-choice__box .lido-zone__badge {
+  background: #ffffff;
+}
+
+[data-demo="lido"] .lido-zone__badge--full {
+  background: #f8e6e2;
+  color: #a3261a;
+}
+
+[data-demo="lido"] .lido-zone__price {
+  display: grid;
+  justify-items: end;
+  margin-left: auto;
+  color: #4f656d;
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+[data-demo="lido"] .lido-zone__price strong {
+  color: var(--petrol);
+  font-size: 1.25rem;
+}
+
+[data-demo="lido"] .lido-booking__date {
+  display: block;
+  max-width: 16rem;
+}
+
+[data-demo="lido"] .lido-booking__error {
+  min-height: 1.4em;
+  margin-top: 0.375rem;
+  color: #a3261a;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+[data-demo="lido"] .lido-booking__notice {
+  min-height: 1.4em;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+[data-demo="lido"] .lido-booking__notice:not(:empty) {
+  max-width: 40rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--sand);
+}
+
+[data-demo="lido"] .lido-booking__date [aria-invalid="true"],
+[data-demo="lido"] .lido-booking__contact [aria-invalid="true"] {
+  border-color: #a3261a;
+  box-shadow: 0 0 0 1px #a3261a;
+}
+
+[data-demo="lido"] .lido-booking__summary {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 40rem;
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 6px 24px rgb(22 52 63 / 0.08);
+}
+
+[data-demo="lido"] .lido-booking__summary > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1rem;
+}
+
+[data-demo="lido"] .lido-booking__summary dt {
+  min-width: 7.5rem;
+  font-weight: 600;
+}
+
+[data-demo="lido"] .lido-booking__summary dd {
+  margin: 0;
+}
+
+[data-demo="lido"] .lido-booking__summary > div:last-child dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+[data-demo="lido"] .lido-booking__contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+  max-width: 40rem;
+}
+
+[data-demo="lido"] .lido-booking__group-hint {
+  margin: 0.5rem 0 1.25rem;
+}
+
+[data-demo="lido"] .lido-booking__group-hint a {
+  color: var(--gold-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-demo="lido"] .lido-booking__confirmation {
+  max-width: 40rem;
+  padding: 1.5rem 1.5rem 1.75rem;
+  border-radius: 1.125rem;
+  background: var(--free-bg);
+  color: var(--petrol);
+}
+
+[data-demo="lido"] .lido-booking__confirmation > * + * {
+  margin-top: 1rem;
+}
+
+[data-demo="lido"] .lido-booking__confirmation-title {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+[data-demo="lido"] .lido-booking__code {
+  font-size: 1.125rem;
+}
+
+[data-demo="lido"] .lido-booking__code strong {
+  letter-spacing: 0.08em;
+}
+
+[data-demo="lido"] .lido-booking__demo-note {
+  font-weight: 700;
+}
+
 @media (max-width: 1000px) {
   [data-demo="lido"] .lido-services {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1103,6 +1384,10 @@
     padding-bottom: 6rem;
   }
 
+  [data-demo="lido"] .lido-section.lido-booking-section {
+    padding-bottom: 6rem;
+  }
+
   [data-demo="lido"] .lido-contact-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
@@ -1120,6 +1405,10 @@
 
 @media (max-width: 560px) {
   [data-demo="lido"] .lido-services {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-demo="lido"] .lido-booking__contact {
     grid-template-columns: minmax(0, 1fr);
   }
 }
