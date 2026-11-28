@@ -24,14 +24,14 @@ function addDays(date: IsoDate, days: number): IsoDate {
   return new Date(toUtcTimestamp(date) + days * MILLISECONDS_PER_DAY).toISOString().slice(0, 10)
 }
 
-/** Returns the current date in the local time zone as AAAA-MM-GG. */
+/** Returns the current date in the local time zone as YYYY-MM-DD. */
 export function todayIsoDate(): IsoDate {
   const now = new Date()
   now.setMinutes(now.getMinutes() - now.getTimezoneOffset())
   return now.toISOString().slice(0, 10)
 }
 
-/** Checks the AAAA-MM-GG format and that the date exists in the calendar. */
+/** Checks the YYYY-MM-DD format and that the date exists in the calendar. */
 export function isValidIsoDate(value: string): boolean {
   const match = ISO_DATE_PATTERN.exec(value)
   if (!match) return false

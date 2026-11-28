@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PRICE_PERIODS, buildPriceNote, buildPriceRows, formatEuro } from './priceList'
+import { PRICE_PERIODS, buildPriceNote, buildPriceRows } from './priceList'
 
 describe('priceList', () => {
   it('labels the three periods as in the price list', () => {
@@ -23,10 +23,6 @@ describe('priceList', () => {
   })
 
   it('builds the note with the single-sunbed discount and the sunbed-only prices', () => {
-    expect(buildPriceNote()).toBe('Ombrellone + 1 lettino: 5 € in meno. Solo lettino: 8 / 10 / 12 €.')
-  })
-
-  it('formats an amount in euro', () => {
-    expect(formatEuro(40)).toBe('40 €')
+    expect(buildPriceNote()).toBe('Ombrellone + 1 lettino: € 5 in meno. Solo lettino: € 8 / € 10 / € 12.')
   })
 })

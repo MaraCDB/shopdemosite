@@ -62,4 +62,16 @@ describe('resolveBookingStart', () => {
     expect(result.date).toBe('2027-07-10')
     expect(result.adjusted).toBe(true)
   })
+
+  it('starts from today when the date parameter is a non-ISO string', () => {
+    const result = resolveBookingStart(parseBookingSearch({ data: 'ieri' }), '2027-07-10')
+    expect(result.date).toBe('2027-07-10')
+    expect(result.adjusted).toBe(true)
+  })
+
+  it('starts from today when the date is past and out of season', () => {
+    const result = resolveBookingStart({ data: '2026-12-25' }, '2027-07-10')
+    expect(result.date).toBe('2027-07-10')
+    expect(result.adjusted).toBe(true)
+  })
 })

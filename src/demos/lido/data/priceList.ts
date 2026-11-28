@@ -1,3 +1,4 @@
+import { formatPrice } from '../booking/beachBooking'
 import { SPOT_TYPES, ZONES, priceFor } from '../booking/pricing'
 import type { SpotType, ZoneId } from '../booking/pricing'
 import type { Period } from '../booking/season'
@@ -19,11 +20,6 @@ const REFERENCE_ZONE: ZoneId = ZONES[0].id
 const REFERENCE_PERIOD: Period = PRICE_PERIODS[0].id
 const PRICE_SPOT: SpotType = SPOT_TYPES[0].id
 
-/** Formats a whole-euro amount as "40 €". */
-export function formatEuro(amount: number): string {
-  return `${amount} €`
-}
-
 /** Builds one price row per zone with the two-sunbed umbrella price for every period. */
 export function buildPriceRows(): PriceRow[] {
   return ZONES.map((zone) => ({
@@ -38,6 +34,6 @@ export function buildPriceRows(): PriceRow[] {
 export function buildPriceNote(): string {
   const discount =
     priceFor(REFERENCE_ZONE, 'umbrella-2', REFERENCE_PERIOD) - priceFor(REFERENCE_ZONE, 'umbrella-1', REFERENCE_PERIOD)
-  const sunbedPrices = PRICE_PERIODS.map(({ id }) => priceFor(REFERENCE_ZONE, 'sunbed', id)).join(' / ')
-  return `Ombrellone + 1 lettino: ${discount} € in meno. Solo lettino: ${sunbedPrices} €.`
+  const sunbedPrices = PRICE_PERIODS.map(({ id }) => formatPrice(priceFor(REFERENCE_ZONE, 'sunbed', id))).join(' / ')
+  return `Ombrellone + 1 lettino: ${formatPrice(discount)} in meno. Solo lettino: ${sunbedPrices}.`
 }

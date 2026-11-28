@@ -46,7 +46,7 @@ export function Header() {
           aria-controls={NAV_PANEL_ID}
           onClick={() => setIsPanelOpen((current) => !current)}
         >
-          <span>{isPanelOpen ? 'Chiudi' : 'Menu'}</span>
+          <span className="lido-header__toggle-label">{isPanelOpen ? 'Chiudi' : 'Menu'}</span>
           <span className="lido-header__toggle-bars" aria-hidden="true" />
         </button>
         <nav id={NAV_PANEL_ID} className="lido-header__nav" data-open={isPanelOpen} aria-label="Principale">

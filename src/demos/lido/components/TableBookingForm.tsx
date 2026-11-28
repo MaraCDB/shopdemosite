@@ -20,7 +20,7 @@ export function TableBookingForm() {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [invalidFields, setInvalidFields] = useState<TableBookingField[]>([])
-  const [confirmation, setConfirmation] = useState<string>()
+  const [confirmation, setConfirmation] = useState<{ name: string; sentence: string }>()
 
   const range = today ? bookableRange(today) : undefined
   const dateValue = today ? (chosenDate ?? firstBookableDate(today)) : ''
@@ -30,7 +30,11 @@ export function TableBookingForm() {
     if (!today) return
     const invalid = findInvalidFields({ date: dateValue, name, phone, today })
     setInvalidFields(invalid)
-    setConfirmation(invalid.length === 0 ? buildTableConfirmation(dateValue, time, partySize) : undefined)
+    setConfirmation(
+      invalid.length === 0
+        ? { name: name.trim(), sentence: buildTableConfirmation(dateValue, time, partySize) }
+        : undefined,
+    )
   }
 
   return (
@@ -99,8 +103,8 @@ export function TableBookingForm() {
       )}
       {confirmation && (
         <div role="status" className="lido-table-form__confirmation">
-          <strong>Richiesta ricevuta, grazie {name.trim()}!</strong>
-          <span>{confirmation}</span>
+          <strong>Richiesta ricevuta, grazie {confirmation.name}!</strong>
+          <span>{confirmation.sentence}</span>
           <span>Demo: nessuna prenotazione reale</span>
         </div>
       )}

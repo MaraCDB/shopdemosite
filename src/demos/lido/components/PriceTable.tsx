@@ -1,4 +1,7 @@
-import { PRICE_PERIODS, buildPriceNote, buildPriceRows, formatEuro } from '../data/priceList'
+import { formatPrice } from '../booking/beachBooking'
+import { PRICE_PERIODS, buildPriceNote, buildPriceRows } from '../data/priceList'
+
+const CAPTION_ID = 'lido-prices-caption'
 
 /** Daily price list of the two-sunbed umbrella by zone and period, with the notes on other spot types. */
 export function PriceTable() {
@@ -6,9 +9,9 @@ export function PriceTable() {
 
   return (
     <div className="lido-prices">
-      <div className="lido-prices__scroll">
+      <div className="lido-prices__scroll" tabIndex={0} role="region" aria-labelledby={CAPTION_ID}>
         <table className="lido-prices__table">
-          <caption>Listino giornaliero, ombrellone + 2 lettini</caption>
+          <caption id={CAPTION_ID}>Listino giornaliero, ombrellone + 2 lettini</caption>
           <thead>
             <tr>
               <th scope="col">Zona</th>
@@ -27,7 +30,7 @@ export function PriceTable() {
                   <span>{row.rows === '1' ? 'fila 1' : `file ${row.rows}`}</span>
                 </th>
                 {row.prices.map((entry) => (
-                  <td key={entry.period}>{formatEuro(entry.price)}</td>
+                  <td key={entry.period}>{formatPrice(entry.price)}</td>
                 ))}
               </tr>
             ))}
