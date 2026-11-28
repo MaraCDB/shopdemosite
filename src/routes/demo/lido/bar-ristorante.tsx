@@ -93,7 +93,7 @@ function LidoBarRestaurantPage() {
           <span className="lido-kicker">Venerdì e sabato</span>
           <h2 className="lido-title">Aperitivo al tramonto</h2>
           <p className="lido-lead">
-            Spritz, stuzzichini e DJ set con i piedi nella sabbia.
+            Spritz, stuzzichini e DJ set mentre il sole scende.
             {barEveningHours && ` ${barEveningHours.label}: ${barEveningHours.value}.`}
           </p>
           <div className="lido-gallery">

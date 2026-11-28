@@ -923,7 +923,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  [data-demo="lido"] .lido-table-section {
+  [data-demo="lido"] .lido-section.lido-table-section {
     padding-bottom: 6rem;
   }
 
