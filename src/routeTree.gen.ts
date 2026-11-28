@@ -12,16 +12,22 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemoOsteriaRouteImport } from './routes/demo/osteria'
 import { Route as DemoNatureRouteImport } from './routes/demo/nature'
+import { Route as DemoLidoRouteImport } from './routes/demo/lido'
 import { Route as DemoEssentialRouteImport } from './routes/demo/essential'
 import { Route as DemoClassicRouteImport } from './routes/demo/classic'
 import { Route as DemoOsteriaIndexRouteImport } from './routes/demo/osteria/index'
 import { Route as DemoNatureIndexRouteImport } from './routes/demo/nature/index'
+import { Route as DemoLidoIndexRouteImport } from './routes/demo/lido/index'
 import { Route as DemoEssentialIndexRouteImport } from './routes/demo/essential/index'
 import { Route as DemoClassicIndexRouteImport } from './routes/demo/classic/index'
 import { Route as DemoNatureStoriaRouteImport } from './routes/demo/nature/storia'
 import { Route as DemoNatureOrdinaRouteImport } from './routes/demo/nature/ordina'
 import { Route as DemoNatureMarchiRouteImport } from './routes/demo/nature/marchi'
 import { Route as DemoNatureContattiRouteImport } from './routes/demo/nature/contatti'
+import { Route as DemoLidoSpiaggiaRouteImport } from './routes/demo/lido/spiaggia'
+import { Route as DemoLidoPrenotaRouteImport } from './routes/demo/lido/prenota'
+import { Route as DemoLidoContattiRouteImport } from './routes/demo/lido/contatti'
+import { Route as DemoLidoBarRistoranteRouteImport } from './routes/demo/lido/bar-ristorante'
 import { Route as DemoClassicOffersRouteImport } from './routes/demo/classic/offers'
 import { Route as DemoClassicDownloadRouteImport } from './routes/demo/classic/download'
 import { Route as DemoClassicContactRouteImport } from './routes/demo/classic/contact'
@@ -48,6 +54,11 @@ const DemoNatureRoute = DemoNatureRouteImport.update({
   path: '/demo/nature',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoLidoRoute = DemoLidoRouteImport.update({
+  id: '/demo/lido',
+  path: '/demo/lido',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DemoEssentialRoute = DemoEssentialRouteImport.update({
   id: '/demo/essential',
   path: '/demo/essential',
@@ -67,6 +78,11 @@ const DemoNatureIndexRoute = DemoNatureIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => DemoNatureRoute,
+} as any)
+const DemoLidoIndexRoute = DemoLidoIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DemoLidoRoute,
 } as any)
 const DemoEssentialIndexRoute = DemoEssentialIndexRouteImport.update({
   id: '/',
@@ -97,6 +113,26 @@ const DemoNatureContattiRoute = DemoNatureContattiRouteImport.update({
   id: '/contatti',
   path: '/contatti',
   getParentRoute: () => DemoNatureRoute,
+} as any)
+const DemoLidoSpiaggiaRoute = DemoLidoSpiaggiaRouteImport.update({
+  id: '/spiaggia',
+  path: '/spiaggia',
+  getParentRoute: () => DemoLidoRoute,
+} as any)
+const DemoLidoPrenotaRoute = DemoLidoPrenotaRouteImport.update({
+  id: '/prenota',
+  path: '/prenota',
+  getParentRoute: () => DemoLidoRoute,
+} as any)
+const DemoLidoContattiRoute = DemoLidoContattiRouteImport.update({
+  id: '/contatti',
+  path: '/contatti',
+  getParentRoute: () => DemoLidoRoute,
+} as any)
+const DemoLidoBarRistoranteRoute = DemoLidoBarRistoranteRouteImport.update({
+  id: '/bar-ristorante',
+  path: '/bar-ristorante',
+  getParentRoute: () => DemoLidoRoute,
 } as any)
 const DemoClassicOffersRoute = DemoClassicOffersRouteImport.update({
   id: '/offers',
@@ -156,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/demo/classic': typeof DemoClassicRouteWithChildren
   '/demo/essential': typeof DemoEssentialRouteWithChildren
+  '/demo/lido': typeof DemoLidoRouteWithChildren
   '/demo/nature': typeof DemoNatureRouteWithChildren
   '/demo/osteria': typeof DemoOsteriaRouteWithChildren
   '/demo/classic/cart': typeof DemoClassicCartRoute
@@ -163,12 +200,17 @@ export interface FileRoutesByFullPath {
   '/demo/classic/contact': typeof DemoClassicContactRoute
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
+  '/demo/lido/bar-ristorante': typeof DemoLidoBarRistoranteRoute
+  '/demo/lido/contatti': typeof DemoLidoContattiRoute
+  '/demo/lido/prenota': typeof DemoLidoPrenotaRoute
+  '/demo/lido/spiaggia': typeof DemoLidoSpiaggiaRoute
   '/demo/nature/contatti': typeof DemoNatureContattiRoute
   '/demo/nature/marchi': typeof DemoNatureMarchiRoute
   '/demo/nature/ordina': typeof DemoNatureOrdinaRoute
   '/demo/nature/storia': typeof DemoNatureStoriaRoute
   '/demo/classic/': typeof DemoClassicIndexRoute
   '/demo/essential/': typeof DemoEssentialIndexRoute
+  '/demo/lido/': typeof DemoLidoIndexRoute
   '/demo/nature/': typeof DemoNatureIndexRoute
   '/demo/osteria/': typeof DemoOsteriaIndexRoute
   '/demo/classic/products/$productId': typeof DemoClassicProductsProductIdRoute
@@ -184,12 +226,17 @@ export interface FileRoutesByTo {
   '/demo/classic/contact': typeof DemoClassicContactRoute
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
+  '/demo/lido/bar-ristorante': typeof DemoLidoBarRistoranteRoute
+  '/demo/lido/contatti': typeof DemoLidoContattiRoute
+  '/demo/lido/prenota': typeof DemoLidoPrenotaRoute
+  '/demo/lido/spiaggia': typeof DemoLidoSpiaggiaRoute
   '/demo/nature/contatti': typeof DemoNatureContattiRoute
   '/demo/nature/marchi': typeof DemoNatureMarchiRoute
   '/demo/nature/ordina': typeof DemoNatureOrdinaRoute
   '/demo/nature/storia': typeof DemoNatureStoriaRoute
   '/demo/classic': typeof DemoClassicIndexRoute
   '/demo/essential': typeof DemoEssentialIndexRoute
+  '/demo/lido': typeof DemoLidoIndexRoute
   '/demo/nature': typeof DemoNatureIndexRoute
   '/demo/osteria': typeof DemoOsteriaIndexRoute
   '/demo/classic/products/$productId': typeof DemoClassicProductsProductIdRoute
@@ -203,6 +250,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/demo/classic': typeof DemoClassicRouteWithChildren
   '/demo/essential': typeof DemoEssentialRouteWithChildren
+  '/demo/lido': typeof DemoLidoRouteWithChildren
   '/demo/nature': typeof DemoNatureRouteWithChildren
   '/demo/osteria': typeof DemoOsteriaRouteWithChildren
   '/demo/classic/cart': typeof DemoClassicCartRoute
@@ -210,12 +258,17 @@ export interface FileRoutesById {
   '/demo/classic/contact': typeof DemoClassicContactRoute
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
+  '/demo/lido/bar-ristorante': typeof DemoLidoBarRistoranteRoute
+  '/demo/lido/contatti': typeof DemoLidoContattiRoute
+  '/demo/lido/prenota': typeof DemoLidoPrenotaRoute
+  '/demo/lido/spiaggia': typeof DemoLidoSpiaggiaRoute
   '/demo/nature/contatti': typeof DemoNatureContattiRoute
   '/demo/nature/marchi': typeof DemoNatureMarchiRoute
   '/demo/nature/ordina': typeof DemoNatureOrdinaRoute
   '/demo/nature/storia': typeof DemoNatureStoriaRoute
   '/demo/classic/': typeof DemoClassicIndexRoute
   '/demo/essential/': typeof DemoEssentialIndexRoute
+  '/demo/lido/': typeof DemoLidoIndexRoute
   '/demo/nature/': typeof DemoNatureIndexRoute
   '/demo/osteria/': typeof DemoOsteriaIndexRoute
   '/demo/classic/products/$productId': typeof DemoClassicProductsProductIdRoute
@@ -230,6 +283,7 @@ export interface FileRouteTypes {
     | '/'
     | '/demo/classic'
     | '/demo/essential'
+    | '/demo/lido'
     | '/demo/nature'
     | '/demo/osteria'
     | '/demo/classic/cart'
@@ -237,12 +291,17 @@ export interface FileRouteTypes {
     | '/demo/classic/contact'
     | '/demo/classic/download'
     | '/demo/classic/offers'
+    | '/demo/lido/bar-ristorante'
+    | '/demo/lido/contatti'
+    | '/demo/lido/prenota'
+    | '/demo/lido/spiaggia'
     | '/demo/nature/contatti'
     | '/demo/nature/marchi'
     | '/demo/nature/ordina'
     | '/demo/nature/storia'
     | '/demo/classic/'
     | '/demo/essential/'
+    | '/demo/lido/'
     | '/demo/nature/'
     | '/demo/osteria/'
     | '/demo/classic/products/$productId'
@@ -258,12 +317,17 @@ export interface FileRouteTypes {
     | '/demo/classic/contact'
     | '/demo/classic/download'
     | '/demo/classic/offers'
+    | '/demo/lido/bar-ristorante'
+    | '/demo/lido/contatti'
+    | '/demo/lido/prenota'
+    | '/demo/lido/spiaggia'
     | '/demo/nature/contatti'
     | '/demo/nature/marchi'
     | '/demo/nature/ordina'
     | '/demo/nature/storia'
     | '/demo/classic'
     | '/demo/essential'
+    | '/demo/lido'
     | '/demo/nature'
     | '/demo/osteria'
     | '/demo/classic/products/$productId'
@@ -276,6 +340,7 @@ export interface FileRouteTypes {
     | '/'
     | '/demo/classic'
     | '/demo/essential'
+    | '/demo/lido'
     | '/demo/nature'
     | '/demo/osteria'
     | '/demo/classic/cart'
@@ -283,12 +348,17 @@ export interface FileRouteTypes {
     | '/demo/classic/contact'
     | '/demo/classic/download'
     | '/demo/classic/offers'
+    | '/demo/lido/bar-ristorante'
+    | '/demo/lido/contatti'
+    | '/demo/lido/prenota'
+    | '/demo/lido/spiaggia'
     | '/demo/nature/contatti'
     | '/demo/nature/marchi'
     | '/demo/nature/ordina'
     | '/demo/nature/storia'
     | '/demo/classic/'
     | '/demo/essential/'
+    | '/demo/lido/'
     | '/demo/nature/'
     | '/demo/osteria/'
     | '/demo/classic/products/$productId'
@@ -302,6 +372,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DemoClassicRoute: typeof DemoClassicRouteWithChildren
   DemoEssentialRoute: typeof DemoEssentialRouteWithChildren
+  DemoLidoRoute: typeof DemoLidoRouteWithChildren
   DemoNatureRoute: typeof DemoNatureRouteWithChildren
   DemoOsteriaRoute: typeof DemoOsteriaRouteWithChildren
 }
@@ -327,6 +398,13 @@ declare module '@tanstack/react-router' {
       path: '/demo/nature'
       fullPath: '/demo/nature'
       preLoaderRoute: typeof DemoNatureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/lido': {
+      id: '/demo/lido'
+      path: '/demo/lido'
+      fullPath: '/demo/lido'
+      preLoaderRoute: typeof DemoLidoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/essential': {
@@ -356,6 +434,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/demo/nature/'
       preLoaderRoute: typeof DemoNatureIndexRouteImport
       parentRoute: typeof DemoNatureRoute
+    }
+    '/demo/lido/': {
+      id: '/demo/lido/'
+      path: '/'
+      fullPath: '/demo/lido/'
+      preLoaderRoute: typeof DemoLidoIndexRouteImport
+      parentRoute: typeof DemoLidoRoute
     }
     '/demo/essential/': {
       id: '/demo/essential/'
@@ -398,6 +483,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/demo/nature/contatti'
       preLoaderRoute: typeof DemoNatureContattiRouteImport
       parentRoute: typeof DemoNatureRoute
+    }
+    '/demo/lido/spiaggia': {
+      id: '/demo/lido/spiaggia'
+      path: '/spiaggia'
+      fullPath: '/demo/lido/spiaggia'
+      preLoaderRoute: typeof DemoLidoSpiaggiaRouteImport
+      parentRoute: typeof DemoLidoRoute
+    }
+    '/demo/lido/prenota': {
+      id: '/demo/lido/prenota'
+      path: '/prenota'
+      fullPath: '/demo/lido/prenota'
+      preLoaderRoute: typeof DemoLidoPrenotaRouteImport
+      parentRoute: typeof DemoLidoRoute
+    }
+    '/demo/lido/contatti': {
+      id: '/demo/lido/contatti'
+      path: '/contatti'
+      fullPath: '/demo/lido/contatti'
+      preLoaderRoute: typeof DemoLidoContattiRouteImport
+      parentRoute: typeof DemoLidoRoute
+    }
+    '/demo/lido/bar-ristorante': {
+      id: '/demo/lido/bar-ristorante'
+      path: '/bar-ristorante'
+      fullPath: '/demo/lido/bar-ristorante'
+      preLoaderRoute: typeof DemoLidoBarRistoranteRouteImport
+      parentRoute: typeof DemoLidoRoute
     }
     '/demo/classic/offers': {
       id: '/demo/classic/offers'
@@ -513,6 +626,26 @@ const DemoEssentialRouteWithChildren = DemoEssentialRoute._addFileChildren(
   DemoEssentialRouteChildren,
 )
 
+interface DemoLidoRouteChildren {
+  DemoLidoBarRistoranteRoute: typeof DemoLidoBarRistoranteRoute
+  DemoLidoContattiRoute: typeof DemoLidoContattiRoute
+  DemoLidoPrenotaRoute: typeof DemoLidoPrenotaRoute
+  DemoLidoSpiaggiaRoute: typeof DemoLidoSpiaggiaRoute
+  DemoLidoIndexRoute: typeof DemoLidoIndexRoute
+}
+
+const DemoLidoRouteChildren: DemoLidoRouteChildren = {
+  DemoLidoBarRistoranteRoute: DemoLidoBarRistoranteRoute,
+  DemoLidoContattiRoute: DemoLidoContattiRoute,
+  DemoLidoPrenotaRoute: DemoLidoPrenotaRoute,
+  DemoLidoSpiaggiaRoute: DemoLidoSpiaggiaRoute,
+  DemoLidoIndexRoute: DemoLidoIndexRoute,
+}
+
+const DemoLidoRouteWithChildren = DemoLidoRoute._addFileChildren(
+  DemoLidoRouteChildren,
+)
+
 interface DemoNatureRouteChildren {
   DemoNatureContattiRoute: typeof DemoNatureContattiRoute
   DemoNatureMarchiRoute: typeof DemoNatureMarchiRoute
@@ -553,6 +686,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DemoClassicRoute: DemoClassicRouteWithChildren,
   DemoEssentialRoute: DemoEssentialRouteWithChildren,
+  DemoLidoRoute: DemoLidoRouteWithChildren,
   DemoNatureRoute: DemoNatureRouteWithChildren,
   DemoOsteriaRoute: DemoOsteriaRouteWithChildren,
 }

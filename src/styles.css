@@ -3,6 +3,7 @@
 @import "./demos/osteria/osteria.css" layer(components);
 @import "./demos/nature/nature.css" layer(components);
 @import "./demos/classic/classic.css" layer(components);
+@import "./demos/lido/lido.css" layer(components);
 
 :root {
   --bg: #ffffff;
