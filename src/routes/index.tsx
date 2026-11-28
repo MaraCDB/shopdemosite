@@ -46,7 +46,7 @@ const demos = [
     title: 'Lido Maredolce — Spiaggia, bar e ristorante',
     description:
       'Sito per uno stabilimento balneare con bar e ristorante: prenotazione dell’ombrellone per zona, menu, tavolo e aperitivo al tramonto.',
-    image: '/resources/lido/hero-1376.webp',
+    image: '/resources/lido.webp',
   },
 ]
 
