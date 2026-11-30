@@ -36,35 +36,32 @@ export function ScheduleSection({ state }: ScheduleSectionProps) {
               Scrivici su WhatsApp
             </a>
           </div>
+        ) : schedule ? (
+          <p className="karate-section__meta">
+            Stagione {seasonOf(schedule.updatedOn).label} · aggiornati il {formatDayMonthIt(schedule.updatedOn, 'long')}
+          </p>
         ) : (
-          <>
-            {schedule ? (
-              <p className="karate-section__meta">
-                Stagione {seasonOf(schedule.updatedOn).label} · aggiornati il{' '}
-                {formatDayMonthIt(schedule.updatedOn, 'long')}
-              </p>
-            ) : (
-              <p className="karate-section__meta" aria-hidden="true">
-                &nbsp;
-              </p>
-            )}
-            <div className="karate-photo-strip">
-              {PHOTO_STRIP.map((photo) => (
-                <KaratePhoto
-                  key={photo.name}
-                  name={photo.name}
-                  alt={photo.alt}
-                  sizes="(min-width: 1184px) 360px, 33vw"
-                  className="karate-photo-strip__image"
-                />
-              ))}
-            </div>
-            <div className="karate-courses">
-              {(schedule?.courses ?? SAMPLE_COURSES).map((course) => (
-                <CourseCard key={course.id} course={course} />
-              ))}
-            </div>
-          </>
+          <p className="karate-section__meta" aria-hidden="true">
+            &nbsp;
+          </p>
+        )}
+        <div className="karate-photo-strip">
+          {PHOTO_STRIP.map((photo) => (
+            <KaratePhoto
+              key={photo.name}
+              name={photo.name}
+              alt={photo.alt}
+              sizes="(min-width: 1184px) 360px, 33vw"
+              className="karate-photo-strip__image"
+            />
+          ))}
+        </div>
+        {!isOutdated && (
+          <div className="karate-courses">
+            {(schedule?.courses ?? SAMPLE_COURSES).map((course) => (
+              <CourseCard key={course.id} course={course} />
+            ))}
+          </div>
         )}
       </div>
     </section>

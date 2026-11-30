@@ -30,6 +30,19 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Kizuna Serif Fallback';
+  src: local('Georgia Bold'), local('Georgia');
+  font-weight: 600;
+  size-adjust: 77%;
+}
+
+@font-face {
+  font-family: 'Kizuna Sans Fallback';
+  src: local('Segoe UI'), local('Arial');
+  size-adjust: 106%;
+}
+
 [data-demo="karate"] {
   --paper: #f4efe6;
   --paper-deep: #ebe3d4;
@@ -37,8 +50,8 @@
   --ink-soft: #4a4640;
   --seal: #b3261e;
   --line: rgba(27, 27, 27, 0.15);
-  --font-serif: 'Kizuna Serif', 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Kizuna Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Kizuna Serif', 'Kizuna Serif Fallback', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Kizuna Sans', 'Kizuna Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-seal: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
   --karate-header-height: 4rem;
   --karate-container: 1120px;
@@ -261,7 +274,7 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: 32.5rem;
+  min-height: clamp(22rem, calc(100svh - 14rem), 32.5rem);
   overflow: hidden;
   border-radius: 8px;
   background: var(--ink);
@@ -323,7 +336,6 @@
 }
 
 [data-demo="karate"] .karate-footer {
-  margin-top: 2rem;
   border-top: 1px solid var(--line);
   background: var(--paper-deep);
 }
@@ -390,6 +402,7 @@
 
   [data-demo="karate"] .karate-hero__frame {
     min-height: 0;
+    max-height: max(22rem, calc(100svh - 11rem));
     aspect-ratio: 1200 / 670;
   }
 
@@ -543,6 +556,7 @@
   width: 100%;
   aspect-ratio: 1 / 1.1;
   border-radius: 6px;
+  background: var(--line);
   object-fit: cover;
   object-position: center 25%;
 }
@@ -604,6 +618,7 @@
   margin-top: 1.5rem;
   aspect-ratio: 3 / 2;
   border-radius: 8px;
+  background: var(--line);
   object-fit: cover;
   object-position: center 30%;
 }
@@ -625,6 +640,7 @@
 [data-demo="karate"] .karate-teacher__photo {
   width: 100%;
   aspect-ratio: 4 / 5;
+  background: var(--line);
   object-fit: cover;
   object-position: center 20%;
 }
@@ -666,6 +682,7 @@
 [data-demo="karate"] .karate-post__photo {
   width: 100%;
   aspect-ratio: 1 / 1;
+  background: var(--line);
   object-fit: cover;
 }
 
