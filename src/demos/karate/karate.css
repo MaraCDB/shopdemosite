@@ -1,0 +1,463 @@
+@font-face {
+  font-family: 'Kizuna Serif';
+  src: url('/fonts/cormorant-garamond-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kizuna Sans';
+  src: url('/fonts/inter-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kizuna Sans';
+  src: url('/fonts/inter-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kizuna Sans';
+  src: url('/fonts/inter-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-demo="karate"] {
+  --paper: #f4efe6;
+  --paper-deep: #ebe3d4;
+  --ink: #1b1b1b;
+  --ink-soft: #4a4640;
+  --seal: #b3261e;
+  --line: rgba(27, 27, 27, 0.15);
+  --font-serif: 'Kizuna Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Kizuna Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-seal: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  --karate-header-height: 4rem;
+  --karate-container: 1120px;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+[data-demo="karate"] *,
+[data-demo="karate"] *::before,
+[data-demo="karate"] *::after {
+  box-sizing: border-box;
+}
+
+[data-demo="karate"] main {
+  flex: 1 0 auto;
+}
+
+[data-demo="karate"] h1,
+[data-demo="karate"] h2,
+[data-demo="karate"] h3,
+[data-demo="karate"] p,
+[data-demo="karate"] ul,
+[data-demo="karate"] dl,
+[data-demo="karate"] dd,
+[data-demo="karate"] address {
+  margin: 0;
+}
+
+[data-demo="karate"] h1,
+[data-demo="karate"] h2,
+[data-demo="karate"] h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+[data-demo="karate"] ul {
+  padding: 0;
+  list-style: none;
+}
+
+[data-demo="karate"] a {
+  color: inherit;
+}
+
+[data-demo="karate"] img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+[data-demo="karate"] :focus-visible {
+  outline: 3px solid var(--seal);
+  outline-offset: 2px;
+}
+
+[data-demo="karate"] [id] {
+  scroll-margin-top: var(--karate-header-height);
+}
+
+[data-demo="karate"] .karate-container {
+  width: 100%;
+  max-width: var(--karate-container);
+  margin: 0 auto;
+  padding-inline: 1rem;
+}
+
+[data-demo="karate"] .karate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.5rem;
+  border: 2px solid var(--seal);
+  border-radius: 6px;
+  background: var(--seal);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+[data-demo="karate"] .karate-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+[data-demo="karate"] .karate-btn--secondary {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+[data-demo="karate"] .karate-btn--secondary:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+[data-demo="karate"] .karate-seal {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--seal);
+  color: #ffffff;
+  font-family: var(--font-seal);
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+[data-demo="karate"] .karate-seal--sm {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.5rem;
+}
+
+[data-demo="karate"] .karate-seal--lg {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 2.875rem;
+  box-shadow: 0 0 0 3px rgba(244, 239, 230, 0.9);
+}
+
+[data-demo="karate"] .karate-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+[data-demo="karate"] .karate-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: var(--karate-container);
+  height: var(--karate-header-height);
+  margin: 0 auto;
+  padding-inline: 1rem;
+}
+
+[data-demo="karate"] .karate-header__brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+[data-demo="karate"] .karate-header__name {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+[data-demo="karate"] .karate-header__nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+[data-demo="karate"] .karate-header__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+[data-demo="karate"] .karate-header__link:hover {
+  color: var(--seal);
+}
+
+[data-demo="karate"] .karate-header__cta {
+  flex: none;
+  min-height: 2.75rem;
+  margin-left: auto;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+}
+
+[data-demo="karate"] .karate-header__nav + .karate-header__cta {
+  margin-left: 0.5rem;
+}
+
+[data-demo="karate"] .karate-hero {
+  padding-top: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+[data-demo="karate"] .karate-hero__frame {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 32.5rem;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ink);
+  isolation: isolate;
+}
+
+[data-demo="karate"] .karate-hero__picture,
+[data-demo="karate"] .karate-hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+}
+
+[data-demo="karate"] .karate-hero__image {
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+[data-demo="karate"] .karate-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgba(27, 27, 27, 0.94) 0%,
+    rgba(27, 27, 27, 0.88) 38%,
+    rgba(27, 27, 27, 0.35) 72%,
+    rgba(27, 27, 27, 0) 100%
+  );
+}
+
+[data-demo="karate"] .karate-hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.5rem 1.25rem;
+  color: var(--paper);
+}
+
+[data-demo="karate"] .karate-hero__title {
+  font-size: 2.75rem;
+  letter-spacing: 0.01em;
+}
+
+[data-demo="karate"] .karate-hero__tagline {
+  margin-top: -0.25rem;
+  color: var(--paper);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+[data-demo="karate"] .karate-hero__cta {
+  align-self: stretch;
+}
+
+[data-demo="karate"] .karate-footer {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+  background: var(--paper-deep);
+}
+
+[data-demo="karate"] .karate-footer__inner {
+  display: grid;
+  gap: 1.5rem;
+  max-width: var(--karate-container);
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+[data-demo="karate"] .karate-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+[data-demo="karate"] .karate-footer__name {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+[data-demo="karate"] .karate-footer__contacts {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--ink-soft);
+  font-style: normal;
+}
+
+[data-demo="karate"] .karate-footer__contacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+}
+
+[data-demo="karate"] .karate-footer__legal {
+  display: grid;
+  gap: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  [data-demo="karate"] .karate-container,
+  [data-demo="karate"] .karate-header__inner,
+  [data-demo="karate"] .karate-footer__inner {
+    padding-inline: 1.5rem;
+  }
+
+  [data-demo="karate"] .karate-header__nav {
+    display: flex;
+  }
+
+  [data-demo="karate"] .karate-hero {
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  [data-demo="karate"] .karate-hero__frame {
+    min-height: 0;
+    aspect-ratio: 1200 / 670;
+  }
+
+  [data-demo="karate"] .karate-hero__image {
+    object-position: center;
+  }
+
+  [data-demo="karate"] .karate-hero__veil {
+    background: linear-gradient(
+      to top right,
+      rgba(27, 27, 27, 0.92) 0%,
+      rgba(27, 27, 27, 0.85) 34%,
+      rgba(27, 27, 27, 0.3) 62%,
+      rgba(27, 27, 27, 0) 80%
+    );
+  }
+
+  [data-demo="karate"] .karate-hero__content {
+    gap: 1.25rem;
+    max-width: 38rem;
+    padding: 2.5rem;
+  }
+
+  [data-demo="karate"] .karate-hero__title {
+    font-size: 4rem;
+  }
+
+  [data-demo="karate"] .karate-hero__tagline {
+    font-size: 1.25rem;
+  }
+
+  [data-demo="karate"] .karate-hero__cta {
+    align-self: flex-start;
+  }
+
+  [data-demo="karate"] .karate-footer__inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  [data-demo="karate"] .karate-footer__legal {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 380px) {
+  [data-demo="karate"] .karate-header__inner {
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  [data-demo="karate"] .karate-header__brand {
+    gap: 0.5rem;
+  }
+
+  [data-demo="karate"] .karate-header__name {
+    font-size: 1.3125rem;
+  }
+
+  [data-demo="karate"] .karate-header__cta {
+    padding-inline: 0.75rem;
+  }
+
+  [data-demo="karate"] .karate-hero__title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-demo="karate"] * {
+    transition: none !important;
+  }
+}

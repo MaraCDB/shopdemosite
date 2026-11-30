@@ -4,6 +4,7 @@
 @import "./demos/nature/nature.css" layer(components);
 @import "./demos/classic/classic.css" layer(components);
 @import "./demos/lido/lido.css" layer(components);
+@import "./demos/karate/karate.css" layer(components);
 
 :root {
   --bg: #ffffff;
