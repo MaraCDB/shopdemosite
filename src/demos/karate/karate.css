@@ -42,6 +42,9 @@
   --font-seal: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
   --karate-header-height: 4rem;
   --karate-container: 1120px;
+  --bg: var(--paper);
+  --text: var(--ink);
+  --font-body: var(--font-sans);
 
   background: var(--paper);
   color: var(--ink);
@@ -316,6 +319,7 @@
 
 [data-demo="karate"] .karate-hero__cta {
   align-self: stretch;
+  white-space: nowrap;
 }
 
 [data-demo="karate"] .karate-footer {
@@ -453,6 +457,15 @@
 
   [data-demo="karate"] .karate-hero__title {
     font-size: 2.5rem;
+  }
+
+  [data-demo="karate"] .karate-hero__content {
+    padding-inline: 1rem;
+  }
+
+  [data-demo="karate"] .karate-hero__cta {
+    padding-inline: 0.75rem;
+    font-size: 0.9375rem;
   }
 }
 
