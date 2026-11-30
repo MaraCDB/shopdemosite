@@ -48,6 +48,20 @@ const demos = [
       'Sito per uno stabilimento balneare con bar e ristorante: prenotazione dell’ombrellone per zona, menu, tavolo e aperitivo al tramonto.',
     image: '/resources/lido.webp',
   },
+  {
+    to: '/demo/karate',
+    title: 'Dojo Kizuna — Associazione di karate',
+    description:
+      'Sito per un\'associazione sportiva: corsi e orari sempre aggiornati, maestri, post Facebook e un pannello per cambiare avviso e orari dal telefono.',
+    image: '/resources/karate.webp',
+  },
+  {
+    to: '/demo/karate',
+    title: 'Dojo Kizuna — Associazione di karate',
+    description:
+      'Sito per un\'associazione sportiva: corsi e orari sempre aggiornati, maestri, post Facebook e un pannello per cambiare avviso e orari dal telefono.',
+    image: '/resources/karate.webp',
+  },
 ]
 
 const desktopColumns = 3

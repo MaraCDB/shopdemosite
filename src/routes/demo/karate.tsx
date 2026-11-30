@@ -6,10 +6,10 @@ import { Footer } from '@/demos/karate/components/Footer'
 export const Route = createFileRoute('/demo/karate')({
   head: () => ({
     meta: [
-      { title: 'ASD Dojo Kizuna – Karate tradizionale' },
+      { title: 'ASD Dojo Kizuna · Karate' },
       {
         name: 'description',
-        content: 'ASD Dojo Kizuna: karate tradizionale per bambini e adulti. Corsi, maestri e lezione di prova gratuita.',
+        content: 'Karate tradizionale dal 1998: corsi per bambini, ragazzi e adulti, orari aggiornati e lezione di prova gratuita su WhatsApp.',
       },
     ],
   }),
