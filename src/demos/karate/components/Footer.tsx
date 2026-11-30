@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { dojoContact } from '../contact'
 import { Seal } from './Seal'
 
@@ -14,6 +15,9 @@ export function Footer() {
           <span>{dojoContact.address}</span>
           <a href={dojoContact.phoneHref}>{dojoContact.phone}</a>
           <a href={`mailto:${dojoContact.email}`}>{dojoContact.email}</a>
+          <Link to="/demo/karate/area" className="karate-footer__area">
+            Area associazione
+          </Link>
         </address>
         <div className="karate-footer__legal">
           <p>Demo con dati fittizi. Le foto sono generate con l&apos;intelligenza artificiale.</p>

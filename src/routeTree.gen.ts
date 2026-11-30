@@ -30,6 +30,7 @@ import { Route as DemoLidoSpiaggiaRouteImport } from './routes/demo/lido/spiaggi
 import { Route as DemoLidoPrenotaRouteImport } from './routes/demo/lido/prenota'
 import { Route as DemoLidoContattiRouteImport } from './routes/demo/lido/contatti'
 import { Route as DemoLidoBarRistoranteRouteImport } from './routes/demo/lido/bar-ristorante'
+import { Route as DemoKarateAreaRouteImport } from './routes/demo/karate/area'
 import { Route as DemoClassicOffersRouteImport } from './routes/demo/classic/offers'
 import { Route as DemoClassicDownloadRouteImport } from './routes/demo/classic/download'
 import { Route as DemoClassicContactRouteImport } from './routes/demo/classic/contact'
@@ -146,6 +147,11 @@ const DemoLidoBarRistoranteRoute = DemoLidoBarRistoranteRouteImport.update({
   path: '/bar-ristorante',
   getParentRoute: () => DemoLidoRoute,
 } as any)
+const DemoKarateAreaRoute = DemoKarateAreaRouteImport.update({
+  id: '/area',
+  path: '/area',
+  getParentRoute: () => DemoKarateRoute,
+} as any)
 const DemoClassicOffersRoute = DemoClassicOffersRouteImport.update({
   id: '/offers',
   path: '/offers',
@@ -213,6 +219,7 @@ export interface FileRoutesByFullPath {
   '/demo/classic/contact': typeof DemoClassicContactRoute
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
+  '/demo/karate/area': typeof DemoKarateAreaRoute
   '/demo/lido/bar-ristorante': typeof DemoLidoBarRistoranteRoute
   '/demo/lido/contatti': typeof DemoLidoContattiRoute
   '/demo/lido/prenota': typeof DemoLidoPrenotaRoute
@@ -240,6 +247,7 @@ export interface FileRoutesByTo {
   '/demo/classic/contact': typeof DemoClassicContactRoute
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
+  '/demo/karate/area': typeof DemoKarateAreaRoute
   '/demo/lido/bar-ristorante': typeof DemoLidoBarRistoranteRoute
   '/demo/lido/contatti': typeof DemoLidoContattiRoute
   '/demo/lido/prenota': typeof DemoLidoPrenotaRoute
@@ -274,6 +282,7 @@ export interface FileRoutesById {
   '/demo/classic/contact': typeof DemoClassicContactRoute
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
+  '/demo/karate/area': typeof DemoKarateAreaRoute
   '/demo/lido/bar-ristorante': typeof DemoLidoBarRistoranteRoute
   '/demo/lido/contatti': typeof DemoLidoContattiRoute
   '/demo/lido/prenota': typeof DemoLidoPrenotaRoute
@@ -309,6 +318,7 @@ export interface FileRouteTypes {
     | '/demo/classic/contact'
     | '/demo/classic/download'
     | '/demo/classic/offers'
+    | '/demo/karate/area'
     | '/demo/lido/bar-ristorante'
     | '/demo/lido/contatti'
     | '/demo/lido/prenota'
@@ -336,6 +346,7 @@ export interface FileRouteTypes {
     | '/demo/classic/contact'
     | '/demo/classic/download'
     | '/demo/classic/offers'
+    | '/demo/karate/area'
     | '/demo/lido/bar-ristorante'
     | '/demo/lido/contatti'
     | '/demo/lido/prenota'
@@ -369,6 +380,7 @@ export interface FileRouteTypes {
     | '/demo/classic/contact'
     | '/demo/classic/download'
     | '/demo/classic/offers'
+    | '/demo/karate/area'
     | '/demo/lido/bar-ristorante'
     | '/demo/lido/contatti'
     | '/demo/lido/prenota'
@@ -549,6 +561,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoLidoBarRistoranteRouteImport
       parentRoute: typeof DemoLidoRoute
     }
+    '/demo/karate/area': {
+      id: '/demo/karate/area'
+      path: '/area'
+      fullPath: '/demo/karate/area'
+      preLoaderRoute: typeof DemoKarateAreaRouteImport
+      parentRoute: typeof DemoKarateRoute
+    }
     '/demo/classic/offers': {
       id: '/demo/classic/offers'
       path: '/offers'
@@ -664,10 +683,12 @@ const DemoEssentialRouteWithChildren = DemoEssentialRoute._addFileChildren(
 )
 
 interface DemoKarateRouteChildren {
+  DemoKarateAreaRoute: typeof DemoKarateAreaRoute
   DemoKarateIndexRoute: typeof DemoKarateIndexRoute
 }
 
 const DemoKarateRouteChildren: DemoKarateRouteChildren = {
+  DemoKarateAreaRoute: DemoKarateAreaRoute,
   DemoKarateIndexRoute: DemoKarateIndexRoute,
 }
 

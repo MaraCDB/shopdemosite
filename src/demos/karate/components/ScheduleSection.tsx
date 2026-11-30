@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { MessageCircle } from 'lucide-react'
 import { formatDayMonthIt } from '../dates'
 import { SAMPLE_COURSES } from '../sampleContent'
@@ -63,6 +64,9 @@ export function ScheduleSection({ state }: ScheduleSectionProps) {
             ))}
           </div>
         )}
+        <Link to="/demo/karate/area" className="karate-area-link">
+          Sei il maestro? Prova a cambiare gli orari dal telefono →
+        </Link>
       </div>
     </section>
   )
