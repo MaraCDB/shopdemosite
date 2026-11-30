@@ -474,3 +474,384 @@
     transition: none !important;
   }
 }
+
+@keyframes karate-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+[data-demo="karate"] .karate-announcement {
+  border-bottom: 3px solid var(--seal);
+  background: var(--paper-deep);
+  animation: karate-fade-in 0.4s ease both;
+}
+
+[data-demo="karate"] .karate-announcement__text {
+  padding-block: 0.625rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+[data-demo="karate"] .karate-announcement__date {
+  color: var(--seal);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-demo="karate"] .karate-section {
+  padding-block: 3rem;
+}
+
+[data-demo="karate"] .karate-section--band {
+  background: var(--paper-deep);
+}
+
+[data-demo="karate"] .karate-section__title {
+  font-size: 2.25rem;
+  letter-spacing: 0.01em;
+}
+
+[data-demo="karate"] .karate-section__title::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.75rem;
+  background: var(--seal);
+}
+
+[data-demo="karate"] .karate-section__meta {
+  margin-top: 1rem;
+  min-height: 1.6em;
+  color: var(--ink-soft);
+}
+
+[data-demo="karate"] .karate-photo-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+[data-demo="karate"] .karate-photo-strip__image {
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+[data-demo="karate"] .karate-courses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+[data-demo="karate"] .karate-course {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--seal);
+  border-radius: 6px;
+  background: #fbf8f1;
+}
+
+[data-demo="karate"] .karate-course__title {
+  font-size: 1.75rem;
+  overflow-wrap: anywhere;
+}
+
+[data-demo="karate"] .karate-course__lessons {
+  flex: 1 1 auto;
+}
+
+[data-demo="karate"] .karate-course__lesson {
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+[data-demo="karate"] .karate-course__cta {
+  align-self: stretch;
+}
+
+[data-demo="karate"] .karate-notice-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--seal);
+  border-radius: 6px;
+  background: var(--paper-deep);
+  font-size: 1.125rem;
+}
+
+[data-demo="karate"] .karate-teachers__group {
+  width: 100%;
+  margin-top: 1.5rem;
+  aspect-ratio: 3 / 2;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+[data-demo="karate"] .karate-teachers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+[data-demo="karate"] .karate-teacher {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fbf8f1;
+}
+
+[data-demo="karate"] .karate-teacher__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+[data-demo="karate"] .karate-teacher__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.125rem 1.25rem 1.5rem;
+}
+
+[data-demo="karate"] .karate-teacher__name {
+  font-size: 1.625rem;
+}
+
+[data-demo="karate"] .karate-teacher__role {
+  color: var(--seal);
+  font-weight: 600;
+}
+
+[data-demo="karate"] .karate-teacher__credentials {
+  color: var(--ink-soft);
+}
+
+[data-demo="karate"] .karate-posts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+[data-demo="karate"] .karate-post {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fbf8f1;
+}
+
+[data-demo="karate"] .karate-post__photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+[data-demo="karate"] .karate-post__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.875rem 1rem 1.125rem;
+}
+
+[data-demo="karate"] .karate-post__date {
+  min-height: 1.6em;
+  color: var(--seal);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+[data-demo="karate"] .karate-demo-note {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 2px dashed var(--ink-soft);
+  border-radius: 6px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  text-align: center;
+}
+
+[data-demo="karate"] .karate-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+[data-demo="karate"] .karate-contact__list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.25rem;
+  font-style: normal;
+}
+
+[data-demo="karate"] .karate-contact__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding-block: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+[data-demo="karate"] .karate-contact__row svg {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--seal);
+}
+
+[data-demo="karate"] .karate-contact__link {
+  text-decoration: none;
+}
+
+[data-demo="karate"] .karate-contact__link:hover span {
+  text-decoration: underline;
+}
+
+[data-demo="karate"] .karate-contact__cta {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+}
+
+[data-demo="karate"] .karate-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+[data-demo="karate"] .karate-map__ground {
+  fill: var(--paper);
+}
+
+[data-demo="karate"] .karate-map__block {
+  fill: #ddd2bb;
+}
+
+[data-demo="karate"] .karate-map__road {
+  fill: none;
+  stroke: #fffaf0;
+  stroke-width: 12;
+}
+
+[data-demo="karate"] .karate-map__road--main {
+  stroke-width: 20;
+}
+
+[data-demo="karate"] .karate-map__road--minor {
+  stroke-width: 8;
+}
+
+[data-demo="karate"] .karate-map__label {
+  fill: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+[data-demo="karate"] .karate-map__label--small {
+  font-size: 10px;
+}
+
+[data-demo="karate"] .karate-map__pin {
+  fill: var(--seal);
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+[data-demo="karate"] .karate-map__pin-dot {
+  fill: #ffffff;
+}
+
+@media (min-width: 600px) {
+  [data-demo="karate"] .karate-posts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  [data-demo="karate"] .karate-section {
+    padding-block: 4.5rem;
+  }
+
+  [data-demo="karate"] .karate-section__title {
+    font-size: 2.75rem;
+  }
+
+  [data-demo="karate"] .karate-photo-strip {
+    gap: 1rem;
+  }
+
+  [data-demo="karate"] .karate-photo-strip__image {
+    aspect-ratio: 4 / 3;
+  }
+
+  [data-demo="karate"] .karate-courses {
+    grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+    gap: 1.25rem;
+  }
+
+  [data-demo="karate"] .karate-teachers__group {
+    aspect-ratio: 2 / 1;
+  }
+
+  [data-demo="karate"] .karate-teachers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  [data-demo="karate"] .karate-contact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
+
+  [data-demo="karate"] .karate-announcement__text {
+    padding-block: 0.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  [data-demo="karate"] .karate-posts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  [data-demo="karate"] .karate-section__title {
+    font-size: 2rem;
+  }
+
+  [data-demo="karate"] .karate-course__title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-demo="karate"] .karate-announcement {
+    animation: none;
+  }
+}
