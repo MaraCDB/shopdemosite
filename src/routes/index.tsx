@@ -52,14 +52,7 @@ const demos = [
     to: '/demo/karate',
     title: 'Dojo Kizuna — Associazione di karate',
     description:
-      'Sito per un\'associazione sportiva: corsi e orari sempre aggiornati, maestri, post Facebook e un pannello per cambiare avviso e orari dal telefono.',
-    image: '/resources/karate.webp',
-  },
-  {
-    to: '/demo/karate',
-    title: 'Dojo Kizuna — Associazione di karate',
-    description:
-      'Sito per un\'associazione sportiva: corsi e orari sempre aggiornati, maestri, post Facebook e un pannello per cambiare avviso e orari dal telefono.',
+      'Sito per un’associazione sportiva: corsi e orari sempre aggiornati, maestri, post Facebook e un pannello per cambiare avviso e orari dal telefono.',
     image: '/resources/karate.webp',
   },
 ]
