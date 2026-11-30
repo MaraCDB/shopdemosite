@@ -325,6 +325,7 @@
 
 [data-demo="karate"] .karate-hero__tagline {
   margin-top: -0.25rem;
+  text-wrap: balance;
   color: var(--paper);
   font-size: 1.0625rem;
   font-weight: 500;

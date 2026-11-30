@@ -2,9 +2,20 @@ import { describe, expect, it } from 'vitest'
 import { scheduleSchema } from './content'
 import type { Course, Lesson } from './content'
 import { SAMPLE_COURSES } from './sampleContent'
-import { courseLabel, formatLesson, scheduleProblems, sortLessons } from './schedule'
+import {
+  courseLabel,
+  createCourseId,
+  createDefaultLesson,
+  formatLesson,
+  scheduleProblems,
+  sortLessons,
+} from './schedule'
 
 const [kidsCourse, teensCourse, adultsCourse] = SAMPLE_COURSES
+
+function distinctLesson(index: number): Lesson {
+  return { day: 'mon', start: `1${index}:00`, end: `1${index}:30` }
+}
 
 describe('formatLesson', () => {
   it('writes weekday and times with an en dash', () => {
@@ -77,13 +88,25 @@ describe('scheduleProblems', () => {
   })
 
   it('flags more than 7 lessons', () => {
-    const lessons = Array.from({ length: 8 }, () => kidsCourse.lessons[0])
+    const lessons = Array.from({ length: 8 }, (_, index) => distinctLesson(index))
     expect(scheduleProblems([{ ...kidsCourse, lessons }])).toEqual(['Corso 1: al massimo 7 lezioni.'])
   })
 
   it('flags more than 12 courses', () => {
     const courses = Array.from({ length: 13 }, (_, index) => ({ ...kidsCourse, id: `c${index}` }))
     expect(scheduleProblems(courses)).toEqual(['Aggiungi al massimo 12 corsi.'])
+  })
+
+  it('flags a lesson on the same day at the same start time as an earlier one', () => {
+    const lessons: Lesson[] = [createDefaultLesson(), { day: 'tue', start: '18:00', end: '19:00' }, createDefaultLesson()]
+    expect(scheduleProblems([{ ...kidsCourse, lessons }])).toEqual([
+      "Corso 1, lezione 3: c'è già una lezione lo stesso giorno alla stessa ora.",
+    ])
+  })
+
+  it('accepts the same start time on different days', () => {
+    const lessons: Lesson[] = [createDefaultLesson(), { ...createDefaultLesson(), day: 'wed' }]
+    expect(scheduleProblems([{ ...kidsCourse, lessons }])).toEqual([])
   })
 
   it('flags a missing time and skips the order check', () => {
@@ -102,7 +125,7 @@ describe('scheduleProblems', () => {
     const candidates: Course[][] = [
       SAMPLE_COURSES,
       [{ ...kidsCourse, name: ` ${'x'.repeat(40)} `, ageRange: `${'y'.repeat(30)} ` }],
-      [{ ...kidsCourse, lessons: Array.from({ length: 7 }, () => kidsCourse.lessons[0]) }],
+      [{ ...kidsCourse, lessons: Array.from({ length: 7 }, (_, index) => distinctLesson(index)) }],
       Array.from({ length: 12 }, (_, index) => ({ ...kidsCourse, id: `c${index}` })),
       [{ ...kidsCourse, lessons: [{ day: 'sun', start: '00:00', end: '23:59' }] }],
     ]
@@ -110,5 +133,30 @@ describe('scheduleProblems', () => {
       expect(scheduleProblems(courses)).toEqual([])
       expect(scheduleSchema.safeParse({ updatedOn: '2026-11-29', courses }).success).toBe(true)
     }
+  })
+})
+
+describe('createDefaultLesson', () => {
+  it('passes the schedule validation inside a course', () => {
+    const course: Course = { id: 'new', name: 'Nuovo', ageRange: '', lessons: [createDefaultLesson()] }
+    expect(scheduleProblems([course])).toEqual([])
+  })
+})
+
+describe('createCourseId', () => {
+  const now = 1_700_000_000_000
+
+  it('returns a non-empty id that no existing course uses', () => {
+    const id = createCourseId(SAMPLE_COURSES)
+    expect(id).not.toBe('')
+    expect(SAMPLE_COURSES.map((course) => course.id)).not.toContain(id)
+  })
+
+  it('adds a suffix when the base id is already taken and stays unique', () => {
+    const baseId = createCourseId([kidsCourse], now)
+    const taken = [{ ...kidsCourse, id: baseId }]
+    const suffixedId = createCourseId(taken, now)
+    expect(suffixedId).toBe(`${baseId}-1`)
+    expect(taken.map((course) => course.id)).not.toContain(suffixedId)
   })
 })

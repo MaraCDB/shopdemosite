@@ -20,6 +20,8 @@ export function AssociationArea() {
     setOutcome({ section, saved: save(content) })
   }
 
+  const clearOutcome = () => setOutcome(undefined)
+
   const renderFeedback = (section: Section) => {
     if (outcome?.section !== section) return null
     return outcome.saved ? (
@@ -55,6 +57,7 @@ export function AssociationArea() {
               today={state.today}
               onSave={saveFrom('announcement')}
               feedback={renderFeedback('announcement')}
+              onEdit={clearOutcome}
             />
             <ScheduleEditor
               key={`schedule-${editorsVersion}`}
@@ -62,6 +65,7 @@ export function AssociationArea() {
               today={state.today}
               onSave={saveFrom('schedule')}
               feedback={renderFeedback('schedule')}
+              onEdit={clearOutcome}
             />
             <button type="button" className="karate-btn karate-btn--secondary" onClick={resetDemo}>
               Ripristina i dati della demo

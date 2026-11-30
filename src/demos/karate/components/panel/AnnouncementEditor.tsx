@@ -15,12 +15,13 @@ interface AnnouncementEditorProps {
   today: IsoDate
   onSave: (content: DojoContent) => void
   feedback: ReactNode
+  onEdit: () => void
 }
 
 const DEFAULT_DURATION_DAYS = 7
 
 /** Notice form: current status, text and expiry date, publish and remove buttons. */
-export function AnnouncementEditor({ content, today, onSave, feedback }: AnnouncementEditorProps) {
+export function AnnouncementEditor({ content, today, onSave, feedback, onEdit }: AnnouncementEditorProps) {
   const fieldId = useId()
   const { announcement } = content
   const isVisible = isAnnouncementVisible(announcement, today)
@@ -65,7 +66,10 @@ export function AnnouncementEditor({ content, today, onSave, feedback }: Announc
           rows={3}
           maxLength={ANNOUNCEMENT_MAX_LENGTH}
           value={text}
-          onChange={(event) => setText(event.target.value)}
+          onChange={(event) => {
+            onEdit()
+            setText(event.target.value)
+          }}
         />
         <span className="karate-field__counter">
           {text.length}/{ANNOUNCEMENT_MAX_LENGTH}
@@ -81,7 +85,10 @@ export function AnnouncementEditor({ content, today, onSave, feedback }: Announc
           className="karate-input"
           min={today}
           value={expiresOn}
-          onChange={(event) => setExpiresOn(event.target.value)}
+          onChange={(event) => {
+            onEdit()
+            setExpiresOn(event.target.value)
+          }}
         />
       </div>
       {problems.length > 0 && (

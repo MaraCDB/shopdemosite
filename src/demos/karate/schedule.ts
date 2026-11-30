@@ -52,7 +52,17 @@ function courseProblems(course: Course, courseNumber: number): string[] {
   else if (course.lessons.length > LESSONS_PER_COURSE_MAX) {
     problems.push(`Corso ${courseNumber}: al massimo ${LESSONS_PER_COURSE_MAX} lezioni.`)
   }
-  course.lessons.forEach((lesson, index) => problems.push(...lessonProblems(lesson, courseNumber, index + 1)))
+  const seenSlots = new Set<string>()
+  course.lessons.forEach((lesson, index) => {
+    const lessonNumber = index + 1
+    problems.push(...lessonProblems(lesson, courseNumber, lessonNumber))
+    if (!TIME_PATTERN.test(lesson.start)) return
+    const slot = `${lesson.day} ${lesson.start}`
+    if (seenSlots.has(slot)) {
+      problems.push(`Corso ${courseNumber}, lezione ${lessonNumber}: c'è già una lezione lo stesso giorno alla stessa ora.`)
+    }
+    seenSlots.add(slot)
+  })
   return problems
 }
 
@@ -63,4 +73,18 @@ export function scheduleProblems(courses: Course[]): string[] {
   else if (courses.length > COURSES_MAX) problems.push(`Aggiungi al massimo ${COURSES_MAX} corsi.`)
   courses.forEach((course, index) => problems.push(...courseProblems(course, index + 1)))
   return problems
+}
+
+/** Creates the lesson added by the "Aggiungi lezione" button: Monday 18:00–19:00. */
+export function createDefaultLesson(): Lesson {
+  return { day: 'mon', start: '18:00', end: '19:00' }
+}
+
+/** Builds a course id not used by any existing course; `now` is a timestamp in milliseconds. */
+export function createCourseId(courses: Course[], now: number = Date.now()): string {
+  const base = `course-${now.toString(36)}-${courses.length}`
+  const takenIds = new Set(courses.map((course) => course.id))
+  let id = base
+  for (let suffix = 1; takenIds.has(id); suffix += 1) id = `${base}-${suffix}`
+  return id
 }

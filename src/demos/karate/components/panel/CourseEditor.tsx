@@ -2,17 +2,12 @@ import { useId } from 'react'
 import { Plus, X } from 'lucide-react'
 import { AGE_RANGE_MAX_LENGTH, COURSE_NAME_MAX_LENGTH, LESSONS_PER_COURSE_MAX, WEEKDAYS } from '../../content'
 import type { Course, Lesson, WeekdayId } from '../../content'
-import { courseLabel } from '../../schedule'
+import { courseLabel, createDefaultLesson } from '../../schedule'
 
 interface CourseEditorProps {
   course: Course
   onChange: (course: Course) => void
   onDelete: () => void
-}
-
-/** Creates the lesson added by the "Aggiungi lezione" button: Monday 18:00–19:00. */
-export function createDefaultLesson(): Lesson {
-  return { day: 'mon', start: '18:00', end: '19:00' }
 }
 
 /** Editable course: name, age range and lessons, with controls to add and remove lessons or the whole course. */
@@ -110,7 +105,7 @@ export function CourseEditor({ course, onChange, onDelete }: CourseEditorProps) 
           <button
             type="button"
             className="karate-icon-btn"
-            aria-label="Togli la lezione"
+            aria-label={`Togli la lezione ${lessonIndex + 1}`}
             onClick={() => removeLesson(lessonIndex)}
           >
             <X size={20} aria-hidden="true" />

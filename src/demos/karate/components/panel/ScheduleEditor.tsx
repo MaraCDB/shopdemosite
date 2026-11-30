@@ -3,32 +3,26 @@ import type { ReactNode } from 'react'
 import { Plus } from 'lucide-react'
 import { COURSES_MAX } from '../../content'
 import type { Course, DojoContent } from '../../content'
-import { scheduleProblems } from '../../schedule'
+import { createCourseId, createDefaultLesson, scheduleProblems } from '../../schedule'
 import { confirmSchedule } from '../../season'
 import type { IsoDate } from '../../../lido/booking/season'
-import { CourseEditor, createDefaultLesson } from './CourseEditor'
+import { CourseEditor } from './CourseEditor'
 
 interface ScheduleEditorProps {
   content: DojoContent
   today: IsoDate
   onSave: (content: DojoContent) => void
   feedback: ReactNode
-}
-
-function createCourseId(courses: Course[]): string {
-  const base = `course-${Date.now().toString(36)}-${courses.length}`
-  const takenIds = new Set(courses.map((course) => course.id))
-  let id = base
-  for (let suffix = 1; takenIds.has(id); suffix += 1) id = `${base}-${suffix}`
-  return id
+  onEdit: () => void
 }
 
 /** Schedule form: one editor per course, add and delete courses, validated save. */
-export function ScheduleEditor({ content, today, onSave, feedback }: ScheduleEditorProps) {
+export function ScheduleEditor({ content, today, onSave, feedback, onEdit }: ScheduleEditorProps) {
   const [courses, setCourses] = useState<Course[]>(content.schedule.courses)
   const [problems, setProblems] = useState<string[]>([])
 
   const addCourse = () => {
+    onEdit()
     setCourses((current) => [
       ...current,
       { id: createCourseId(current), name: '', ageRange: '', lessons: [createDefaultLesson()] },
@@ -50,10 +44,14 @@ export function ScheduleEditor({ content, today, onSave, feedback }: ScheduleEdi
         <CourseEditor
           key={course.id}
           course={course}
-          onChange={(changed) =>
+          onChange={(changed) => {
+            onEdit()
             setCourses((current) => current.map((item) => (item.id === course.id ? changed : item)))
-          }
-          onDelete={() => setCourses((current) => current.filter((item) => item.id !== course.id))}
+          }}
+          onDelete={() => {
+            onEdit()
+            setCourses((current) => current.filter((item) => item.id !== course.id))
+          }}
         />
       ))}
       <button
