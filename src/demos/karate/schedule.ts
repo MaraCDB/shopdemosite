@@ -75,9 +75,14 @@ export function scheduleProblems(courses: Course[]): string[] {
   return problems
 }
 
-/** Creates the lesson added by the "Aggiungi lezione" button: Monday 18:00–19:00. */
-export function createDefaultLesson(): Lesson {
-  return { day: 'mon', start: '18:00', end: '19:00' }
+/**
+ * Creates the lesson added by the "Aggiungi lezione" button: 18:00–19:00 on the first weekday
+ * without lessons in `existingLessons`, Monday when every day already has one.
+ */
+export function createDefaultLesson(existingLessons: Lesson[] = []): Lesson {
+  const usedDays = new Set(existingLessons.map((lesson) => lesson.day))
+  const freeDay = WEEKDAYS.find((weekday) => !usedDays.has(weekday.id))
+  return { day: freeDay?.id ?? 'mon', start: '18:00', end: '19:00' }
 }
 
 /** Builds a course id not used by any existing course; `now` is a timestamp in milliseconds. */

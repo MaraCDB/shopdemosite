@@ -117,7 +117,7 @@ export function CourseEditor({ course, onChange, onDelete }: CourseEditorProps) 
           type="button"
           className="karate-btn karate-btn--secondary"
           disabled={course.lessons.length >= LESSONS_PER_COURSE_MAX}
-          onClick={() => onChange({ ...course, lessons: [...course.lessons, createDefaultLesson()] })}
+          onClick={() => onChange({ ...course, lessons: [...course.lessons, createDefaultLesson(course.lessons)] })}
         >
           <Plus size={18} aria-hidden="true" />
           Aggiungi lezione

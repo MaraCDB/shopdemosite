@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { scheduleSchema } from './content'
+import { LESSONS_PER_COURSE_MAX, scheduleSchema } from './content'
 import type { Course, Lesson } from './content'
 import { SAMPLE_COURSES } from './sampleContent'
 import {
@@ -139,6 +139,26 @@ describe('scheduleProblems', () => {
 describe('createDefaultLesson', () => {
   it('passes the schedule validation inside a course', () => {
     const course: Course = { id: 'new', name: 'Nuovo', ageRange: '', lessons: [createDefaultLesson()] }
+    expect(scheduleProblems([course])).toEqual([])
+  })
+
+  it('starts on Monday 18:00–19:00 for a course without lessons', () => {
+    expect(createDefaultLesson()).toEqual({ day: 'mon', start: '18:00', end: '19:00' })
+  })
+
+  it('picks the first weekday without lessons', () => {
+    const lessons: Lesson[] = [
+      { day: 'mon', start: '17:00', end: '18:00' },
+      { day: 'tue', start: '18:00', end: '19:00' },
+      { day: 'thu', start: '18:00', end: '19:00' },
+    ]
+    expect(createDefaultLesson(lessons)).toEqual({ day: 'wed', start: '18:00', end: '19:00' })
+  })
+
+  it('adds lessons up to the limit without duplicate slots', () => {
+    const lessons: Lesson[] = []
+    for (let added = 0; added < LESSONS_PER_COURSE_MAX; added += 1) lessons.push(createDefaultLesson(lessons))
+    const course: Course = { id: 'new', name: 'Nuovo', ageRange: '', lessons }
     expect(scheduleProblems([course])).toEqual([])
   })
 })
