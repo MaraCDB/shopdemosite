@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { MessageCircle } from 'lucide-react'
+import { ArrowUpRight, MessageCircle } from 'lucide-react'
 import { DemoCard, DemoPlaceholderCard } from '@/components/portfolio/DemoCard'
+import { tools } from '@/components/portfolio/tools'
 import { useReveal } from '@/components/portfolio/useReveal'
 
 export const Route = createFileRoute('/')({
@@ -130,7 +131,26 @@ function PortfolioHome() {
           <div className="comic-container comic-band__inner">
             <h2 id="band-tools" className="comic-band__title">Giochi e utilità</h2>
             <ul className="comic-demos">
-              {Array.from({ length: upcomingToolsCount }, (_, index) => (
+              <li data-reveal>
+                <a href="/studiomagico/index.html" className="comic-demo">
+                  <div className="comic-demo__photo">
+                    <img src="/studiomagico/assets/ui/logo.png" alt="Studio Magico" loading="lazy" />
+                  </div>
+                  <div className="comic-demo__caption">
+                    <h3 className="comic-demo__title">
+                      Studio Magico
+                      <ArrowUpRight size={18} aria-hidden="true" />
+                    </h3>
+                    <p className="comic-demo__text">
+                      Biglietti, inviti e disegni da colorare per bambini da 3 a 7 anni. Lavori in corso.
+                    </p>
+                  </div>
+                </a>
+              </li>
+              {tools.map((tool) => (
+                <DemoCard key={tool.href} {...tool} />
+              ))}
+              {Array.from({ length: upcomingToolsCount - 1 - tools.length }, (_, index) => (
                 <DemoPlaceholderCard key={`tools-placeholder-${index}`} />
               ))}
             </ul>
