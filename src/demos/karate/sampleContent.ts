@@ -2,6 +2,7 @@ import type { IsoDate } from '../lido/booking/season'
 import type { Course, DojoContent, Post } from './content'
 import { addDays } from './dates'
 import type { PhotoName } from './photos'
+import { buildSampleCalendar } from './sampleCalendar'
 import { seasonOf } from './season'
 
 export const SAMPLE_COURSES: Course[] = [
@@ -66,13 +67,32 @@ export const SAMPLE_POSTS: readonly { id: string; photo: PhotoName; alt: string;
   },
 ]
 
-const SAMPLE_ANNOUNCEMENT_TEXT = 'Esami di cintura in palestra: portate il kimono pulito e arrivate dieci minuti prima.'
+const SAMPLE_ANNOUNCEMENTS: readonly { id: string; text: string; daysAgo: number; daysAhead: number }[] = [
+  {
+    id: 'sample-notice-belt-exams',
+    text: 'Esami di cintura in palestra: portate il kimono pulito e arrivate dieci minuti prima.',
+    daysAgo: 2,
+    daysAhead: 5,
+  },
+  {
+    id: 'sample-notice-trial-lesson',
+    text: 'Lezione di prova gratuita per chi vuole conoscere il karate: chiedete in segreteria.',
+    daysAgo: 6,
+    daysAhead: 10,
+  },
+]
 
-/** Builds the demo content for today: an active announcement and a schedule updated during the current season. */
+/** Builds the demo content for today: two active announcements, the season calendar and a schedule updated during the current season. */
 export function buildSampleContent(today: IsoDate): DojoContent {
   const seasonUpdate = `${seasonOf(today).start.slice(0, 4)}-09-03`
   return {
-    announcement: { text: SAMPLE_ANNOUNCEMENT_TEXT, publishedOn: addDays(today, -2), expiresOn: addDays(today, 5) },
+    announcements: SAMPLE_ANNOUNCEMENTS.map(({ id, text, daysAgo, daysAhead }) => ({
+      id,
+      text,
+      publishedOn: addDays(today, -daysAgo),
+      expiresOn: addDays(today, daysAhead),
+    })),
+    calendar: buildSampleCalendar(today),
     schedule: { updatedOn: seasonUpdate <= today ? seasonUpdate : today, courses: SAMPLE_COURSES },
   }
 }

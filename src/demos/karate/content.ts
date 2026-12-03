@@ -21,6 +21,7 @@ export const AGE_RANGE_MAX_LENGTH = 30
 export const LESSONS_PER_COURSE_MAX = 7
 export const COURSES_MAX = 12
 export const ANNOUNCEMENT_TEXT_MAX_LENGTH = 120
+export const ANNOUNCEMENTS_MAX = 5
 export const CALENDAR_ENTRIES_MAX = 40
 export const CALENDAR_TITLE_MAX_LENGTH = 40
 
@@ -48,6 +49,7 @@ export const scheduleSchema = z.object({
 })
 
 export const announcementSchema = z.object({
+  id: z.string().min(1),
   text: z.string().trim().min(1).max(ANNOUNCEMENT_TEXT_MAX_LENGTH),
   publishedOn: isoDateSchema,
   expiresOn: isoDateSchema,
@@ -65,14 +67,15 @@ export const calendarEntrySchema = z
   .refine((entry) => entry.end === null || entry.end > entry.start)
 
 export const dojoContentSchema = z.object({
-  announcement: announcementSchema.nullable(),
+  announcements: z.array(announcementSchema).max(ANNOUNCEMENTS_MAX),
+  calendar: z.array(calendarEntrySchema).max(CALENDAR_ENTRIES_MAX),
   schedule: scheduleSchema,
 })
 
 export type Lesson = { day: WeekdayId; start: string; end: string }
 export type Course = { id: string; name: string; ageRange: string; lessons: Lesson[] }
 export type Schedule = { updatedOn: IsoDate; courses: Course[] }
-export type Announcement = { text: string; publishedOn: IsoDate; expiresOn: IsoDate }
+export type Announcement = { id: string; text: string; publishedOn: IsoDate; expiresOn: IsoDate }
 export type CalendarEntryKind = 'closure' | 'event'
 export type CalendarEntry = {
   id: string
@@ -82,5 +85,5 @@ export type CalendarEntry = {
   end: IsoDate | null
   time: string | null
 }
-export type DojoContent = { announcement: Announcement | null; schedule: Schedule }
+export type DojoContent = { announcements: Announcement[]; calendar: CalendarEntry[]; schedule: Schedule }
 export type Post = { id: string; photo: PhotoName; alt: string; text: string; publishedOn: IsoDate }

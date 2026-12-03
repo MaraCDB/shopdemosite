@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { isAnnouncementVisible } from './announcement'
+import { visibleAnnouncements } from './announcement'
 import { dojoContentSchema, scheduleSchema } from './content'
 import { addDays } from './dates'
 import { KARATE_PHOTOS } from './photos'
+import { buildSampleCalendar } from './sampleCalendar'
 import { buildSampleContent, buildSamplePosts, SAMPLE_COURSES, SAMPLE_POSTS } from './sampleContent'
 import { isScheduleCurrent } from './season'
 import { scheduleProblems } from './schedule'
@@ -19,9 +20,16 @@ describe('SAMPLE_COURSES', () => {
 })
 
 describe('buildSampleContent', () => {
-  it('puts the announcement two days back and five days ahead', () => {
-    const sample = buildSampleContent('2026-11-29')
-    expect(sample.announcement).toMatchObject({ publishedOn: '2026-11-27', expiresOn: '2026-12-04' })
+  it('builds two announcements around today', () => {
+    const { announcements } = buildSampleContent('2026-11-29')
+    expect(announcements).toHaveLength(2)
+    expect(announcements[0]).toMatchObject({ publishedOn: '2026-11-27', expiresOn: '2026-12-04' })
+    expect(announcements[1]).toMatchObject({ publishedOn: '2026-11-23', expiresOn: '2026-12-09' })
+    expect(new Set(announcements.map((announcement) => announcement.id)).size).toBe(2)
+  })
+
+  it('includes the sample calendar', () => {
+    expect(buildSampleContent('2026-11-29').calendar).toEqual(buildSampleCalendar('2026-11-29'))
   })
 
   it('updates the schedule on 3 September of the season start year', () => {
@@ -36,13 +44,13 @@ describe('buildSampleContent', () => {
     expect(buildSampleContent('2027-09-03').schedule.updatedOn).toBe('2027-09-03')
   })
 
-  it('is valid, current and showing the announcement on each of 366 days', () => {
+  it('is valid, current and showing announcements on each of 366 days', () => {
     for (let offset = 0; offset < 366; offset += 1) {
       const today = addDays('2027-01-01', offset)
       const sample = buildSampleContent(today)
       expect(sample.schedule.updatedOn <= today, today).toBe(true)
       expect(isScheduleCurrent(sample.schedule, today), today).toBe(true)
-      expect(isAnnouncementVisible(sample.announcement, today), today).toBe(true)
+      expect(visibleAnnouncements(sample.announcements, today).length, today).toBeGreaterThanOrEqual(1)
       expect(dojoContentSchema.safeParse(sample).success, today).toBe(true)
     }
   })
@@ -75,8 +83,10 @@ describe('sample posts', () => {
     }
   })
 
-  it('keeps the announcement text free of days and months too', () => {
-    const text = buildSampleContent('2026-11-29').announcement?.text ?? ''
+  it('keeps the announcement texts free of days and months too', () => {
+    const text = buildSampleContent('2026-11-29')
+      .announcements.map((announcement) => announcement.text)
+      .join(' ')
     expect(text).not.toMatch(/luned|marted|mercoled|gioved|venerd|sabato|domenica|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|\d/i)
   })
 })

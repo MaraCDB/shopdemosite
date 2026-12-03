@@ -14,7 +14,7 @@ function envelope(mutate: (content: DojoContent) => void, version = STORAGE_VERS
 describe('storage constants', () => {
   it('uses the agreed key and version', () => {
     expect(STORAGE_KEY).toBe('dojo-kizuna-demo')
-    expect(STORAGE_VERSION).toBe(1)
+    expect(STORAGE_VERSION).toBe(2)
   })
 })
 
@@ -24,11 +24,12 @@ describe('serializeContent and parseStoredContent', () => {
   })
 
   it('writes the version next to the content', () => {
-    expect(JSON.parse(serializeContent(sample))).toEqual({ version: 1, content: sample })
+    expect(JSON.parse(serializeContent(sample))).toEqual({ version: 2, content: sample })
   })
 
-  it('keeps a missing announcement as null', () => {
-    expect(parseStoredContent(serializeContent({ ...sample, announcement: null }))?.announcement).toBeNull()
+  it('keeps empty announcements and calendar', () => {
+    const empty = { ...sample, announcements: [], calendar: [] }
+    expect(parseStoredContent(serializeContent(empty))).toEqual(empty)
   })
 })
 
@@ -43,20 +44,54 @@ describe('parseStoredContent rejects bad data', () => {
 
   it('returns null for other versions', () => {
     expect(parseStoredContent(JSON.stringify({ version: 0, content: sample }))).toBeNull()
-    expect(parseStoredContent(JSON.stringify({ version: 2, content: sample }))).toBeNull()
+    expect(parseStoredContent(JSON.stringify({ version: 1, content: sample }))).toBeNull()
+    expect(parseStoredContent(JSON.stringify({ version: 3, content: sample }))).toBeNull()
     expect(parseStoredContent(JSON.stringify({ content: sample }))).toBeNull()
   })
 
   it('returns null when the content is missing', () => {
-    expect(parseStoredContent(JSON.stringify({ version: 1 }))).toBeNull()
+    expect(parseStoredContent(JSON.stringify({ version: 2 }))).toBeNull()
+  })
+
+  it('returns null for a version 1 object with the old announcement field', () => {
+    const { announcements, calendar, ...rest } = sample
+    const legacy = { ...rest, announcement: announcements[0] }
+    expect(calendar.length).toBeGreaterThan(0)
+    expect(parseStoredContent(JSON.stringify({ version: 1, content: legacy }))).toBeNull()
+    expect(parseStoredContent(JSON.stringify({ version: 2, content: legacy }))).toBeNull()
   })
 
   it('returns null for an announcement of 500 characters', () => {
-    expect(parseStoredContent(envelope((content) => { content.announcement!.text = 'x'.repeat(500) }))).toBeNull()
+    expect(parseStoredContent(envelope((content) => { content.announcements[0].text = 'x'.repeat(500) }))).toBeNull()
+  })
+
+  it('returns null for six announcements', () => {
+    const sixAnnouncements = (content: DojoContent) => {
+      content.announcements = Array.from({ length: 6 }, (_, index) => ({ ...sample.announcements[0], id: `n${index}` }))
+    }
+    expect(parseStoredContent(envelope(sixAnnouncements))).toBeNull()
+  })
+
+  it('accepts five announcements', () => {
+    const fiveAnnouncements = (content: DojoContent) => {
+      content.announcements = Array.from({ length: 5 }, (_, index) => ({ ...sample.announcements[0], id: `n${index}` }))
+    }
+    expect(parseStoredContent(envelope(fiveAnnouncements))?.announcements).toHaveLength(5)
+  })
+
+  it('returns null for more than 40 calendar entries', () => {
+    const manyEntries = (content: DojoContent) => {
+      content.calendar = Array.from({ length: 41 }, (_, index) => ({ ...sample.calendar[0], id: `e${index}` }))
+    }
+    expect(parseStoredContent(envelope(manyEntries))).toBeNull()
+  })
+
+  it('returns null for an invalid calendar entry', () => {
+    expect(parseStoredContent(envelope((content) => { content.calendar[0].time = '25:00' }))).toBeNull()
   })
 
   it('returns null for a date that does not exist', () => {
-    expect(parseStoredContent(envelope((content) => { content.announcement!.expiresOn = '2027-02-30' }))).toBeNull()
+    expect(parseStoredContent(envelope((content) => { content.announcements[0].expiresOn = '2027-02-30' }))).toBeNull()
     expect(parseStoredContent(envelope((content) => { content.schedule.updatedOn = '2027-02-30' }))).toBeNull()
   })
 

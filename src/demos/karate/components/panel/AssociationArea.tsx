@@ -2,15 +2,15 @@ import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import type { DojoContent } from '../../content'
 import { useDojoContent } from '../../useDojoContent'
-import { AnnouncementEditor } from './AnnouncementEditor'
+import { AnnouncementsEditor } from './AnnouncementsEditor'
 import { ScheduleEditor } from './ScheduleEditor'
 
-type Section = 'announcement' | 'schedule'
+type Section = 'announcements' | 'schedule' | 'calendar'
 type Outcome = { section: Section; saved: boolean }
 
 const SAVE_ERROR = 'Non riesco a salvare su questo dispositivo: la memoria del browser non è disponibile.'
 
-/** Association area: demo band, notice editor, schedule editor and reset of the demo data. */
+/** Association area: demo band, notices editor, schedule editor and reset of the demo data. */
 export function AssociationArea() {
   const { state, save, reset } = useDojoContent()
   const [outcome, setOutcome] = useState<Outcome | undefined>(undefined)
@@ -51,12 +51,12 @@ export function AssociationArea() {
         <h1 className="karate-area__title">Area associazione</h1>
         {state ? (
           <>
-            <AnnouncementEditor
-              key={`announcement-${editorsVersion}`}
+            <AnnouncementsEditor
+              key={`announcements-${editorsVersion}`}
               content={state.content}
               today={state.today}
-              onSave={saveFrom('announcement')}
-              feedback={renderFeedback('announcement')}
+              onSave={saveFrom('announcements')}
+              feedback={renderFeedback('announcements')}
               onEdit={clearOutcome}
             />
             <ScheduleEditor

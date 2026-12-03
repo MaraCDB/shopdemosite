@@ -3,7 +3,7 @@ import { dojoContentSchema } from './content'
 import type { DojoContent } from './content'
 
 export const STORAGE_KEY = 'dojo-kizuna-demo'
-export const STORAGE_VERSION = 1
+export const STORAGE_VERSION = 2
 
 const storedContentSchema = z.object({
   version: z.literal(STORAGE_VERSION),

@@ -505,6 +505,16 @@
   animation: karate-fade-in 0.4s ease both;
 }
 
+[data-demo="karate"] .karate-announcement__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-demo="karate"] .karate-announcement__row + .karate-announcement__row {
+  border-top: 1px solid var(--line);
+}
+
 [data-demo="karate"] .karate-announcement__text {
   padding-block: 0.625rem;
   font-size: 1rem;
