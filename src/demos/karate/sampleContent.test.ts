@@ -44,9 +44,10 @@ describe('buildSampleContent', () => {
     expect(buildSampleContent('2027-09-03').schedule.updatedOn).toBe('2027-09-03')
   })
 
-  it('is valid, current and showing announcements on each of 366 days', () => {
-    for (let offset = 0; offset < 366; offset += 1) {
-      const today = addDays('2027-01-01', offset)
+  it('is valid, current and showing announcements on every day from 2026-01-01 to 2027-12-31', () => {
+    const firstDay = '2026-01-01'
+    const lastDay = '2027-12-31'
+    for (let today = firstDay; today <= lastDay; today = addDays(today, 1)) {
       const sample = buildSampleContent(today)
       expect(sample.schedule.updatedOn <= today, today).toBe(true)
       expect(isScheduleCurrent(sample.schedule, today), today).toBe(true)

@@ -32,8 +32,8 @@ interface AnnouncementDraftEditorProps {
   onDelete: () => void
 }
 
-function statusOf(stored: Announcement | undefined, today: IsoDate): string {
-  if (!stored) return 'Nuovo: non ancora pubblicato'
+function statusOf(stored: Announcement | undefined, today: IsoDate): string | null {
+  if (!stored) return null
   return isAnnouncementVisible(stored, today)
     ? `Online fino al ${formatDayMonthIt(stored.expiresOn, 'long')}`
     : 'Scaduto: sul sito non si vede'
@@ -49,11 +49,12 @@ function AnnouncementDraftEditor({
   onDelete,
 }: AnnouncementDraftEditorProps) {
   const fieldId = useId()
+  const status = statusOf(stored, today)
 
   return (
     <fieldset className="karate-course-editor">
       <legend className="karate-course-editor__legend">Avviso {number}</legend>
-      <p className="karate-panel__status">{statusOf(stored, today)}</p>
+      {status && <p className="karate-panel__status">{status}</p>}
       <div className="karate-field">
         <label className="karate-field__label" htmlFor={`${fieldId}-text`}>
           Testo dell&apos;avviso
@@ -91,9 +92,9 @@ function AnnouncementDraftEditor({
         </ul>
       )}
       <div className="karate-course-editor__actions">
-        <button type="button" className="karate-btn karate-btn--secondary" onClick={onDelete}>
+        <button type="button" className="karate-btn karate-btn--secondary" onClick={onDelete} aria-label={`Elimina avviso ${number}`}>
           <X size={18} aria-hidden="true" />
-          Togli avviso {number}
+          Elimina avviso
         </button>
       </div>
     </fieldset>

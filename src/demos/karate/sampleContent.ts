@@ -69,14 +69,14 @@ export const SAMPLE_POSTS: readonly { id: string; photo: PhotoName; alt: string;
 
 const SAMPLE_ANNOUNCEMENTS: readonly { id: string; text: string; daysAgo: number; daysAhead: number }[] = [
   {
-    id: 'sample-notice-belt-exams',
+    id: 'sample-notice-1',
     text: 'Esami di cintura in palestra: portate il kimono pulito e arrivate dieci minuti prima.',
     daysAgo: 2,
     daysAhead: 5,
   },
   {
-    id: 'sample-notice-trial-lesson',
-    text: 'Lezione di prova gratuita per chi vuole conoscere il karate: chiedete in segreteria.',
+    id: 'sample-notice-2',
+    text: 'Aperte le iscrizioni allo stage con il maestro ospite: scriveteci su WhatsApp.',
     daysAgo: 6,
     daysAhead: 10,
   },
