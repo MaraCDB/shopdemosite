@@ -1,5 +1,7 @@
 import { MessageCircle } from 'lucide-react'
 import { TRIAL_MESSAGE, whatsappLink } from '../whatsapp'
+import type { DojoState } from '../useDojoContent'
+import { CalendarBox } from './CalendarBox'
 import { KaratePhoto } from './KaratePhoto'
 import { Seal } from './Seal'
 
@@ -7,7 +9,7 @@ const PORTRAIT_SOURCE_SET =
   '/resources/karate/palestra-v-600.webp 600w, /resources/karate/palestra-v-1200.webp 756w'
 
 /** Home presentation: gym photo inside the page container with a dark veil carrying the seal, title, tagline and trial CTA. */
-export function Hero() {
+export function Hero({ state }: { state: DojoState | undefined }) {
   return (
     <section className="karate-container karate-hero" aria-labelledby="karate-hero-title">
       <div className="karate-hero__frame">
@@ -22,6 +24,7 @@ export function Hero() {
           />
         </picture>
         <div className="karate-hero__veil" aria-hidden="true" />
+        <CalendarBox state={state} />
         <div className="karate-hero__content">
           <Seal size="lg" />
           <h1 id="karate-hero-title" className="karate-hero__title">

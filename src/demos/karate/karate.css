@@ -1243,3 +1243,125 @@
     font-size: 1.875rem;
   }
 }
+
+[data-demo="karate"] .karate-hero__frame {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+
+[data-demo="karate"] .karate-cal-box {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 1rem auto;
+  padding: 0.75rem 1rem 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  background: rgba(244, 239, 230, 0.9);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  [data-demo="karate"] .karate-cal-box {
+    background: rgba(244, 239, 230, 0.97);
+  }
+}
+
+[data-demo="karate"] .karate-cal-box__title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+[data-demo="karate"] .karate-cal-box__list {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-height: 10rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-demo="karate"] .karate-cal-box__list > :nth-child(n + 4) {
+  display: none;
+}
+
+[data-demo="karate"] .karate-cal-box .karate-cal-row {
+  height: 3rem;
+  animation: karate-cal-box-fade 0.25s ease-out;
+}
+
+[data-demo="karate"] .karate-cal-box .karate-cal-row__body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-demo="karate"] .karate-cal-box .karate-cal-row__title,
+[data-demo="karate"] .karate-cal-box .karate-cal-row__when {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-demo="karate"] .karate-cal-box__empty {
+  color: var(--ink-soft);
+}
+
+[data-demo="karate"] .karate-cal-box__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@keyframes karate-cal-box-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  [data-demo="karate"] .karate-hero__frame {
+    aspect-ratio: auto;
+    max-height: none;
+    min-height: min(calc((100vw - 2rem) * 0.558), 39rem, max(22rem, calc(100svh - 11rem)));
+  }
+}
+
+@media (min-width: 1024px) {
+  [data-demo="karate"] .karate-hero__frame {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  [data-demo="karate"] .karate-hero__content {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  [data-demo="karate"] .karate-cal-box {
+    order: 1;
+    flex: none;
+    align-self: flex-start;
+    width: 21.5rem;
+    margin: 1.25rem 1.25rem 1.25rem 0;
+  }
+
+  [data-demo="karate"] .karate-cal-box__list {
+    min-height: 20.5rem;
+  }
+
+  [data-demo="karate"] .karate-cal-box__list > :nth-child(n + 4) {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-demo="karate"] .karate-cal-box .karate-cal-row {
+    animation: none;
+  }
+}

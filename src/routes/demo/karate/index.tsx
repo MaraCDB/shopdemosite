@@ -17,7 +17,7 @@ function KarateHomePage() {
   return (
     <>
       <AnnouncementBand state={state} />
-      <Hero />
+      <Hero state={state} />
       <ScheduleSection state={state} />
       <TeachersSection />
       <FacebookPosts state={state} />
