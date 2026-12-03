@@ -1133,3 +1133,113 @@
     grid-column: auto;
   }
 }
+
+[data-demo="karate"] .karate-calendar-page {
+  padding-block: 2rem 3rem;
+}
+
+[data-demo="karate"] .karate-calendar-page__title {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+}
+
+[data-demo="karate"] .karate-calendar-page__subtitle {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+[data-demo="karate"] .karate-calendar-page__placeholder {
+  min-height: 12rem;
+}
+
+[data-demo="karate"] .karate-calendar-page__month-title {
+  margin-top: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+
+[data-demo="karate"] .karate-calendar-page__list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-demo="karate"] .karate-cal-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+[data-demo="karate"] .karate-cal-row--past {
+  opacity: 0.55;
+}
+
+[data-demo="karate"] .karate-cal-row__badge {
+  display: grid;
+  flex: none;
+  min-width: 4.75rem;
+  overflow: hidden;
+  border-radius: 4px;
+  text-align: center;
+  color: var(--paper);
+}
+
+[data-demo="karate"] .karate-cal-row__badge--closure {
+  background: var(--seal);
+}
+
+[data-demo="karate"] .karate-cal-row__badge--event {
+  background: var(--ink);
+}
+
+[data-demo="karate"] .karate-cal-row__kind {
+  padding: 0.15rem 0.5rem;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+[data-demo="karate"] .karate-cal-row__date {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-demo="karate"] .karate-cal-row__body {
+  display: grid;
+  flex: 1;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+[data-demo="karate"] .karate-cal-row__title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+[data-demo="karate"] .karate-cal-row__when {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+[data-demo="karate"] .karate-cal-row__past {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 380px) {
+  [data-demo="karate"] .karate-calendar-page__title {
+    font-size: 1.875rem;
+  }
+}

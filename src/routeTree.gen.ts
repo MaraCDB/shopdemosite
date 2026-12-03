@@ -30,6 +30,7 @@ import { Route as DemoLidoSpiaggiaRouteImport } from './routes/demo/lido/spiaggi
 import { Route as DemoLidoPrenotaRouteImport } from './routes/demo/lido/prenota'
 import { Route as DemoLidoContattiRouteImport } from './routes/demo/lido/contatti'
 import { Route as DemoLidoBarRistoranteRouteImport } from './routes/demo/lido/bar-ristorante'
+import { Route as DemoKarateCalendarioRouteImport } from './routes/demo/karate/calendario'
 import { Route as DemoKarateAreaRouteImport } from './routes/demo/karate/area'
 import { Route as DemoClassicOffersRouteImport } from './routes/demo/classic/offers'
 import { Route as DemoClassicDownloadRouteImport } from './routes/demo/classic/download'
@@ -147,6 +148,11 @@ const DemoLidoBarRistoranteRoute = DemoLidoBarRistoranteRouteImport.update({
   path: '/bar-ristorante',
   getParentRoute: () => DemoLidoRoute,
 } as any)
+const DemoKarateCalendarioRoute = DemoKarateCalendarioRouteImport.update({
+  id: '/calendario',
+  path: '/calendario',
+  getParentRoute: () => DemoKarateRoute,
+} as any)
 const DemoKarateAreaRoute = DemoKarateAreaRouteImport.update({
   id: '/area',
   path: '/area',
@@ -220,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
   '/demo/karate/area': typeof DemoKarateAreaRoute
+  '/demo/karate/calendario': typeof DemoKarateCalendarioRoute
   '/demo/lido/bar-ristorante': typeof DemoLidoBarRistoranteRoute
   '/demo/lido/contatti': typeof DemoLidoContattiRoute
   '/demo/lido/prenota': typeof DemoLidoPrenotaRoute
@@ -248,6 +255,7 @@ export interface FileRoutesByTo {
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
   '/demo/karate/area': typeof DemoKarateAreaRoute
+  '/demo/karate/calendario': typeof DemoKarateCalendarioRoute
   '/demo/lido/bar-ristorante': typeof DemoLidoBarRistoranteRoute
   '/demo/lido/contatti': typeof DemoLidoContattiRoute
   '/demo/lido/prenota': typeof DemoLidoPrenotaRoute
@@ -283,6 +291,7 @@ export interface FileRoutesById {
   '/demo/classic/download': typeof DemoClassicDownloadRoute
   '/demo/classic/offers': typeof DemoClassicOffersRoute
   '/demo/karate/area': typeof DemoKarateAreaRoute
+  '/demo/karate/calendario': typeof DemoKarateCalendarioRoute
   '/demo/lido/bar-ristorante': typeof DemoLidoBarRistoranteRoute
   '/demo/lido/contatti': typeof DemoLidoContattiRoute
   '/demo/lido/prenota': typeof DemoLidoPrenotaRoute
@@ -319,6 +328,7 @@ export interface FileRouteTypes {
     | '/demo/classic/download'
     | '/demo/classic/offers'
     | '/demo/karate/area'
+    | '/demo/karate/calendario'
     | '/demo/lido/bar-ristorante'
     | '/demo/lido/contatti'
     | '/demo/lido/prenota'
@@ -347,6 +357,7 @@ export interface FileRouteTypes {
     | '/demo/classic/download'
     | '/demo/classic/offers'
     | '/demo/karate/area'
+    | '/demo/karate/calendario'
     | '/demo/lido/bar-ristorante'
     | '/demo/lido/contatti'
     | '/demo/lido/prenota'
@@ -381,6 +392,7 @@ export interface FileRouteTypes {
     | '/demo/classic/download'
     | '/demo/classic/offers'
     | '/demo/karate/area'
+    | '/demo/karate/calendario'
     | '/demo/lido/bar-ristorante'
     | '/demo/lido/contatti'
     | '/demo/lido/prenota'
@@ -561,6 +573,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoLidoBarRistoranteRouteImport
       parentRoute: typeof DemoLidoRoute
     }
+    '/demo/karate/calendario': {
+      id: '/demo/karate/calendario'
+      path: '/calendario'
+      fullPath: '/demo/karate/calendario'
+      preLoaderRoute: typeof DemoKarateCalendarioRouteImport
+      parentRoute: typeof DemoKarateRoute
+    }
     '/demo/karate/area': {
       id: '/demo/karate/area'
       path: '/area'
@@ -684,11 +703,13 @@ const DemoEssentialRouteWithChildren = DemoEssentialRoute._addFileChildren(
 
 interface DemoKarateRouteChildren {
   DemoKarateAreaRoute: typeof DemoKarateAreaRoute
+  DemoKarateCalendarioRoute: typeof DemoKarateCalendarioRoute
   DemoKarateIndexRoute: typeof DemoKarateIndexRoute
 }
 
 const DemoKarateRouteChildren: DemoKarateRouteChildren = {
   DemoKarateAreaRoute: DemoKarateAreaRoute,
+  DemoKarateCalendarioRoute: DemoKarateCalendarioRoute,
   DemoKarateIndexRoute: DemoKarateIndexRoute,
 }
 

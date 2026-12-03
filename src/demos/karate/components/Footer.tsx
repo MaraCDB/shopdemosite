@@ -15,6 +15,9 @@ export function Footer() {
           <span>{dojoContact.address}</span>
           <a href={dojoContact.phoneHref}>{dojoContact.phone}</a>
           <a href={`mailto:${dojoContact.email}`}>{dojoContact.email}</a>
+          <Link to="/demo/karate/calendario" className="karate-footer__area">
+            Calendario
+          </Link>
           <Link to="/demo/karate/area" className="karate-footer__area">
             Area associazione
           </Link>
