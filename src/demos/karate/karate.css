@@ -1348,7 +1348,7 @@
     flex: none;
     align-self: flex-start;
     width: 21.5rem;
-    margin: 1.25rem 1.25rem 1.25rem 0;
+    margin: 1.25rem 1.25rem 1.25rem auto;
   }
 
   [data-demo="karate"] .karate-cal-box__list {
