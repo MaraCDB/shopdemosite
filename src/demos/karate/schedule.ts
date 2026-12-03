@@ -7,6 +7,7 @@ import {
   WEEKDAYS,
 } from './content'
 import type { Course, Lesson, WeekdayId } from './content'
+import { createListItemId } from './ids'
 
 const WEEKDAY_INDEX = new Map<WeekdayId, number>(WEEKDAYS.map((weekday, index) => [weekday.id, index]))
 const WEEKDAY_SHORT_NAME = new Map<WeekdayId, string>(WEEKDAYS.map((weekday) => [weekday.id, weekday.short]))
@@ -87,9 +88,9 @@ export function createDefaultLesson(existingLessons: Lesson[] = []): Lesson {
 
 /** Builds a course id not used by any existing course; `now` is a timestamp in milliseconds. */
 export function createCourseId(courses: Course[], now: number = Date.now()): string {
-  const base = `course-${now.toString(36)}-${courses.length}`
-  const takenIds = new Set(courses.map((course) => course.id))
-  let id = base
-  for (let suffix = 1; takenIds.has(id); suffix += 1) id = `${base}-${suffix}`
-  return id
+  return createListItemId(
+    'course',
+    courses.map((course) => course.id),
+    now,
+  )
 }
