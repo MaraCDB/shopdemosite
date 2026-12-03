@@ -3,7 +3,7 @@ import type { IsoDate } from '../lido/booking/season'
 import { ANNOUNCEMENT_TEXT_MAX_LENGTH } from './content'
 import type { Announcement } from './content'
 import { addDays } from './dates'
-import { createListItemId } from './ids'
+import { createListItemId, problemsByDraftId } from './ids'
 
 export const ANNOUNCEMENT_MAX_LENGTH = ANNOUNCEMENT_TEXT_MAX_LENGTH
 
@@ -76,11 +76,7 @@ export function publishAnnouncements(
     const previous = storedById.get(draft.id)
     return !(draft.expiresOn < today && previous?.expiresOn === draft.expiresOn)
   })
-  const problems: Record<string, string[]> = {}
-  for (const draft of keptDrafts) {
-    const draftProblems = announcementProblems(draft, today)
-    if (draftProblems.length > 0) problems[draft.id] = draftProblems
-  }
+  const problems = problemsByDraftId(keptDrafts, (draft) => announcementProblems(draft, today))
   if (Object.keys(problems).length > 0) return { ok: false, problems }
   return {
     ok: true,

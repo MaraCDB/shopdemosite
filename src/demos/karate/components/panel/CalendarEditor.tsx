@@ -5,6 +5,7 @@ import { createEntryDraft, draftFromEntry, entryDraftProblems, entryFromDraft, s
 import type { CalendarEntryDraft } from '../../calendar'
 import { CALENDAR_ENTRIES_MAX } from '../../content'
 import type { DojoContent } from '../../content'
+import { problemsByDraftId } from '../../ids'
 import type { IsoDate } from '../../../lido/booking/season'
 import { CalendarEntryEditor } from './CalendarEntryEditor'
 
@@ -27,11 +28,7 @@ export function CalendarEditor({ content, today, onSave, feedback, onEdit }: Cal
   }
 
   const save = () => {
-    const problems: Record<string, string[]> = {}
-    for (const draft of drafts) {
-      const draftProblems = entryDraftProblems(draft)
-      if (draftProblems.length > 0) problems[draft.id] = draftProblems
-    }
+    const problems = problemsByDraftId(drafts, entryDraftProblems)
     setProblemsById(problems)
     if (Object.keys(problems).length > 0) return
     const calendar = sortEntries(drafts.map(entryFromDraft))
