@@ -137,7 +137,7 @@ export function AnnouncementsEditor({ content, today, onSave, feedback, onEdit }
           stored={storedById.get(draft.id)}
           number={index + 1}
           today={today}
-          problems={problemsById[draft.id] ?? []}
+          problems={Object.hasOwn(problemsById, draft.id) ? problemsById[draft.id] : []}
           onChange={(changed) => {
             onEdit()
             setDrafts((current) => current.map((item) => (item.id === draft.id ? changed : item)))

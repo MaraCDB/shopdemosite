@@ -56,7 +56,7 @@ export function CalendarEditor({ content, today, onSave, feedback, onEdit }: Cal
           key={draft.id}
           draft={draft}
           number={index + 1}
-          problems={problemsById[draft.id] ?? []}
+          problems={Object.hasOwn(problemsById, draft.id) ? problemsById[draft.id] : []}
           onChange={(changed) => {
             onEdit()
             clearProblems(draft.id)

@@ -49,6 +49,7 @@ export function CalendarEntryEditor({ draft, number, problems, onChange, onDelet
           id={`${fieldId}-title`}
           type="text"
           className="karate-input"
+          maxLength={CALENDAR_TITLE_MAX_LENGTH}
           value={draft.title}
           onChange={(event) => onChange({ ...draft, title: event.target.value })}
         />
@@ -85,7 +86,7 @@ export function CalendarEntryEditor({ draft, number, problems, onChange, onDelet
               type="button"
               className="karate-btn karate-btn--secondary"
               onClick={() => onChange({ ...draft, end: '' })}
-              aria-label={`Togli la data di fine della voce ${number}`}
+              aria-label={`Togli data di fine della voce ${number}`}
             >
               Togli data di fine
             </button>

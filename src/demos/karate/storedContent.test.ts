@@ -124,3 +124,29 @@ describe('parseStoredContent discards extra fields', () => {
     expect(parseStoredContent(JSON.stringify(withExtra))).toEqual(sample)
   })
 })
+
+describe('parseStoredContent list item ids', () => {
+  it.each(['__proto__', 'x'.repeat(65), 'Upper', 'a_b', ''])(
+    'rejects the announcement and calendar id %j',
+    (badId) => {
+      expect(parseStoredContent(envelope((content) => { content.announcements[0].id = badId }))).toBeNull()
+      expect(parseStoredContent(envelope((content) => { content.calendar[0].id = badId }))).toBeNull()
+    },
+  )
+
+  it('accepts ids of 64 characters made of lowercase letters, digits and dashes', () => {
+    const validId = `a-1${'b'.repeat(61)}`
+    const content = parseStoredContent(
+      envelope((draft) => {
+        draft.announcements[0].id = validId
+        draft.calendar[0].id = validId
+      }),
+    )
+    expect(content?.announcements[0].id).toBe(validId)
+    expect(content?.calendar[0].id).toBe(validId)
+  })
+
+  it('accepts every sample id', () => {
+    expect(parseStoredContent(serializeContent(sample))).toEqual(sample)
+  })
+})

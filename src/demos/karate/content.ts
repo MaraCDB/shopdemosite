@@ -25,6 +25,7 @@ export const ANNOUNCEMENTS_MAX = 5
 export const CALENDAR_ENTRIES_MAX = 40
 export const CALENDAR_TITLE_MAX_LENGTH = 40
 
+const listItemIdSchema = z.string().regex(/^[a-z0-9-]{1,64}$/)
 const isoDateSchema = z.string().refine(isValidIsoDate)
 const timeSchema = z.string().regex(TIME_PATTERN)
 
@@ -49,7 +50,7 @@ export const scheduleSchema = z.object({
 })
 
 export const announcementSchema = z.object({
-  id: z.string().min(1),
+  id: listItemIdSchema,
   text: z.string().trim().min(1).max(ANNOUNCEMENT_TEXT_MAX_LENGTH),
   publishedOn: isoDateSchema,
   expiresOn: isoDateSchema,
@@ -57,7 +58,7 @@ export const announcementSchema = z.object({
 
 export const calendarEntrySchema = z
   .object({
-    id: z.string().min(1),
+    id: listItemIdSchema,
     kind: z.enum(['closure', 'event']),
     title: z.string().trim().min(1).max(CALENDAR_TITLE_MAX_LENGTH),
     start: isoDateSchema,
