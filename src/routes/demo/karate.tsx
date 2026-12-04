@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router'
 import { DemoBar } from '@/components/portfolio/DemoBar'
+import { BackToTop } from '@/demos/karate/components/BackToTop'
 import { Header } from '@/demos/karate/components/Header'
 import { Footer } from '@/demos/karate/components/Footer'
 
@@ -25,6 +26,7 @@ function KarateLayout() {
         <Outlet />
       </main>
       <Footer />
+      <BackToTop />
     </div>
   )
 }

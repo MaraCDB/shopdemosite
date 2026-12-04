@@ -253,16 +253,104 @@
   color: var(--seal);
 }
 
+[data-demo="karate"] .karate-header__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+[data-demo="karate"] .karate-header__call,
+[data-demo="karate"] .karate-header__menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+[data-demo="karate"] .karate-header__call:hover,
+[data-demo="karate"] .karate-header__menu-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+[data-demo="karate"] .karate-header__call-label,
+[data-demo="karate"] .karate-header__cta-label {
+  display: none;
+}
+
 [data-demo="karate"] .karate-header__cta {
   flex: none;
+  justify-content: center;
+  min-width: 2.75rem;
   min-height: 2.75rem;
-  margin-left: auto;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem;
   font-size: 0.9375rem;
 }
 
-[data-demo="karate"] .karate-header__nav + .karate-header__cta {
-  margin-left: 0.5rem;
+[data-demo="karate"] .karate-header__menu {
+  display: grid;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+[data-demo="karate"] .karate-header__menu[hidden] {
+  display: none;
+}
+
+[data-demo="karate"] .karate-header__menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+[data-demo="karate"] .karate-header__menu-link:hover {
+  color: var(--seal);
+}
+
+[data-demo="karate"] .karate-back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  animation: karate-fade-in 0.25s ease;
+  transition: background 0.2s ease;
+}
+
+[data-demo="karate"] .karate-back-to-top:hover {
+  background: var(--seal);
 }
 
 [data-demo="karate"] .karate-hero {
@@ -396,6 +484,21 @@
     display: flex;
   }
 
+  [data-demo="karate"] .karate-header__menu-button,
+  [data-demo="karate"] .karate-header__menu {
+    display: none;
+  }
+
+  [data-demo="karate"] .karate-header__actions {
+    gap: 0.5rem;
+    margin-left: 0.5rem;
+  }
+
+  [data-demo="karate"] .karate-back-to-top {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+
   [data-demo="karate"] .karate-hero {
     padding-top: 1.5rem;
     padding-bottom: 2.5rem;
@@ -451,6 +554,36 @@
   }
 }
 
+@media (min-width: 640px) {
+  [data-demo="karate"] .karate-header__cta {
+    padding-inline: 1rem;
+  }
+
+  [data-demo="karate"] .karate-header__cta-label {
+    display: inline;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 799px) {
+  [data-demo="karate"] .karate-header__cta {
+    padding-inline: 0.5rem;
+  }
+
+  [data-demo="karate"] .karate-header__cta-label {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  [data-demo="karate"] .karate-header__call {
+    padding-inline: 0.875rem;
+  }
+
+  [data-demo="karate"] .karate-header__call-label {
+    display: inline;
+  }
+}
+
 @media (max-width: 380px) {
   [data-demo="karate"] .karate-header__inner {
     gap: 0.5rem;
@@ -462,11 +595,11 @@
   }
 
   [data-demo="karate"] .karate-header__name {
-    font-size: 1.3125rem;
+    font-size: 1.25rem;
   }
 
-  [data-demo="karate"] .karate-header__cta {
-    padding-inline: 0.75rem;
+  [data-demo="karate"] .karate-header__actions {
+    gap: 0.125rem;
   }
 
   [data-demo="karate"] .karate-hero__title {
@@ -486,6 +619,10 @@
 @media (prefers-reduced-motion: reduce) {
   [data-demo="karate"] * {
     transition: none !important;
+  }
+
+  [data-demo="karate"] .karate-back-to-top {
+    animation: none;
   }
 }
 
@@ -1184,7 +1321,7 @@
 [data-demo="karate"] .karate-cal-row__badge {
   display: grid;
   flex: none;
-  min-width: 4.75rem;
+  width: 6rem;
   overflow: hidden;
   border-radius: 4px;
   text-align: center;
