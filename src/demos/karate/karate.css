@@ -1388,6 +1388,7 @@
 }
 
 [data-demo="karate"] .karate-cal-box {
+  order: -1;
   display: grid;
   gap: 0.5rem;
   margin: 1rem 1rem auto;

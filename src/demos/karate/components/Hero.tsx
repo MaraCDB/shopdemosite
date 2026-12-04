@@ -24,7 +24,6 @@ export function Hero({ state }: { state: DojoState | undefined }) {
           />
         </picture>
         <div className="karate-hero__veil" aria-hidden="true" />
-        <CalendarBox state={state} />
         <div className="karate-hero__content">
           <Seal size="lg" />
           <h1 id="karate-hero-title" className="karate-hero__title">
@@ -41,6 +40,7 @@ export function Hero({ state }: { state: DojoState | undefined }) {
             Prova gratis su WhatsApp
           </a>
         </div>
+        <CalendarBox state={state} />
       </div>
     </section>
   )

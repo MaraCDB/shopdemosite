@@ -38,7 +38,7 @@ export const lessonSchema = z
   .refine((lesson) => lesson.end > lesson.start)
 
 export const courseSchema = z.object({
-  id: z.string().min(1),
+  id: listItemIdSchema,
   name: z.string().trim().min(1).max(COURSE_NAME_MAX_LENGTH),
   ageRange: z.string().trim().max(AGE_RANGE_MAX_LENGTH),
   lessons: z.array(lessonSchema).min(1).max(LESSONS_PER_COURSE_MAX),

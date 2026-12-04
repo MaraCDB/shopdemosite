@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Menu, MessageCircle, Phone, X } from 'lucide-react'
 import { dojoContact } from '../contact'
+import { isOutsidePress } from '../menu'
 import { TRIAL_MESSAGE, whatsappLink } from '../whatsapp'
 import { Seal } from './Seal'
 
@@ -17,20 +18,28 @@ const MOBILE_MENU_ID = 'karate-mobile-menu'
 /** Sticky Dojo Kizuna header: seal and name, section links (menu button below 768px), call link and the free trial WhatsApp button. */
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     if (!menuOpen) return
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setMenuOpen(false)
     }
+    const closeOnOutsidePress = (event: PointerEvent) => {
+      if (isOutsidePress(headerRef.current, event.target)) setMenuOpen(false)
+    }
     window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
+    document.addEventListener('pointerdown', closeOnOutsidePress)
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape)
+      document.removeEventListener('pointerdown', closeOnOutsidePress)
+    }
   }, [menuOpen])
 
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <header className="karate-header">
+    <header ref={headerRef} className="karate-header">
       <div className="karate-header__inner">
         <Link to="/demo/karate" className="karate-header__brand" aria-label="Dojo Kizuna, home" onClick={closeMenu}>
           <Seal size="sm" />

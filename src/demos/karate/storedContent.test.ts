@@ -127,10 +127,11 @@ describe('parseStoredContent discards extra fields', () => {
 
 describe('parseStoredContent list item ids', () => {
   it.each(['__proto__', 'x'.repeat(65), 'Upper', 'a_b', ''])(
-    'rejects the announcement and calendar id %j',
+    'rejects the announcement, calendar and course id %j',
     (badId) => {
       expect(parseStoredContent(envelope((content) => { content.announcements[0].id = badId }))).toBeNull()
       expect(parseStoredContent(envelope((content) => { content.calendar[0].id = badId }))).toBeNull()
+      expect(parseStoredContent(envelope((content) => { content.schedule.courses[0].id = badId }))).toBeNull()
     },
   )
 
@@ -140,10 +141,12 @@ describe('parseStoredContent list item ids', () => {
       envelope((draft) => {
         draft.announcements[0].id = validId
         draft.calendar[0].id = validId
+        draft.schedule.courses[0].id = validId
       }),
     )
     expect(content?.announcements[0].id).toBe(validId)
     expect(content?.calendar[0].id).toBe(validId)
+    expect(content?.schedule.courses[0].id).toBe(validId)
   })
 
   it('accepts every sample id', () => {
