@@ -134,7 +134,7 @@ function PortfolioHome() {
               <li data-reveal>
                 <a href="/studiomagico/index.html" className="comic-demo">
                   <div className="comic-demo__photo">
-                    <img src="/studiomagico/assets/ui/logo.png" alt="Studio Magico" loading="lazy" />
+                    <img src="/resources/studiomagico.webp" alt="Studio Magico" loading="lazy" />
                   </div>
                   <div className="comic-demo__caption">
                     <h3 className="comic-demo__title">

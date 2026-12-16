@@ -11,7 +11,7 @@ export const tools: Tool[] = [
   {
     href: import.meta.env.VITE_KOKIWORD_LEARN_URL || kokiwordLearnDefaultUrl,
     title: 'KoKiWord Learn',
-    description: 'Un gioco per imparare le parole giocando: apri la valigia e scopri il parco.',
+    description: 'Impara le lingue divertendoti! Per bambini da 2 a 6 anni.',
     image: '/resources/kokiword-learn.webp',
   },
 ]
