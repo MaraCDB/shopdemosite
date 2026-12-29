@@ -119,7 +119,7 @@ function PrivacyPage() {
 
         <div className="comic-privacy__end">
           <p>Aggiornata il 29 dicembre 2026.</p>
-          <a href="/">Torna ai siti demo</a>
+          <a href="/" className="comic-pill comic-pill--sun">Torna ai siti demo</a>
         </div>
       </main>
     </div>

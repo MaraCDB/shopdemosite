@@ -36,7 +36,7 @@ describe('privacy page', () => {
   })
 
   it('links back to the demo home without marking it as the current page', () => {
-    expect(html).toContain('<a href="/">Torna ai siti demo</a>')
+    expect(html).toContain('<a href="/" class="comic-pill comic-pill--sun">Torna ai siti demo</a>')
     expect(html).not.toContain('aria-current')
   })
 

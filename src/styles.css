@@ -481,15 +481,20 @@ a.comic-demo:hover .comic-demo__photo {
 }
 
 .comic-privacy__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.75rem;
   margin-top: 2.5rem;
-  padding-top: 1rem;
+  padding: 1.5rem 0;
   border-top: var(--border-thin);
 }
 
 .comic-home .comic-privacy__end a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+  min-height: 48px;
+  scroll-margin-block: 1rem;
+  color: var(--ink);
 }
 
 .comic-dock {
