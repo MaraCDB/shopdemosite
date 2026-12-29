@@ -96,7 +96,7 @@ function PrivacyPage() {
           <p>
             Se mi scrivi per email o su WhatsApp, uso i tuoi dati solo per risponderti (legittimo
             interesse, art. 6, par. 1, lett. f del GDPR) e per preparare quello che mi chiedi (lett.
-            b). Li tengo finché la conversazione è aperta, poi li cancello. Se diventi cliente,
+            b). Li tengo solo finché servono a seguire la tua richiesta. Se diventi cliente,
             conservo quelli che la legge mi obbliga a tenere. L'email passa da Gmail (Google), i
             messaggi da WhatsApp (Meta): queste società possono trattarli anche fuori dall'Unione
             Europea, con le garanzie descritte nelle informative di{' '}
