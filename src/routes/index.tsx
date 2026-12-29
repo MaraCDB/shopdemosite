@@ -2,6 +2,8 @@ import { useRef } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { MessageCircle } from 'lucide-react'
 import { DemoCard, DemoPlaceholderCard } from '@/components/portfolio/DemoCard'
+import { PortfolioHeader } from '@/components/portfolio/PortfolioHeader'
+import { contactMailto, personalSiteUrl } from '@/components/portfolio/contact'
 import { tools } from '@/components/portfolio/tools'
 import { useReveal } from '@/components/portfolio/useReveal'
 
@@ -9,8 +11,6 @@ export const Route = createFileRoute('/')({
   component: PortfolioHome,
 })
 
-const personalSiteUrl = 'https://maramelchiori.it/'
-const contactMailto = 'mailto:mara.melchiori@gmail.com'
 const whatsappUrl = 'https://wa.me/393494960228'
 
 const demos = [
@@ -68,27 +68,7 @@ function PortfolioHome() {
 
   return (
     <div ref={pageRef} className="comic-home">
-      <header className="comic-header">
-        <div className="comic-container comic-header__inner">
-          <a href={personalSiteUrl} className="comic-header__brand">
-            <span className="comic-header__name">Mara Melchiori</span>
-            <span className="comic-header__tagline">Supporto digitale per piccole attività</span>
-          </a>
-          <nav aria-label="Menu principale">
-            <ul className="comic-header__menu">
-              <li>
-                <a href={personalSiteUrl} className="comic-header__link">Home</a>
-              </li>
-              <li>
-                <a href="/" aria-current="page" className="comic-header__link">Siti demo</a>
-              </li>
-              <li>
-                <a href={contactMailto} className="comic-header__link">Contatti</a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </header>
+      <PortfolioHeader isDemoHome />
 
       <section className="comic-hero">
         <div className="comic-container comic-hero__inner">
@@ -141,6 +121,12 @@ function PortfolioHome() {
           </div>
         </section>
       </main>
+
+      <footer className="comic-footer">
+        <div className="comic-container">
+          <a href="/privacy" className="comic-footer__link">Privacy</a>
+        </div>
+      </footer>
 
       <nav aria-label="Contatti" className="comic-dock">
         <div className="comic-container comic-dock__inner">

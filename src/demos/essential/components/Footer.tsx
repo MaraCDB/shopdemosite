@@ -1,3 +1,5 @@
+import { DemoPrivacyNote } from '@/components/portfolio/DemoPrivacyNote'
+
 /** Footer of the Essential demo. */
 export function Footer() {
   return (
@@ -10,6 +12,7 @@ export function Footer() {
         <p className="footer__copy">&copy; Studio Aurora &mdash; sito dimostrativo con dati fittizi. Le foto sono
           generate con l&apos;intelligenza artificiale.
         </p>
+        <DemoPrivacyNote />
       </div>
     </footer>
   )

@@ -232,6 +232,19 @@
   color: var(--ink-text-faint);
 }
 
+[data-demo="classic"] .site-footer .demo-privacy {
+  justify-content: center;
+  color: var(--ink-text);
+}
+
+[data-demo="classic"] .site-footer .demo-privacy a {
+  color: var(--brass-soft);
+}
+
+[data-demo="classic"] .site-footer .demo-privacy a:hover {
+  color: #fff;
+}
+
 @media (max-width: 900px) {
   [data-demo="classic"] .site-nav,
   [data-demo="classic"] .site-social {

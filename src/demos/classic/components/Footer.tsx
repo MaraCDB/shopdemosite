@@ -1,4 +1,5 @@
 import { MapPin, Phone, Mail, Facebook, Instagram, Twitter } from 'lucide-react'
+import { DemoPrivacyNote } from '@/components/portfolio/DemoPrivacyNote'
 
 export function Footer() {
   return (
@@ -54,6 +55,7 @@ export function Footer() {
       <div className="site-footer__legal">
         © {new Date().getFullYear()} Small Business. Tutti i diritti riservati. Demo con dati fittizi. Le foto sono
         generate con l'intelligenza artificiale.
+        <DemoPrivacyNote />
       </div>
     </footer>
   )

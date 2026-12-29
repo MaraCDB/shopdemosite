@@ -36,6 +36,27 @@ code {
   font-family: Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
+.demo-privacy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.demo-privacy a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.demo-privacy a:hover {
+  text-decoration-thickness: 2px;
+}
+
 .reveal-ready [data-reveal] {
   opacity: 0;
   transform: translateY(20px);
@@ -385,6 +406,90 @@ a.comic-demo:hover .comic-demo__photo {
   font-size: 0.9rem;
   line-height: 1.4;
   color: var(--ink-soft);
+}
+
+.comic-footer {
+  padding: 0.5rem 0;
+}
+
+.comic-home .comic-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.comic-home .comic-footer__link:hover {
+  text-decoration-thickness: 3px;
+}
+
+.comic-privacy {
+  max-width: 39rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 0;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.comic-privacy h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-weight: 700;
+}
+
+.comic-privacy h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.comic-privacy section {
+  margin-top: 2.25rem;
+}
+
+.comic-privacy section p + p {
+  margin-top: 0.85rem;
+}
+
+.comic-home .comic-privacy a {
+  color: var(--sea);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.comic-home .comic-privacy a:hover {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
+.comic-privacy__summary {
+  padding: 1rem 1.25rem 1.15rem;
+  background: var(--sun);
+  border: var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-pop);
+}
+
+.comic-privacy__label {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.comic-privacy__end {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: var(--border-thin);
+}
+
+.comic-home .comic-privacy__end a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .comic-dock {

@@ -366,6 +366,17 @@
   opacity: 0.85;
 }
 
+[data-demo="nature"] .nature-footer .demo-privacy {
+  justify-content: center;
+  padding: 0 24px 16px;
+  text-align: center;
+  font-family: var(--font-label);
+}
+
+[data-demo="nature"] .nature-footer .demo-privacy a {
+  color: var(--honey-light);
+}
+
 @media (min-width: 640px) {
   [data-demo="nature"] .nature-footer-inner {
     grid-template-columns: repeat(3, 1fr);

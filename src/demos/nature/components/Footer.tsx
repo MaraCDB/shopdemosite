@@ -1,4 +1,5 @@
 import { MapPin, Clock } from 'lucide-react'
+import { DemoPrivacyNote } from '@/components/portfolio/DemoPrivacyNote'
 
 /** Nature footer with logo, address, opening hours and the demo disclaimer. */
 export function Footer() {
@@ -31,6 +32,7 @@ export function Footer() {
         © {new Date().getFullYear()} Bottega Nature — demo con dati fittizi. Le
         foto sono generate con l'intelligenza artificiale.
       </p>
+      <DemoPrivacyNote />
     </footer>
   )
 }

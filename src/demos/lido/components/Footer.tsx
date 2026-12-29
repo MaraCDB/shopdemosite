@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { DemoPrivacyNote } from '@/components/portfolio/DemoPrivacyNote'
 import { lidoContact } from '../contact'
 import { lidoHours, seasonLabel } from '../hours'
 
@@ -54,6 +55,7 @@ export function Footer() {
       <p className="lido-footer__disclaimer">
         Demo con dati fittizi. Le foto e il video sono generati con l&apos;intelligenza artificiale.
       </p>
+      <DemoPrivacyNote />
     </footer>
   )
 }

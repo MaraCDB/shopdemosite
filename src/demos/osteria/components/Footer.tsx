@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { DemoPrivacyNote } from '@/components/portfolio/DemoPrivacyNote'
 import { scrollToSection } from '@/demos/osteria/scrollToSection'
 
 /** Footer of the Osteria demo with address, opening hours, social links and legal notes. */
@@ -42,10 +43,9 @@ export function Footer() {
         <div className="legal">
           <span>© {currentYear} Hosteria Demo. Demo con dati fittizi. Le foto sono generate con l'intelligenza artificiale.</span>
           <span>
-            <a href="#top" onClick={scrollToSection}>Privacy</a> ·{' '}
-            <a href="#top" onClick={scrollToSection}>Cookie</a> ·{' '}
             <a href="#top" onClick={scrollToSection}>Note legali</a>
           </span>
+          <DemoPrivacyNote />
         </div>
       </div>
     </footer>

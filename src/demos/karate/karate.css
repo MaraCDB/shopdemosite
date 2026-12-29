@@ -464,6 +464,18 @@
   overflow-wrap: anywhere;
 }
 
+[data-demo="karate"] .karate-footer .demo-privacy {
+  color: var(--ink-soft);
+}
+
+[data-demo="karate"] .karate-footer .demo-privacy a {
+  color: var(--ink);
+}
+
+[data-demo="karate"] .karate-footer .demo-privacy a:hover {
+  color: var(--seal);
+}
+
 [data-demo="karate"] .karate-footer__legal {
   display: grid;
   gap: 0.25rem;
@@ -545,6 +557,10 @@
   [data-demo="karate"] .karate-footer__inner {
     grid-template-columns: 1fr 1fr;
     align-items: start;
+  }
+
+  [data-demo="karate"] .karate-footer .demo-privacy {
+    grid-column: 1 / -1;
   }
 
   [data-demo="karate"] .karate-footer__legal {

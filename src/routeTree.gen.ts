@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemoOsteriaRouteImport } from './routes/demo/osteria'
 import { Route as DemoNatureRouteImport } from './routes/demo/nature'
@@ -43,6 +44,11 @@ import { Route as DemoNatureProdottiIdRouteImport } from './routes/demo/nature/p
 import { Route as DemoClassicProductsProductIdRouteImport } from './routes/demo/classic/products/$productId'
 import { Route as DemoClassicProductsCategoryCategoryRouteImport } from './routes/demo/classic/products/category/$category'
 
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -214,6 +220,7 @@ const DemoClassicProductsCategoryCategoryRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/privacy': typeof PrivacyRoute
   '/demo/classic': typeof DemoClassicRouteWithChildren
   '/demo/essential': typeof DemoEssentialRouteWithChildren
   '/demo/karate': typeof DemoKarateRouteWithChildren
@@ -249,6 +256,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/privacy': typeof PrivacyRoute
   '/demo/classic/cart': typeof DemoClassicCartRoute
   '/demo/classic/checkout': typeof DemoClassicCheckoutRoute
   '/demo/classic/contact': typeof DemoClassicContactRoute
@@ -279,6 +287,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/privacy': typeof PrivacyRoute
   '/demo/classic': typeof DemoClassicRouteWithChildren
   '/demo/essential': typeof DemoEssentialRouteWithChildren
   '/demo/karate': typeof DemoKarateRouteWithChildren
@@ -316,6 +325,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/privacy'
     | '/demo/classic'
     | '/demo/essential'
     | '/demo/karate'
@@ -351,6 +361,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/privacy'
     | '/demo/classic/cart'
     | '/demo/classic/checkout'
     | '/demo/classic/contact'
@@ -380,6 +391,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/privacy'
     | '/demo/classic'
     | '/demo/essential'
     | '/demo/karate'
@@ -416,6 +428,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PrivacyRoute: typeof PrivacyRoute
   DemoClassicRoute: typeof DemoClassicRouteWithChildren
   DemoEssentialRoute: typeof DemoEssentialRouteWithChildren
   DemoKarateRoute: typeof DemoKarateRouteWithChildren
@@ -426,6 +439,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -775,6 +795,7 @@ const DemoOsteriaRouteWithChildren = DemoOsteriaRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PrivacyRoute: PrivacyRoute,
   DemoClassicRoute: DemoClassicRouteWithChildren,
   DemoEssentialRoute: DemoEssentialRouteWithChildren,
   DemoKarateRoute: DemoKarateRouteWithChildren,
